@@ -35,6 +35,25 @@ def test_real_recording_page_keeps_onset_and_note_scores_apart():
     assert "overall accuracy" not in text.lower()
 
 
+def test_presentation_demo_stays_on_cached_inference():
+    app = Path(__file__).resolve().parents[1] / "app.py"
+    at = AppTest.from_file(str(app), default_timeout=180)
+    at.query_params["page"] = "present"
+    at.query_params["piece"] = "chopin_op15_no1_2015"
+    at.query_params["model"] = "onsets_and_frames"
+    at.query_params["t0"] = "0"
+    at.query_params["t1"] = "2"
+    at.run()
+    assert not at.exception, at.exception
+    chunks = list(at.markdown) + list(at.caption) + list(at.warning)
+    text = " ".join(getattr(item, "value", "") or "" for item in chunks)
+    assert "Cached inference (evaluated on agent VM)" in text
+    assert "not available as live models" in text
+    assert "CC BY-NC-SA 4.0" in text
+    assert "Onset detection, a separate task" in text
+    assert "validation split" in text
+
+
 def test_app_starts_on_cached_results():
     app = Path(__file__).resolve().parents[1] / "app.py"
     at = AppTest.from_file(str(app), default_timeout=120)

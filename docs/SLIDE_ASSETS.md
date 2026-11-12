@@ -24,3 +24,5 @@ Regenerate the plots with `python scripts/make_slide_assets.py`. That script onl
 | `outputs/real_audio/chopin_op15_no1_2015/figures/` | The same figures for the Chopin excerpt | `outputs/real_audio/chopin_op15_no1_2015/scores.csv` and `excerpt.wav` |
 
 Talk outline these figures support: acoustics and representations (workflow, spectrogram in the app), traditional methods (pitch, onset, taxonomy), neural architectures (taxonomy and `docs/METHOD_NOTES.md`), pretrained systems (`docs/MODEL_CARDS.md`), and the per-objective benchmarks (`docs/BENCHMARK_SUMMARY.md`).
+
+The audience view is the Streamlit page **Presentation demo**, not a slide. It plays `outputs/real_audio/<excerpt>/excerpt.wav` and shows a cursor over a spectrogram and the two piano rolls. Cached note F1 comes from `outputs/real_audio/scores.csv`. Piano renders of the reference and of each prediction are in `outputs/presentation_demo/<excerpt>/`. They are labeled synthesized MIDI, not the original recording. Provenance is `outputs/presentation_demo/PROVENANCE.json`.

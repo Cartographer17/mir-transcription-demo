@@ -893,6 +893,19 @@ def _show_pipeline_comparison(payload: dict) -> None:
 
 def main() -> None:
     st.set_page_config(page_title="MIR transcription demo", layout="wide")
+    page_options = [
+        "Example and method",
+        "Compare saved results",
+        "New comparisons (not the talk path)",
+        "Presentation demo",
+    ]
+    page_index = {"compare": 1, "new": 2, "present": 3}.get(st.query_params.get("page"), 0)
+    page = st.sidebar.radio("Page", page_options, index=page_index)
+    if page == "Presentation demo":
+        from mir_demo.presentation_page import show_presentation
+
+        show_presentation()
+        return
     st.title("Artificial intelligence in music information retrieval")
     st.caption(
         "Controlled synthetic audio, not a microphone recording and not a public test set. "
@@ -915,13 +928,6 @@ def main() -> None:
     if mode_label == "Illustrative math example":
         _illustrative()
         return
-    page_options = [
-        "Example and method",
-        "Compare saved results",
-        "New comparisons (not the talk path)",
-    ]
-    page_index = {"compare": 1, "new": 2}.get(st.query_params.get("page"), 0)
-    page = st.sidebar.radio("Page", page_options, index=page_index)
     if page == "Compare saved results":
         _compare(_load_results())
     elif page == "New comparisons (not the talk path)":

@@ -30,6 +30,16 @@ No live run. Cached results only. Three clicks.
 2. `B1_block_chords`, **Basic Pitch**. Say it is pretrained multi-pitch transcription, not instrument separation. Read **0.774** without offsets and **0.645** with offsets.
 3. Close on one sentence: Onsets and Frames and MT3 exist here only as cached VM output, not as laptop live models. These clips are synthetic.
 
+## Presentation demo, real recordings
+
+Sidebar page **Presentation demo**. This is separate from the synthetic 6–8 minute path above. It does not run a model.
+
+1. Leave the piece on **Bach, BWV 850** and the model on **Basic Pitch**. Press play on **Original recording**. The vertical line follows that audio. Say: the top row is the reference MIDI, the bottom row is the model's notes, and both share the same time axis.
+2. Read the two note numbers only: F1 without offsets and F1 with offsets. They come from the cached score file. Then point at the box **Onset detection, a separate task**. Those two F1 numbers are not part of the note score.
+3. Press **Error passage, 3.0–6.5 s**. Say the sentence on the right: in this stretch Basic Pitch usually finds the attack, and the release disagrees with the pedal-extended reference. The example on screen is MIDI pitch 73, reference 5.073–6.103 s, estimate 5.076–5.424 s.
+4. Switch the model to **MT3** or **Onsets and Frames** only if asked. Say out loud: cached inference, evaluated on the agent VM, not a live model on this laptop. If Onsets and Frames is showing the Chopin excerpt, read the warning: that recording is in the MAESTRO v1 validation split.
+5. The players labeled **Synthesized from predicted MIDI** and **Synthesized from reference MIDI** are FluidSynth piano renders. They are not the MAESTRO recording.
+
 ## Do not do in the room
 
 - `python scripts/run_benchmarks.py` (that is the 102-call measurement; it is already in `outputs/`).
