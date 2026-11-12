@@ -1,6 +1,6 @@
 # What to click during the talk
 
-The slides already use most of the 30 minutes. This file is only the demonstration. Stay on **Cached genuine results** except for the one optional live click. Say the banner the first time it is on screen.
+The slides already use most of the 40 minutes. This file is only the demonstration. Stay on **Cached genuine results** except for the one optional live click. Say the banner the first time it is on screen.
 
 Basic Pitch, when you reach it: it transcribes pitches and times. It does not separate instrument sources and it does not assign a General MIDI program.
 

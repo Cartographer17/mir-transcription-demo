@@ -1,0 +1,13 @@
+excerpt_id,corpus,category,method,precision,recall,f1,n_reference,n_estimated,mean_abs_onset_error_s,inference_s,load_s,precision_with_offsets,recall_with_offsets,f1_with_offsets,mean_abs_offset_error_s,n_drum_notes,program_aware_f1_without_offsets,program_aware_f1_with_offsets,programs_estimated
+bach_bwv850_2017,REAL RECORDING,onset_detection,spectral_flux,1.000000,0.271845,0.427481,103,28,0.005594,0.134185,0.000000,,,,,,,,
+bach_bwv850_2017,REAL RECORDING,onset_detection,basic_pitch_onsets,0.863636,0.922330,0.892019,103,110,0.007823,0.619975,0.204725,,,,,,,,
+bach_bwv850_2017,REAL RECORDING,note_transcription,nmf_naive_decoder,0.794118,0.167702,0.276923,161,34,0.023118,0.984886,0.000000,0.205882,0.043478,0.071795,0.278739,,,,
+bach_bwv850_2017,REAL RECORDING,note_transcription,basic_pitch,0.725389,0.869565,0.790960,161,193,0.008100,0.619975,0.204725,0.310881,0.372671,0.338983,0.217820,,,,
+bach_bwv850_2017,REAL RECORDING,note_transcription,onsets_and_frames,1.000000,0.968944,0.984227,161,156,0.016594,3.057737,,0.846154,0.819876,0.832808,0.069201,,,,
+bach_bwv850_2017,REAL RECORDING,note_transcription,mt3,1.000000,0.993789,0.996885,161,160,0.005469,9.570000,0.968000,0.893750,0.888199,0.890966,0.073567,0,0.996885,0.890966,0
+chopin_op15_no1_2015,REAL RECORDING,onset_detection,spectral_flux,1.000000,0.132075,0.233333,159,21,0.012858,0.149094,0.000000,,,,,,,,
+chopin_op15_no1_2015,REAL RECORDING,onset_detection,basic_pitch_onsets,0.865546,0.647799,0.741007,159,119,0.012738,0.240396,0.000000,,,,,,,,
+chopin_op15_no1_2015,REAL RECORDING,note_transcription,nmf_naive_decoder,0.535714,0.064655,0.115385,232,28,0.021216,1.042758,0.000000,0.178571,0.021552,0.038462,0.091271,,,,
+chopin_op15_no1_2015,REAL RECORDING,note_transcription,basic_pitch,0.713450,0.525862,0.605459,232,171,0.010973,0.240396,0.000000,0.333333,0.245690,0.282878,0.313052,,,,
+chopin_op15_no1_2015,REAL RECORDING,note_transcription,onsets_and_frames,0.975248,0.849138,0.907834,232,202,0.017748,2.019591,,0.792079,0.689655,0.737327,0.062894,,,,
+chopin_op15_no1_2015,REAL RECORDING,note_transcription,mt3,0.980952,0.887931,0.932127,232,210,0.009415,6.920000,0.000000,0.828571,0.750000,0.787330,0.066419,0,0.932127,0.787330,0

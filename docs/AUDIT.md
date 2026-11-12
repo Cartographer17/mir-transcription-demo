@@ -149,7 +149,7 @@ The tests cover: DFT versus FFT; STFT versus librosa and a 440 Hz peak; autocorr
 
 Observed: on these 17 synthesized files, with the tolerances above, spectral flux matched every reference onset on the clean piano and bass-plus-piano examples and missed most onsets on the flute-plus-piano example. Basic Pitch's onset errors on matched notes were about 6–10 ms, and its offset errors were often tens or hundreds of milliseconds. YIN's fixed threshold emitted no voiced frames at 0 dB on A1, while pYIN and autocorrelation still produced voiced frames.
 
-Not inferred: that this ordering holds for recorded music, for other soundfonts, or for other thresholds. Onsets and Frames and MT3 were run later. Their cached scores are not part of the baseline files this paragraph describes.
+Not inferred: that this ordering holds for recorded music, for other soundfonts, or for other thresholds. A separate real-recording evaluation is in `outputs/real_audio/`. It does not change these baseline files. Onsets and Frames and MT3 were run later on the synthetic clips as well. Their cached scores are not part of the baseline files this paragraph describes.
 
 ## After the deployment review
 

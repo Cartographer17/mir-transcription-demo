@@ -1,0 +1,154 @@
+/bin/sh: 1: sox: not found
+SoX could not be found!
+
+    If you do not have SoX, proceed here:
+     - - - http://sox.sourceforge.net/ - - -
+
+    If you do (or think that you should) have SoX, double-check your
+    path variables.
+    
+WARNING:tensorflow:From /tmp/oaf38/lib/python3.8/site-packages/tensorflow/python/compat/v2_compat.py:107: disable_resource_variables (from tensorflow.python.ops.variable_scope) is deprecated and will be removed in a future version.
+Instructions for updating:
+non-resource variables are not supported in the long term
+WARNING:tensorflow:From /tmp/oaf38/lib/python3.8/site-packages/tensorflow/python/autograph/impl/api.py:458: py_func (from tensorflow.python.ops.script_ops) is deprecated and will be removed in a future version.
+Instructions for updating:
+tf.py_func is deprecated in TF V2. Instead, there are two
+    options available in V2.
+    - tf.py_function takes a python function which manipulates tf eager
+    tensors instead of numpy arrays. It's easy to convert a tf eager tensor to
+    an ndarray (just call tensor.numpy()) but having access to eager tensors
+    means `tf.py_function`s can use accelerators such as GPUs as well as
+    being differentiable using a gradient tape.
+    - tf.numpy_function maintains the semantics of the deprecated tf.py_func
+    (it is not differentiable, and manipulates numpy arrays). It drops the
+    stateful argument making all functions stateful.
+    
+W1112 11:47:47.440148 140497458427712 deprecation.py:350] From /tmp/oaf38/lib/python3.8/site-packages/tensorflow/python/autograph/impl/api.py:458: py_func (from tensorflow.python.ops.script_ops) is deprecated and will be removed in a future version.
+Instructions for updating:
+tf.py_func is deprecated in TF V2. Instead, there are two
+    options available in V2.
+    - tf.py_function takes a python function which manipulates tf eager
+    tensors instead of numpy arrays. It's easy to convert a tf eager tensor to
+    an ndarray (just call tensor.numpy()) but having access to eager tensors
+    means `tf.py_function`s can use accelerators such as GPUs as well as
+    being differentiable using a gradient tape.
+    - tf.numpy_function maintains the semantics of the deprecated tf.py_func
+    (it is not differentiable, and manipulates numpy arrays). It drops the
+    stateful argument making all functions stateful.
+    
+WARNING:tensorflow:From /tmp/oaf38/lib/python3.8/site-packages/magenta/models/onsets_frames_transcription/data.py:656: DatasetV1.output_shapes (from tensorflow.python.data.ops.dataset_ops) is deprecated and will be removed in a future version.
+Instructions for updating:
+Use `tf.compat.v1.data.get_output_shapes(dataset)`.
+W1112 11:47:48.098488 140497458427712 deprecation.py:350] From /tmp/oaf38/lib/python3.8/site-packages/magenta/models/onsets_frames_transcription/data.py:656: DatasetV1.output_shapes (from tensorflow.python.data.ops.dataset_ops) is deprecated and will be removed in a future version.
+Instructions for updating:
+Use `tf.compat.v1.data.get_output_shapes(dataset)`.
+WARNING:tensorflow:From /tmp/oaf38/lib/python3.8/site-packages/magenta/models/onsets_frames_transcription/train_util.py:87: The name tf.estimator.tpu.RunConfig is deprecated. Please use tf.compat.v1.estimator.tpu.RunConfig instead.
+
+W1112 11:47:48.275291 140497458427712 module_wrapper.py:149] From /tmp/oaf38/lib/python3.8/site-packages/magenta/models/onsets_frames_transcription/train_util.py:87: The name tf.estimator.tpu.RunConfig is deprecated. Please use tf.compat.v1.estimator.tpu.RunConfig instead.
+
+INFO:tensorflow:Using config: {'_model_dir': '/tmp/oaf-ckpt/train', '_tf_random_seed': None, '_save_summary_steps': 300, '_save_checkpoints_steps': 300, '_save_checkpoints_secs': None, '_session_config': allow_soft_placement: true
+graph_options {
+  rewrite_options {
+    meta_optimizer_iterations: ONE
+  }
+}
+, '_keep_checkpoint_max': None, '_keep_checkpoint_every_n_hours': 1, '_log_step_count_steps': None, '_train_distribute': None, '_device_fn': None, '_protocol': None, '_eval_distribute': None, '_experimental_distribute': None, '_experimental_max_worker_delay_secs': None, '_session_creation_timeout_secs': 7200, '_checkpoint_save_graph_def': True, '_service': None, '_cluster_spec': ClusterSpec({}), '_task_type': 'worker', '_task_id': 0, '_global_id_in_cluster': 0, '_master': '', '_evaluation_master': '', '_is_chief': True, '_num_ps_replicas': 0, '_num_worker_replicas': 1, '_tpu_config': TPUConfig(iterations_per_loop=300, num_shards=None, num_cores_per_replica=None, per_host_input_for_training=2, tpu_job_name=None, initial_infeed_sleep_secs=None, input_partition_dims=None, eval_training_input_configuration=2, experimental_host_call_every_n_steps=1, experimental_allow_per_host_v2_parallel_get_next=False, experimental_feed_hook=None), '_cluster': None}
+I1112 11:47:48.276160 140497458427712 estimator.py:202] Using config: {'_model_dir': '/tmp/oaf-ckpt/train', '_tf_random_seed': None, '_save_summary_steps': 300, '_save_checkpoints_steps': 300, '_save_checkpoints_secs': None, '_session_config': allow_soft_placement: true
+graph_options {
+  rewrite_options {
+    meta_optimizer_iterations: ONE
+  }
+}
+, '_keep_checkpoint_max': None, '_keep_checkpoint_every_n_hours': 1, '_log_step_count_steps': None, '_train_distribute': None, '_device_fn': None, '_protocol': None, '_eval_distribute': None, '_experimental_distribute': None, '_experimental_max_worker_delay_secs': None, '_session_creation_timeout_secs': 7200, '_checkpoint_save_graph_def': True, '_service': None, '_cluster_spec': ClusterSpec({}), '_task_type': 'worker', '_task_id': 0, '_global_id_in_cluster': 0, '_master': '', '_evaluation_master': '', '_is_chief': True, '_num_ps_replicas': 0, '_num_worker_replicas': 1, '_tpu_config': TPUConfig(iterations_per_loop=300, num_shards=None, num_cores_per_replica=None, per_host_input_for_training=2, tpu_job_name=None, initial_infeed_sleep_secs=None, input_partition_dims=None, eval_training_input_configuration=2, experimental_host_call_every_n_steps=1, experimental_allow_per_host_v2_parallel_get_next=False, experimental_feed_hook=None), '_cluster': None}
+INFO:tensorflow:_TPUContext: eval_on_tpu False
+I1112 11:47:48.277749 140497458427712 tpu_context.py:271] _TPUContext: eval_on_tpu False
+INFO:tensorflow:Starting transcription for /tmp/maestro/infer/bach_bwv850_2017.wav...
+I1112 11:47:48.305904 140497458427712 onsets_frames_transcription_transcribe.py:112] Starting transcription for /tmp/maestro/infer/bach_bwv850_2017.wav...
+INFO:tensorflow:Processing file...
+I1112 11:47:48.306017 140497458427712 onsets_frames_transcription_transcribe.py:118] Processing file...
+INFO:tensorflow:Running inference...
+I1112 11:47:49.415143 140497458427712 onsets_frames_transcription_transcribe.py:129] Running inference...
+INFO:tensorflow:Calling model_fn.
+I1112 11:47:49.506764 140497458427712 estimator.py:1173] Calling model_fn.
+INFO:tensorflow:Running infer on CPU/GPU
+I1112 11:47:49.506945 140497458427712 tpu_estimator.py:3190] Running infer on CPU/GPU
+/tmp/oaf38/lib/python3.8/site-packages/tensorflow/python/keras/engine/base_layer_v1.py:1694: UserWarning: `layer.apply` is deprecated and will be removed in a future version. Please use `layer.__call__` method instead.
+  warnings.warn('`layer.apply` is deprecated and '
+WARNING:tensorflow:From /tmp/oaf38/lib/python3.8/site-packages/magenta/contrib/rnn.py:463: bidirectional_dynamic_rnn (from tensorflow.python.ops.rnn) is deprecated and will be removed in a future version.
+Instructions for updating:
+Please use `keras.layers.Bidirectional(keras.layers.RNN(cell))`, which is equivalent to this API
+W1112 11:47:49.569985 140497458427712 deprecation.py:350] From /tmp/oaf38/lib/python3.8/site-packages/magenta/contrib/rnn.py:463: bidirectional_dynamic_rnn (from tensorflow.python.ops.rnn) is deprecated and will be removed in a future version.
+Instructions for updating:
+Please use `keras.layers.Bidirectional(keras.layers.RNN(cell))`, which is equivalent to this API
+WARNING:tensorflow:From /tmp/oaf38/lib/python3.8/site-packages/tensorflow/python/ops/rnn.py:437: dynamic_rnn (from tensorflow.python.ops.rnn) is deprecated and will be removed in a future version.
+Instructions for updating:
+Please use `keras.layers.RNN(cell)`, which is equivalent to this API
+W1112 11:47:49.570186 140497458427712 deprecation.py:350] From /tmp/oaf38/lib/python3.8/site-packages/tensorflow/python/ops/rnn.py:437: dynamic_rnn (from tensorflow.python.ops.rnn) is deprecated and will be removed in a future version.
+Instructions for updating:
+Please use `keras.layers.RNN(cell)`, which is equivalent to this API
+/tmp/oaf38/lib/python3.8/site-packages/magenta/contrib/rnn.py:749: UserWarning: `layer.add_variable` is deprecated and will be removed in a future version. Please use the `layer.add_weight()` method instead.
+  self._kernel = self.add_variable(
+/tmp/oaf38/lib/python3.8/site-packages/magenta/contrib/rnn.py:751: UserWarning: `layer.add_variable` is deprecated and will be removed in a future version. Please use the `layer.add_weight()` method instead.
+  self._bias = self.add_variable(
+WARNING:tensorflow:From /tmp/oaf38/lib/python3.8/site-packages/tensorflow/python/util/dispatch.py:1082: to_float (from tensorflow.python.ops.math_ops) is deprecated and will be removed in a future version.
+Instructions for updating:
+Use `tf.cast` instead.
+W1112 11:47:50.113396 140497458427712 deprecation.py:350] From /tmp/oaf38/lib/python3.8/site-packages/tensorflow/python/util/dispatch.py:1082: to_float (from tensorflow.python.ops.math_ops) is deprecated and will be removed in a future version.
+Instructions for updating:
+Use `tf.cast` instead.
+WARNING:tensorflow:From /tmp/oaf38/lib/python3.8/site-packages/tensorflow/python/util/dispatch.py:1082: div (from tensorflow.python.ops.math_ops) is deprecated and will be removed in a future version.
+Instructions for updating:
+Deprecated in favor of operator or tf.math.divide.
+W1112 11:47:50.121488 140497458427712 deprecation.py:350] From /tmp/oaf38/lib/python3.8/site-packages/tensorflow/python/util/dispatch.py:1082: div (from tensorflow.python.ops.math_ops) is deprecated and will be removed in a future version.
+Instructions for updating:
+Deprecated in favor of operator or tf.math.divide.
+INFO:tensorflow:Done calling model_fn.
+I1112 11:47:50.227581 140497458427712 estimator.py:1175] Done calling model_fn.
+INFO:tensorflow:Graph was finalized.
+I1112 11:47:50.313270 140497458427712 monitored_session.py:243] Graph was finalized.
+INFO:tensorflow:Restoring parameters from /tmp/oaf-ckpt/train/model.ckpt
+I1112 11:47:50.313644 140497458427712 saver.py:1412] Restoring parameters from /tmp/oaf-ckpt/train/model.ckpt
+INFO:tensorflow:Running local_init_op.
+I1112 11:47:50.595662 140497458427712 session_manager.py:527] Running local_init_op.
+INFO:tensorflow:Done running local_init_op.
+I1112 11:47:50.615389 140497458427712 session_manager.py:530] Done running local_init_op.
+INFO:tensorflow:Calculating metrics for b'/tmp/maestro/infer/bach_bwv850_2017.wav' with length 781
+I1112 11:47:51.330041 140495772300992 metrics.py:130] Calculating metrics for b'/tmp/maestro/infer/bach_bwv850_2017.wav' with length 781
+INFO:tensorflow:Reference pitches were length 0, returning empty metrics for b'/tmp/maestro/infer/bach_bwv850_2017.wav':
+I1112 11:47:51.340549 140495772300992 metrics.py:184] Reference pitches were length 0, returning empty metrics for b'/tmp/maestro/infer/bach_bwv850_2017.wav':
+INFO:tensorflow:prediction_loop marked as finished
+I1112 11:47:51.358077 140497458427712 error_handling.py:115] prediction_loop marked as finished
+INFO:tensorflow:prediction_loop marked as finished
+I1112 11:47:51.358263 140497458427712 error_handling.py:115] prediction_loop marked as finished
+INFO:tensorflow:Transcription written to /tmp/maestro/infer/bach_bwv850_2017.wav.midi.
+I1112 11:47:51.363641 140497458427712 onsets_frames_transcription_transcribe.py:146] Transcription written to /tmp/maestro/infer/bach_bwv850_2017.wav.midi.
+INFO:tensorflow:Starting transcription for /tmp/maestro/infer/chopin_op15_no1_2015.wav...
+I1112 11:47:51.363753 140497458427712 onsets_frames_transcription_transcribe.py:112] Starting transcription for /tmp/maestro/infer/chopin_op15_no1_2015.wav...
+INFO:tensorflow:Processing file...
+I1112 11:47:51.363786 140497458427712 onsets_frames_transcription_transcribe.py:118] Processing file...
+INFO:tensorflow:Running inference...
+I1112 11:47:51.897774 140497458427712 onsets_frames_transcription_transcribe.py:129] Running inference...
+INFO:tensorflow:Calling model_fn.
+I1112 11:47:51.943884 140497458427712 estimator.py:1173] Calling model_fn.
+INFO:tensorflow:Running infer on CPU/GPU
+I1112 11:47:51.944058 140497458427712 tpu_estimator.py:3190] Running infer on CPU/GPU
+INFO:tensorflow:Done calling model_fn.
+I1112 11:47:52.609527 140497458427712 estimator.py:1175] Done calling model_fn.
+INFO:tensorflow:Graph was finalized.
+I1112 11:47:52.684348 140497458427712 monitored_session.py:243] Graph was finalized.
+INFO:tensorflow:Restoring parameters from /tmp/oaf-ckpt/train/model.ckpt
+I1112 11:47:52.684730 140497458427712 saver.py:1412] Restoring parameters from /tmp/oaf-ckpt/train/model.ckpt
+INFO:tensorflow:Running local_init_op.
+I1112 11:47:52.788599 140497458427712 session_manager.py:527] Running local_init_op.
+INFO:tensorflow:Done running local_init_op.
+I1112 11:47:52.807579 140497458427712 session_manager.py:530] Done running local_init_op.
+INFO:tensorflow:Calculating metrics for b'/tmp/maestro/infer/chopin_op15_no1_2015.wav' with length 781
+I1112 11:47:53.350936 140495772300992 metrics.py:130] Calculating metrics for b'/tmp/maestro/infer/chopin_op15_no1_2015.wav' with length 781
+INFO:tensorflow:Reference pitches were length 0, returning empty metrics for b'/tmp/maestro/infer/chopin_op15_no1_2015.wav':
+I1112 11:47:53.363532 140495772300992 metrics.py:184] Reference pitches were length 0, returning empty metrics for b'/tmp/maestro/infer/chopin_op15_no1_2015.wav':
+INFO:tensorflow:prediction_loop marked as finished
+I1112 11:47:53.376370 140497458427712 error_handling.py:115] prediction_loop marked as finished
+INFO:tensorflow:prediction_loop marked as finished
+I1112 11:47:53.376546 140497458427712 error_handling.py:115] prediction_loop marked as finished
+INFO:tensorflow:Transcription written to /tmp/maestro/infer/chopin_op15_no1_2015.wav.midi.
+I1112 11:47:53.383344 140497458427712 onsets_frames_transcription_transcribe.py:146] Transcription written to /tmp/maestro/infer/chopin_op15_no1_2015.wav.midi.

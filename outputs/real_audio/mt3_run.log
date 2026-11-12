@@ -1,0 +1,9 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1794484076.293952   17508 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1794484076.295519   17508 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1794484077.768965   17508 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1794484077.769477   17508 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+load_s 0.968
+bach_bwv850_2017 notes 160 programs [0] audio_s 25.00 predict_s 9.57
+chopin_op15_no1_2015 notes 210 programs [0] audio_s 25.00 predict_s 6.92

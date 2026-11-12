@@ -1,0 +1,7 @@
+excerpt_id,corpus,category,method,precision,recall,f1,n_reference,n_estimated,mean_abs_onset_error_s,inference_s,load_s,precision_with_offsets,recall_with_offsets,f1_with_offsets,mean_abs_offset_error_s,n_drum_notes,program_aware_f1_without_offsets,program_aware_f1_with_offsets,programs_estimated
+chopin_op15_no1_2015,REAL RECORDING,onset_detection,spectral_flux,1.000000,0.132075,0.233333,159,21,0.012858,0.149094,0.000000,,,,,,,,
+chopin_op15_no1_2015,REAL RECORDING,onset_detection,basic_pitch_onsets,0.865546,0.647799,0.741007,159,119,0.012738,0.240396,0.000000,,,,,,,,
+chopin_op15_no1_2015,REAL RECORDING,note_transcription,nmf_naive_decoder,0.535714,0.064655,0.115385,232,28,0.021216,1.042758,0.000000,0.178571,0.021552,0.038462,0.091271,,,,
+chopin_op15_no1_2015,REAL RECORDING,note_transcription,basic_pitch,0.713450,0.525862,0.605459,232,171,0.010973,0.240396,0.000000,0.333333,0.245690,0.282878,0.313052,,,,
+chopin_op15_no1_2015,REAL RECORDING,note_transcription,onsets_and_frames,0.975248,0.849138,0.907834,232,202,0.017748,2.019591,,0.792079,0.689655,0.737327,0.062894,,,,
+chopin_op15_no1_2015,REAL RECORDING,note_transcription,mt3,0.980952,0.887931,0.932127,232,210,0.009415,6.920000,0.000000,0.828571,0.750000,0.787330,0.066419,0,0.932127,0.787330,0

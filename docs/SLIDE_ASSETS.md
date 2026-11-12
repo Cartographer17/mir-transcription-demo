@@ -18,5 +18,9 @@ Regenerate the plots with `python scripts/make_slide_assets.py`. That script onl
 | `outputs/slides/method_taxonomy.png` | Transform, feature, decomposition, pipeline, neural model | No numeric series. The labels match `docs/METHOD_NOTES.md` |
 | `outputs/slides/audio_to_midi_workflow.png` | WAV, STFT, feature or network, notes, MIDI | No numeric series. The A1 workflow view in the app uses `data/audio/A1_scale_piano.wav` and `outputs/predictions/A1_scale_piano/basic_pitch.mid` |
 | `outputs/slides/like_for_like.md` | The three joined note tables, with `n_drum_notes` on the MT3 rows | `outputs/metrics/like_for_like/*.csv` |
+| `outputs/slides/synthetic_vs_real_onsets.png` | Onset F1 only: synthetic A1 and B1 versus two MAESTRO excerpts | `outputs/metrics/comparisons/onset_comparison.csv` and `outputs/real_audio/scores.csv` |
+| `outputs/slides/synthetic_vs_real_notes.png` | Note F1 only, without and with offsets. MT3 drum counts are annotated. Synthetic column is clean B1 | `outputs/metrics/comparisons/nmf_vs_basic_pitch.csv`, `outputs/metrics/neural_models/onsets_and_frames/scores.csv`, `outputs/metrics/neural_models/mt3/scores.csv`, `outputs/real_audio/scores.csv` |
+| `outputs/real_audio/bach_bwv850_2017/figures/` | Spectrogram, onset bar, note bar, and one piano roll per method for the Bach excerpt | `outputs/real_audio/bach_bwv850_2017/scores.csv` and `excerpt.wav` |
+| `outputs/real_audio/chopin_op15_no1_2015/figures/` | The same figures for the Chopin excerpt | `outputs/real_audio/chopin_op15_no1_2015/scores.csv` and `excerpt.wav` |
 
 Talk outline these figures support: acoustics and representations (workflow, spectrogram in the app), traditional methods (pitch, onset, taxonomy), neural architectures (taxonomy and `docs/METHOD_NOTES.md`), pretrained systems (`docs/MODEL_CARDS.md`), and the per-objective benchmarks (`docs/BENCHMARK_SUMMARY.md`).

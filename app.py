@@ -670,6 +670,7 @@ def _new_comparisons() -> None:
             "Monophonic notes",
             "Polyphonic notes",
             "Multi-instrument notes",
+            "Real recorded music",
         ],
     )
     if task == "Workflow: audio to notes":
@@ -730,6 +731,78 @@ def _new_comparisons() -> None:
                 "That is why the program-aware F1 is lower than the instrument-agnostic F1."
             )
             st.dataframe(mt3, hide_index=True, use_container_width=True)
+    elif task == "Real recorded music":
+        _show_real_recordings()
+
+
+def _show_real_recordings() -> None:
+    """Cached MAESTRO excerpts. Not the synthetic talk page and not one leaderboard."""
+    import json
+
+    root = ROOT / "outputs" / "real_audio"
+    scores_path = root / "scores.csv"
+    st.markdown(
+        "<div style='padding:0.75rem 1rem;border-radius:8px;background:#e8f5e9;color:#1b5e20;"
+        "border:2px solid #1b5e20;margin-bottom:0.75rem'>"
+        "<div style='font-size:1.05rem;font-weight:800'>REAL RECORDING — not the controlled synthetic corpus</div>"
+        "<div>Cached MAESTRO excerpts. Onset F1 and note F1 stay in separate tables.</div></div>",
+        unsafe_allow_html=True,
+    )
+    if not scores_path.is_file():
+        st.info("Real-recording files are not in this clone. The synthetic talk path does not need them.")
+        return
+    scores = pd.read_csv(scores_path)
+    excerpt_id = st.selectbox("Excerpt", sorted(scores["excerpt_id"].unique()), key="real-excerpt")
+    excerpt_dir = root / excerpt_id
+    provenance = json.loads((excerpt_dir / "provenance.json").read_text())
+    st.markdown(f"**{provenance['composer']} — {provenance['title']} ({provenance['year']})**")
+    st.caption(
+        f"MAESTRO {provenance['dataset_version']} {provenance['split']} split. "
+        f"Nominal interval {provenance['nominal_interval_s'][0]:.0f}–"
+        f"{provenance['nominal_interval_s'][1]:.0f} s. {provenance['attribution']}"
+    )
+    st.audio(str(excerpt_dir / "excerpt.wav"))
+    spectrogram = excerpt_dir / "figures" / "spectrogram.png"
+    if spectrogram.is_file():
+        st.image(str(spectrogram))
+    st.markdown("**Onset detection.** Spectral flux, and Basic Pitch note starts used only as onset times. Not a note score.")
+    onset = scores[(scores["excerpt_id"] == excerpt_id) & (scores["category"] == "onset_detection")]
+    st.dataframe(onset, hide_index=True, use_container_width=True)
+    onset_fig = excerpt_dir / "figures" / "onset_f1.png"
+    if onset_fig.is_file():
+        st.image(str(onset_fig))
+    st.markdown(
+        "**Note transcription.** Naive NMF decoder, Basic Pitch, Onsets and Frames, and MT3. "
+        "Onsets and Frames is a piano model, which matches these piano excerpts. "
+        "With-offset F1 uses sustain-extended reference offsets."
+    )
+    notes = scores[(scores["excerpt_id"] == excerpt_id) & (scores["category"] == "note_transcription")]
+    mt3 = notes[notes["method"] == "mt3"]
+    if not mt3.empty:
+        row = mt3.iloc[0]
+        st.markdown(
+            f"**MT3 pitched-note F1 {float(row['f1']):.3f} without offsets, "
+            f"{float(row['f1_with_offsets']):.3f} with offsets, "
+            f"with {int(float(row['n_drum_notes']))} spurious drum events.** "
+            f"Program-aware F1 without offsets: {float(row['program_aware_f1_without_offsets']):.3f}."
+        )
+    st.dataframe(notes, hide_index=True, use_container_width=True)
+    note_fig = excerpt_dir / "figures" / "note_f1.png"
+    if note_fig.is_file():
+        st.image(str(note_fig))
+    method = st.selectbox(
+        "Piano roll",
+        ["nmf_naive_decoder", "basic_pitch", "onsets_and_frames", "mt3"],
+        key="real-roll",
+    )
+    roll = excerpt_dir / "figures" / f"pianoroll_{method}.png"
+    if roll.is_file():
+        st.image(str(roll))
+        st.caption("Green: onset and offset match. Orange: onset and pitch match, offset does not. Red: missed reference note. Blue: extra estimate.")
+    overlap = excerpt_dir / "overlap.json"
+    if overlap.is_file():
+        st.markdown("**Training overlap, from the papers and the dataset splits. Not a guess about a number.**")
+        st.json(json.loads(overlap.read_text()))
 
 
 def _show_onset_comparison(payload: dict) -> None:
