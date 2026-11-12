@@ -1,0 +1,11 @@
+start_s,end_s,pitch_midi,amplitude,hz,component,decoder
+0.000000,0.119728,48,,129.199219,5,naive_argmax_bin
+0.029932,0.488889,36,,64.599609,0,naive_argmax_bin
+0.508844,0.977778,67,,387.597656,3,naive_argmax_bin
+1.007710,1.267120,69,,441.430664,7,naive_argmax_bin
+1.057596,1.626304,41,,86.132812,1,naive_argmax_bin
+1.516553,1.955556,67,,387.597656,3,naive_argmax_bin
+2.025397,2.204989,43,,96.899414,2,naive_argmax_bin
+3.003175,3.112925,48,,129.199219,5,naive_argmax_bin
+3.023129,3.512018,36,,64.599609,6,naive_argmax_bin
+3.512018,4.020862,60,,258.398438,4,naive_argmax_bin

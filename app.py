@@ -1,0 +1,565 @@
+#!/usr/bin/env python3
+"""Streamlit classroom demo for audio-to-note methods.
+
+Every screen is one of three kinds of result:
+
+- LIVE INFERENCE: computed in this process after the button press.
+- CACHED GENUINE RESULT: read from outputs/ written by scripts/run_benchmarks.py.
+- ILLUSTRATIVE MATH EXAMPLE: a constructed sinusoid, not a corpus score.
+"""
+
+from __future__ import annotations
+
+import io
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+import soundfile as sf
+import streamlit as st
+
+from mir_demo.constants import METRICS_CSV_PATH, METRICS_PATH, PREDICTIONS_DIR, SAMPLE_RATE
+from mir_demo.evaluate import run_method
+from mir_demo.explain import EXPLANATIONS
+from mir_demo.metrics import reference_onsets
+from mir_demo.plotting import (
+    plot_onsets,
+    plot_piano_roll,
+    plot_pitch,
+    plot_spectrogram,
+    plot_spectrum,
+    plot_waveform,
+)
+from mir_demo.serialize import strip_estimates
+from mir_demo.signal import direct_dft, fft_spectrum, magnitude_spectrogram, rfft_magnitude_db
+from mir_demo.synthesis import load_example_audio, load_manifest
+
+METHODS = [
+    ("autocorrelation", "Autocorrelation F0"),
+    ("yin", "YIN"),
+    ("pyin", "pYIN (librosa)"),
+    ("spectral_flux", "Spectral flux onsets"),
+    ("nmf", "NMF (reconstruction, plus a naive decoder)"),
+    ("basic_pitch", "Basic Pitch (official ONNX checkpoint)"),
+]
+
+
+def _banner(kind: str) -> None:
+    styles = {
+        "live": ("#14532d", "#ecfdf3", "LIVE INFERENCE"),
+        "cached": ("#7c4a03", "#fff7ed", "CACHED GENUINE RESULT"),
+        "illustrative": ("#1e3a8a", "#eff6ff", "ILLUSTRATIVE MATH EXAMPLE"),
+    }
+    fg, bg, title = styles[kind]
+    detail = {
+        "live": "Computed in this process when you pressed the button. Not loaded from the saved benchmark.",
+        "cached": "Loaded from outputs/metrics and outputs/predictions. Not recomputed on this view.",
+        "illustrative": "A constructed signal used to show the mathematics. It is not a transcription score and not a model prediction.",
+    }[kind]
+    st.markdown(
+        f"<div style='padding:0.75rem 1rem;border-radius:8px;background:{bg};color:{fg};"
+        f"border:2px solid {fg};margin-bottom:0.75rem'>"
+        f"<div style='font-size:1.15rem;font-weight:800;letter-spacing:0.04em'>{title}</div>"
+        f"<div style='margin-top:0.2rem'>{detail}</div></div>",
+        unsafe_allow_html=True,
+    )
+
+
+def _player(path: Path) -> None:
+    audio, sample_rate = sf.read(str(path), always_2d=False, dtype="float64")
+    audio = np.asarray(audio, dtype=np.float64)
+    peak = float(np.max(np.abs(audio))) if audio.size else 0.0
+    playback = audio
+    scaled = False
+    if peak > 0.99:
+        playback = audio / peak * 0.99
+        scaled = True
+    buffer = io.BytesIO()
+    sf.write(buffer, playback, sample_rate, format="WAV", subtype="PCM_16")
+    st.audio(buffer.getvalue(), format="audio/wav")
+    if scaled:
+        st.caption(
+            f"Playback is peak-limited to 0.99 for the browser (file peak was {peak:.2f}). "
+            "Metrics used the float32 file on disk, not this preview."
+        )
+    else:
+        st.caption("Playback is a 16-bit copy of the float32 corpus file.")
+
+
+def _show_figure(fig, filename: str) -> None:
+    st.pyplot(fig, clear_figure=False)
+    buffer = io.BytesIO()
+    fig.savefig(buffer, format="png", dpi=120)
+    st.download_button(
+        f"Download {filename}",
+        data=buffer.getvalue(),
+        file_name=filename,
+        mime="image/png",
+        key=f"download-{filename}-{id(fig)}",
+    )
+    plt.close(fig)
+
+
+def _explain(key: str) -> None:
+    info = EXPLANATIONS[key]
+    st.markdown(f"**Input.** {info['input']}")
+    st.markdown(f"**What it does.** {info['steps']}")
+    st.markdown(f"**Output.** {info['output']}")
+    st.markdown(f"**Suitable for.** {info['suitable']}")
+    st.markdown(f"**Limitations.** {info['limitations']}")
+
+
+def _load_results() -> dict | None:
+    if not METRICS_PATH.is_file():
+        return None
+    import json
+
+    return json.loads(METRICS_PATH.read_text())
+
+
+def _find_result(payload: dict, example_id: str, method: str) -> dict | None:
+    for row in payload.get("results", []):
+        if row.get("example_id") == example_id and row.get("method") == method:
+            return row
+    return None
+
+
+def _read_f0(path: Path):
+    frame = pd.read_csv(path)
+    return (
+        frame["time_s"].to_numpy(),
+        frame["f0_hz"].to_numpy(),
+        frame["voiced"].to_numpy().astype(bool),
+    )
+
+
+def _read_notes(path: Path) -> list[dict]:
+    if not path.is_file():
+        return []
+    frame = pd.read_csv(path)
+    notes = []
+    for row in frame.itertuples(index=False):
+        notes.append({"start": float(row.start_s), "end": float(row.end_s), "pitch": int(row.pitch_midi)})
+    return notes
+
+
+def _status_box(title: str, body: str, bad: bool = False) -> None:
+    if bad:
+        st.error(f"**{title}**\n\n{body}")
+    else:
+        st.success(f"**{title}**\n\n{body}")
+
+
+def _metric_table(title: str, rows: list[tuple[str, object, str]]) -> None:
+    st.markdown(f"**{title}**")
+    frame = pd.DataFrame(rows, columns=["Metric", "Value", "What it measures"])
+    st.dataframe(frame, hide_index=True, use_container_width=True)
+
+
+def _show_saved_metrics(result: dict) -> None:
+    if result.get("status") != "ok":
+        _status_box("This cached run failed", result.get("error") or "No error string was saved.", bad=True)
+        return
+    runtime = result.get("runtime_s_excluding_model_load")
+    peak = result.get("python_tracemalloc_peak_bytes")
+    _status_box(
+        "Execution status: ok",
+        f"Runtime excluding model load: {runtime:.3f} s. "
+        f"Python tracemalloc peak during the call: {peak} bytes. "
+        "Tracemalloc is not whole-process RSS. "
+        "Basic Pitch's ONNX load time is in the benchmark header, paid once per process, "
+        "and is not added into this per-example time."
+        if runtime is not None
+        else "No runtime was stored.",
+    )
+    pitch = result.get("pitch") or {}
+    if pitch.get("status") == "ok":
+        _metric_table(
+            "Monophonic pitch (50 cent tolerance). Not a note score.",
+            [
+                ("Raw pitch accuracy", pitch.get("raw_pitch_accuracy"), "mir_eval fraction of reference-voiced frames within 50 cents"),
+                ("Raw chroma accuracy", pitch.get("raw_chroma_accuracy"), "Same, ignoring octave"),
+                ("Overall accuracy", pitch.get("overall_accuracy"), "Pitch and voicing together"),
+                ("Voicing recall", pitch.get("voicing_recall"), "Voiced reference frames called voiced"),
+                ("Voicing false alarm", pitch.get("voicing_false_alarm"), "Unvoiced reference frames called voiced"),
+                ("Voicing accuracy", pitch.get("voicing_accuracy"), "Frame agreement, computed here"),
+                ("Median |cents| where both voiced", pitch.get("median_abs_cents_error_both_voiced"), "Not an mir_eval score"),
+                ("Mean |cents| where both voiced", pitch.get("mean_abs_cents_error_both_voiced"), "Not an mir_eval score"),
+            ],
+        )
+        if pitch.get("source"):
+            st.caption(
+                pitch["source"]
+                + " A cents error of 0 on those frames means the note's nominal MIDI "
+                "frequency matched the reference. It is not a continuous, sub-cent tracker."
+            )
+    elif pitch.get("status") == "not_applicable":
+        st.info(pitch.get("reason"))
+    onset = result.get("onset") or {}
+    if onset.get("status") == "ok":
+        _metric_table(
+            "Onset detection (50 ms window). Not a pitch score and not a note score.",
+            [
+                ("Precision", onset.get("precision"), "Matched estimates / estimates"),
+                ("Recall", onset.get("recall"), "Matched estimates / reference onsets"),
+                ("F1", onset.get("f1"), "Harmonic mean of precision and recall"),
+                ("Mean |timing error| of matches", onset.get("mean_abs_timing_error_s"), "Seconds, matched onsets only"),
+                ("Reference / estimate / matched", f"{onset.get('n_reference')} / {onset.get('n_estimated')} / {onset.get('n_matched')}", "Counts"),
+            ],
+        )
+        st.caption(
+            "mir_eval returns 0 precision, 0 recall, and 0 F1 when either onset list is empty. "
+            "A precision of 0 with zero estimates is that convention, not a measured false-positive rate. Use the counts."
+        )
+    notes = result.get("notes") or {}
+    if notes.get("status") == "ok":
+        with_off = notes["with_offsets"]
+        without = notes["without_offsets"]
+        timing = notes.get("timing_on_onset_pitch_matches") or {}
+        _metric_table(
+            "Note transcription. Offsets required, and offsets ignored, are separate rows.",
+            [
+                ("F1 with offsets", with_off.get("f1"), "Onset 50 ms, pitch 50 cents, offset max(20% of duration, 50 ms)"),
+                ("Precision / recall with offsets", f"{with_off.get('precision')} / {with_off.get('recall')}", "Same match rule"),
+                ("F1 without offsets", without.get("f1"), "Onset 50 ms and pitch 50 cents only"),
+                ("Precision / recall without offsets", f"{without.get('precision')} / {without.get('recall')}", "Offsets ignored"),
+                ("Mean |onset error| on onset+pitch matches", timing.get("mean_abs_onset_error_s"), "Seconds"),
+                ("Mean |offset error| on those matches", timing.get("mean_abs_offset_error_s"), "Seconds. Can be large even when onset F1 is high"),
+                ("Reference / estimate notes", f"{notes.get('n_reference')} / {notes.get('n_estimated')}", "Counts"),
+            ],
+        )
+        if notes.get("caveat"):
+            st.warning(notes["caveat"])
+        st.caption("Instrument assignment is not scored. Basic Pitch does not emit a General MIDI program.")
+    nmf = result.get("nmf") or {}
+    if nmf.get("status") == "ok":
+        _metric_table(
+            "NMF reconstruction. This is the factorization score.",
+            [
+                ("Relative Frobenius error", nmf.get("relative_frobenius"), "||V − WH||_F / ||V||_F at rank 8"),
+                ("sklearn reconstruction error", nmf.get("sklearn_reconstruction_err"), "Absolute Frobenius residual"),
+                ("Iterations / converged", f"{nmf.get('n_iter')} / {nmf.get('converged')}", "max_iter is 400"),
+            ],
+        )
+        if nmf.get("rank_sweep"):
+            st.markdown("**Rank sweep, reconstruction only** (A1 and B1). Not a transcription curve.")
+            st.dataframe(pd.DataFrame(nmf["rank_sweep"]), hide_index=True, use_container_width=True)
+
+
+def _show_prediction_plots(example: dict, method: str, audio: np.ndarray) -> None:
+    directory = PREDICTIONS_DIR / example["id"]
+    if method in {"autocorrelation", "yin", "pyin"}:
+        path = directory / f"{method}_f0.csv"
+        if path.is_file():
+            times, f0, voiced = _read_f0(path)
+            from mir_demo.metrics import notes_to_f0
+
+            ref, _voiced, _poly = notes_to_f0(example["notes"], times)
+            _show_figure(
+                plot_pitch(times, f0, voiced, times, ref, f"{example['id']} {method}"),
+                f"{example['id']}_{method}_pitch.png",
+            )
+    if method == "basic_pitch":
+        derived = directory / "basic_pitch_note_derived_f0.csv"
+        if derived.is_file() and example["polyphony"] == "monophonic":
+            times, f0, voiced = _read_f0(derived)
+            from mir_demo.metrics import notes_to_f0
+
+            ref, _flag, _poly = notes_to_f0(example["notes"], times)
+            _show_figure(
+                plot_pitch(times, f0, voiced, times, ref, "F0 implied by Basic Pitch notes"),
+                f"{example['id']}_basic_pitch_derived_f0.png",
+            )
+        notes = _read_notes(directory / "basic_pitch_notes.csv")
+        _show_figure(
+            plot_piano_roll(example["notes"], notes, "Reference and Basic Pitch", example["midi_end_s"] + 0.5),
+            f"{example['id']}_basic_pitch_roll.png",
+        )
+    if method == "spectral_flux":
+        onset_path = directory / "spectral_flux_onsets.csv"
+        # The flux curve itself is not in the CSV. Recompute the curve for the
+        # drawing only, and mark that the onset times come from the saved file.
+        from mir_demo.onset import spectral_flux_onsets
+
+        estimate = spectral_flux_onsets(audio)
+        saved = []
+        if onset_path.is_file():
+            saved = pd.read_csv(onset_path)["onset_s"].to_numpy()
+        st.caption(
+            "The onset markers are the saved benchmark times. The flux curve is redrawn "
+            "with the same function so the figure has a shape; it is not a second measurement."
+        )
+        _show_figure(
+            plot_onsets(estimate["times_s"], estimate["flux"], saved, reference_onsets(example["notes"]), "Spectral flux"),
+            f"{example['id']}_spectral_flux.png",
+        )
+    if method == "nmf":
+        notes = _read_notes(directory / "nmf_notes.csv")
+        st.caption("Piano roll of the naive decoder only. The NMF score is the reconstruction error above, not this picture.")
+        _show_figure(
+            plot_piano_roll(example["notes"], notes, "Reference and naive NMF decoder", example["midi_end_s"] + 0.5),
+            f"{example['id']}_nmf_decoder_roll.png",
+        )
+
+
+def _signal_views(example: dict, audio: np.ndarray, sample_rate: int) -> None:
+    st.subheader("Signal, before any decision")
+    _explain("stft")
+    _player(ROOT / example["audio"])
+    _show_figure(plot_waveform(audio, sample_rate, f"{example['id']} waveform"), f"{example['id']}_waveform.png")
+    magnitude, freqs, times = magnitude_spectrogram(audio)
+    _show_figure(
+        plot_spectrogram(magnitude, times, freqs, f"{example['id']} spectrogram"),
+        f"{example['id']}_spectrogram.png",
+    )
+    frame_index = st.slider("Spectrum frame", 0, max(0, times.shape[0] - 1), min(20, max(0, times.shape[0] - 1)))
+    # One frame of the selected recording. This check is not the page's result type.
+    st.markdown(
+        "**Frame spectrum.** This DFT-versus-FFT check is an illustrative calculation "
+        "on one frame of the selected recording. It is not the cached or live transcription score below."
+    )
+    _explain("dft")
+    start = int(round(times[frame_index] * sample_rate))
+    frame = audio[start : start + 2048]
+    if frame.shape[0] == 2048:
+        direct = direct_dft(frame[:64])
+        fast = fft_spectrum(frame[:64])
+        st.caption(
+            f"On the first 64 samples of this frame, max |DFT − FFT| = {np.max(np.abs(direct - fast)):.2e}. "
+            "That checks the implementation. It is not a transcription metric."
+        )
+        spec_freqs, spec_db = rfft_magnitude_db(frame, sample_rate)
+        _show_figure(plot_spectrum(spec_freqs, spec_db, f"Spectrum at {times[frame_index]:.2f} s"), "frame_spectrum.png")
+
+
+def _illustrative() -> None:
+    _banner("illustrative")
+    st.header("A sum of two sinusoids")
+    _explain("dft")
+    sample_rate = SAMPLE_RATE
+    times = np.arange(int(sample_rate * 1.0)) / sample_rate
+    signal = 0.4 * np.sin(2 * np.pi * 440 * times) + 0.2 * np.sin(2 * np.pi * 660 * times)
+    frame = signal[:256]
+    direct = direct_dft(frame)
+    fast = fft_spectrum(frame)
+    error = float(np.max(np.abs(direct - fast)))
+    st.write(
+        f"Max absolute difference between the direct DFT and `numpy.fft.fft` "
+        f"on a 256-sample frame: **{error:.3e}**."
+    )
+    st.caption("This number checks two implementations of one transform. It is not an accuracy against MIDI.")
+    freqs, db = rfft_magnitude_db(signal[:2048], sample_rate)
+    _show_figure(plot_spectrum(freqs, db, "Spectrum of 440 Hz + 660 Hz"), "illustrative_spectrum.png")
+    # A tone that steps from 440 to 660, so the spectrogram shows time and the spectrum does not.
+    stepped = np.concatenate(
+        [
+            0.4 * np.sin(2 * np.pi * 440 * times),
+            0.4 * np.sin(2 * np.pi * 660 * times),
+        ]
+    )
+    magnitude, spec_freqs, spec_times = magnitude_spectrogram(stepped)
+    _explain("stft")
+    _show_figure(
+        plot_spectrogram(magnitude, spec_times, spec_freqs, "Spectrogram of 440 Hz, then 660 Hz"),
+        "illustrative_spectrogram.png",
+    )
+    st.info(
+        "The spectrum of a single frame cannot show the step. The spectrogram can. "
+        "Neither one writes a MIDI note. That is why the later methods exist."
+    )
+
+
+def _compare(payload: dict | None) -> None:
+    _banner("cached")
+    st.header("Comparisons that share a task")
+    st.markdown(
+        "Each table is one task. Raw pitch accuracy is not onset F1, and onset F1 is not note F1. "
+        "The NMF decoder is not in the Basic Pitch table. These are synthetic FluidSynth clips, "
+        "not a public benchmark such as MAESTRO."
+    )
+    if payload is None or not METRICS_CSV_PATH.is_file():
+        st.error("No cached metrics. From the repository root run: `python scripts/run_benchmarks.py`")
+        return
+    frame = pd.read_csv(METRICS_CSV_PATH)
+    task = st.selectbox(
+        "Task",
+        [
+            "monophonic_pitch",
+            "onset_detection",
+            "note_transcription",
+            "spectrogram_factorization",
+            "runtime",
+        ],
+    )
+    subset = frame[frame["task"] == task].copy()
+    if task == "note_transcription":
+        st.caption(
+            "Rows whose note mentions the naive decoder are not Basic Pitch. "
+            "Do not average them together."
+        )
+    st.dataframe(subset, hide_index=True, use_container_width=True)
+    csv_bytes = subset.to_csv(index=False).encode()
+    st.download_button("Download this table", data=csv_bytes, file_name=f"{task}.csv", mime="text/csv")
+    hardware = payload.get("hardware") or {}
+    st.caption(
+        f"Machine that wrote the cache: {hardware.get('platform')} | "
+        f"Python {hardware.get('python')} | CPU {hardware.get('cpu_model')} "
+        f"x{hardware.get('cpu_count')} | MemTotal {hardware.get('memtotal_kb')} kB. "
+        f"{hardware.get('timing_scope')}"
+    )
+
+
+def _live_or_cached(kind: str) -> None:
+    try:
+        manifest = load_manifest()
+    except FileNotFoundError as exc:
+        st.error(str(exc))
+        return
+    examples = manifest["examples"]
+    labels = {item["id"]: f"{item['id']}  —  {item['description'][:80]}" for item in examples}
+    example_ids = [item["id"] for item in examples]
+    requested_example = st.query_params.get("example", example_ids[0])
+    example_index = example_ids.index(requested_example) if requested_example in example_ids else 0
+    example_id = st.sidebar.selectbox(
+        "Example",
+        example_ids,
+        index=example_index,
+        format_func=lambda key: labels[key],
+    )
+    example = next(item for item in examples if item["id"] == example_id)
+    method_ids = [key for key, _label in METHODS]
+    requested_method = st.query_params.get("method", method_ids[0])
+    method_index = method_ids.index(requested_method) if requested_method in method_ids else 0
+    method_key = st.sidebar.selectbox(
+        "Method",
+        method_ids,
+        index=method_index,
+        format_func=lambda key: dict(METHODS)[key],
+    )
+    st.sidebar.caption(example["description"])
+    if example.get("noise_snr_db_target") is not None:
+        st.sidebar.caption(
+            f"Target SNR {example['noise_snr_db_target']} dB, "
+            f"measured {example['noise_snr_db_measured']:.4f} dB. "
+            "White Gaussian noise. The mixture was not re-normalized."
+        )
+    audio, sample_rate = load_example_audio(example)
+    _banner(kind)
+    st.header(dict(METHODS)[method_key])
+    _explain(method_key)
+    _signal_views(example, audio, sample_rate)
+    st.subheader("This method")
+    if kind == "cached":
+        payload = _load_results()
+        if payload is None:
+            st.error("No cached results yet. Run `python scripts/run_benchmarks.py`.")
+            return
+        result = _find_result(payload, example_id, method_key)
+        if result is None:
+            st.error(f"No saved row for {example_id} / {method_key}.")
+            return
+        _show_saved_metrics(result)
+        _show_prediction_plots(example, method_key, audio)
+        return
+
+    st.caption("Press the button to run this method on the selected file. The comparison tab stays on the saved benchmark.")
+    if st.button("Run live inference", type="primary"):
+        session = None
+        if method_key == "basic_pitch":
+            from mir_demo.basic_pitch_runner import BasicPitchSession
+            from mir_demo.constants import BASIC_PITCH_ONNX
+
+            with st.spinner("Loading the ONNX checkpoint (once per session) and running predict..."):
+                if "bp_session" not in st.session_state:
+                    st.session_state["bp_session"] = BasicPitchSession(BASIC_PITCH_ONNX)
+                session = st.session_state["bp_session"]
+                record = run_method(
+                    example,
+                    method_key,
+                    audio,
+                    sample_rate,
+                    basic_pitch=session,
+                    audio_path=ROOT / example["audio"],
+                )
+        else:
+            with st.spinner("Running..."):
+                record = run_method(example, method_key, audio, sample_rate, audio_path=ROOT / example["audio"])
+        st.session_state["live_record"] = strip_estimates(record)
+        st.session_state["live_key"] = (example_id, method_key)
+        # Keep arrays for the plots of this run only.
+        st.session_state["live_estimate"] = {
+            "notes": (record.get("estimate") or {}).get("notes"),
+            "onset_times_s": (record.get("estimate") or {}).get("onset_times_s"),
+            "flux": (record.get("estimate") or {}).get("flux"),
+            "times_s": (record.get("estimate") or {}).get("times_s"),
+            "f0_hz": (record.get("estimate") or {}).get("f0_hz"),
+            "voiced": (record.get("estimate") or {}).get("voiced"),
+            "derived_f0": (record.get("estimate") or {}).get("derived_f0"),
+        }
+    if st.session_state.get("live_key") != (example_id, method_key):
+        st.info("No live run yet for this example and method.")
+        return
+    result = st.session_state["live_record"]
+    _show_saved_metrics(result)
+    estimate = st.session_state.get("live_estimate") or {}
+    if estimate.get("f0_hz") is not None and method_key in {"autocorrelation", "yin", "pyin"}:
+        from mir_demo.metrics import notes_to_f0
+
+        ref, _flag, _poly = notes_to_f0(example["notes"], estimate["times_s"])
+        _show_figure(
+            plot_pitch(estimate["times_s"], estimate["f0_hz"], estimate["voiced"], estimate["times_s"], ref, "Live pitch track"),
+            "live_pitch.png",
+        )
+    if method_key == "spectral_flux" and estimate.get("flux") is not None:
+        _show_figure(
+            plot_onsets(
+                estimate["times_s"],
+                estimate["flux"],
+                estimate["onset_times_s"],
+                reference_onsets(example["notes"]),
+                "Live spectral flux",
+            ),
+            "live_flux.png",
+        )
+    if estimate.get("notes") is not None and method_key in {"basic_pitch", "nmf"}:
+        title = "Live Basic Pitch" if method_key == "basic_pitch" else "Live naive NMF decoder"
+        _show_figure(
+            plot_piano_roll(example["notes"], estimate["notes"], title, example["midi_end_s"] + 0.5),
+            "live_roll.png",
+        )
+
+
+def main() -> None:
+    st.set_page_config(page_title="MIR transcription demo", layout="wide")
+    st.title("Artificial intelligence in music information retrieval")
+    st.caption(
+        "Controlled synthetic audio, not a microphone recording and not a public test set. "
+        "Classical methods and Basic Pitch solve different tasks, so they do not share one accuracy number."
+    )
+    mode_options = ["Cached genuine results", "Live inference", "Illustrative math example"]
+    mode_from_url = {"cached": 0, "live": 1, "illustrative": 2}.get(st.query_params.get("mode", "cached"), 0)
+    mode_label = st.sidebar.radio(
+        "What kind of result is on screen?",
+        mode_options,
+        index=mode_from_url,
+    )
+    st.sidebar.markdown("Startup on the laptop, after setup: `./start.sh`")
+    if mode_label == "Illustrative math example":
+        _illustrative()
+        return
+    page_options = ["Example and method", "Compare saved results"]
+    page_index = 1 if st.query_params.get("page") == "compare" else 0
+    page = st.sidebar.radio("Page", page_options, index=page_index)
+    if page == "Compare saved results":
+        _compare(_load_results())
+    else:
+        _live_or_cached("live" if mode_label == "Live inference" else "cached")
+
+
+main()
