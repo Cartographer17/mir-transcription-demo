@@ -1,18 +1,22 @@
 # Slide assets
 
-These files were exported for the talk. The PowerPoint was not edited. Each figure is one task. The numbers come from `outputs/metrics/comparisons/`, which is the newer comparison run, not the reviewed baseline `results.json`.
+These files were exported for the talk. The PowerPoint was not edited. Each figure is one task. Do not paste the numbers onto one leaderboard.
+
+Regenerate the plots with `python scripts/make_slide_assets.py`. That script only reads existing tables. It does not rerun models. The joined note tables come from `python scripts/build_like_for_like.py`, which also only reads.
 
 | File | What it shows | Source data |
 | --- | --- | --- |
-| `outputs/slides/pitch_accuracy_vs_noise.png` | Raw pitch accuracy versus noise on A1, four estimators | `outputs/metrics/comparisons/monophonic_pitch.csv` and `outputs/slides/pitch_A1.csv` |
+| `outputs/slides/pitch_accuracy_vs_noise.png` | Raw pitch accuracy versus noise on A1 | `outputs/metrics/comparisons/monophonic_pitch.csv` and `outputs/slides/pitch_A1.csv` |
 | `outputs/slides/onset_f1_vs_noise.png` | Onset F1 versus noise for A1, B1, and C1 | `outputs/metrics/comparisons/onset_comparison.csv` and `outputs/slides/onsets.csv` |
 | `outputs/slides/onset_f1.png` | Onset F1 for the A1 noise series and clean C2 | same onset CSV |
 | `outputs/slides/monophonic_note_f1_vs_noise.png` | Note F1 with and without offsets, pYIN + flux versus Basic Pitch, A1 noise series | `outputs/metrics/comparisons/monophonic_pipeline.csv` and `outputs/slides/monophonic_notes.csv` |
 | `outputs/slides/polyphonic_note_f1_vs_noise.png` | Note F1 without offsets, naive NMF decoder versus Basic Pitch, B1 and C1 | `outputs/metrics/comparisons/nmf_vs_basic_pitch.csv` |
-| `outputs/slides/multi_instrument_notes.csv` | The C-series rows of that same note table | `outputs/metrics/comparisons/nmf_vs_basic_pitch.csv` |
+| `outputs/slides/multi_instrument_notes.csv` | The C-series rows of that comparison, before MT3 was joined | `outputs/metrics/comparisons/nmf_vs_basic_pitch.csv` |
+| `outputs/slides/mt3_note_f1_vs_noise.png` | MT3 pitched-note F1 versus noise. Drum hits are not in the curve | `outputs/metrics/neural_models/mt3/scores.csv` |
+| `outputs/slides/mt3_pitched_f1_and_drum_counts.png` | The same F1, with the drum count annotated on each point, and the counts plotted beside it | `outputs/metrics/neural_models/mt3/scores.csv` and `outputs/slides/mt3_scores.csv` |
+| `outputs/slides/piano_note_f1_by_method.png` | A1 and B1 note F1 versus noise for every method that was scored on that clip, including Onsets and Frames | `outputs/metrics/like_for_like/monophonic_notes.csv` and `polyphonic_piano_notes.csv` |
+| `outputs/slides/method_taxonomy.png` | Transform, feature, decomposition, pipeline, neural model | No numeric series. The labels match `docs/METHOD_NOTES.md` |
+| `outputs/slides/audio_to_midi_workflow.png` | WAV, STFT, feature or network, notes, MIDI | No numeric series. The A1 workflow view in the app uses `data/audio/A1_scale_piano.wav` and `outputs/predictions/A1_scale_piano/basic_pitch.mid` |
+| `outputs/slides/like_for_like.md` | The three joined note tables, with `n_drum_notes` on the MT3 rows | `outputs/metrics/like_for_like/*.csv` |
 
-Regenerate with `python scripts/make_slide_assets.py`. That script only reads existing tables. It does not rerun models.
-
-| `outputs/slides/mt3_note_f1_vs_noise.png` | MT3 pitched-note F1 versus noise for A1, B1, and C1. Drum hits are excluded from this curve | `outputs/metrics/neural_models/mt3/scores.csv` and `outputs/slides/mt3_scores.csv` |
-
-There is no Onsets and Frames figure. That model did not run. See `docs/NEURAL_MODELS.md`.
+Talk outline these figures support: acoustics and representations (workflow, spectrogram in the app), traditional methods (pitch, onset, taxonomy), neural architectures (taxonomy and `docs/METHOD_NOTES.md`), pretrained systems (`docs/MODEL_CARDS.md`), and the per-objective benchmarks (`docs/BENCHMARK_SUMMARY.md`).

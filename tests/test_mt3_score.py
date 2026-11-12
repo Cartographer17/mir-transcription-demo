@@ -27,6 +27,15 @@ def test_drum_hits_are_counted_and_not_returned_as_pitched_notes(tmp_path: Path)
     assert notes[0]["program"] == 0
 
 
+def test_program_aware_rejects_a_right_pitch_on_the_wrong_program():
+    reference = [{"start": 0.0, "end": 0.5, "pitch": 69, "program": 73}]
+    estimated = [{"start": 0.0, "end": 0.5, "pitch": 69, "program": 66}]
+    aware = score_mt3.program_aware(reference, estimated)
+    assert aware["without_offsets"]["f1"] == 0.0
+    agnostic = score_mt3.note_metrics(reference, estimated)
+    assert agnostic["without_offsets"]["f1"] == 1.0
+
+
 def test_octave_heuristic_counts_a_twelve_semitone_miss():
     reference = [{"start": 0.0, "end": 0.5, "pitch": 60, "program": 0}]
     estimated = [{"start": 0.01, "end": 0.5, "pitch": 72, "program": 0}]

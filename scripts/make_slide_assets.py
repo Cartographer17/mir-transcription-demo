@@ -205,6 +205,163 @@ def mt3_figure() -> None:
     frame.to_csv(OUT / "mt3_scores.csv", index=False)
 
 
+def mt3_drums_figure() -> None:
+    """Pitched F1 with the drum count written on the same point. New file."""
+    path = REPO_ROOT / "outputs" / "metrics" / "neural_models" / "mt3" / "scores.csv"
+    if not path.is_file():
+        return
+    frame = pd.read_csv(path)
+    order = ["clean", "20 dB", "10 dB", "0 dB"]
+    families = (
+        ("A1_scale_piano", (0, 9)),
+        ("B1_block_chords", (0, -14)),
+        ("C1_piano_bass", (0, 11)),
+    )
+    fig, axes = plt.subplots(1, 2)
+    for family, offset in families:
+        ys = []
+        drums = []
+        for label in order:
+            eid = family if label == "clean" else f"{family}__snr{int(label.split()[0]):02d}db"
+            hit = frame[frame["example_id"] == eid].iloc[0]
+            ys.append(float(hit["f1_without_offsets"]))
+            drums.append(int(hit["n_drum_notes"]))
+        axes[0].plot(range(4), ys, marker="o", label=family.split("_")[0])
+        for x, y, count in zip(range(4), ys, drums):
+            if count:
+                axes[0].annotate(
+                    f"{count} drums",
+                    (x, y),
+                    textcoords="offset points",
+                    xytext=offset,
+                    ha="center",
+                    fontsize=9,
+                )
+        axes[1].plot(range(4), drums, marker="s", label=family.split("_")[0])
+    axes[0].set_xticks(range(4), order)
+    axes[0].set_ylim(-0.05, 1.22)
+    axes[0].set_ylabel("Pitched-note F1, offsets ignored")
+    axes[0].set_xlabel("Noise condition")
+    axes[0].legend(loc="lower left")
+    axes[0].set_title("Pitched F1. Each label is that point's drum count.")
+    axes[1].set_xticks(range(4), order)
+    axes[1].set_ylabel("Spurious drum events")
+    axes[1].set_xlabel("Noise condition")
+    axes[1].legend()
+    axes[1].set_title("Drum counts for the same three files.")
+    _save(fig, "mt3_pitched_f1_and_drum_counts.png")
+
+
+def taxonomy_figure() -> None:
+    fig, axis = plt.subplots()
+    axis.set_xlim(0, 16)
+    axis.set_ylim(0, 9)
+    axis.axis("off")
+    boxes = [
+        (0.3, 6.2, 3.0, 2.2, "Transform\nDFT / FFT\nSTFT"),
+        (3.6, 6.2, 3.2, 2.2, "Feature\nautocorrelation\nYIN / pYIN\nspectral flux"),
+        (7.1, 6.2, 3.0, 2.2, "Decomposition\nNMF\nV ≈ WH"),
+        (10.4, 6.2, 5.2, 2.2, "Neural model\nBasic Pitch: CNN\nOnsets and Frames: CNN+LSTM\nMT3: encoder-decoder"),
+        (0.3, 1.2, 7.4, 3.4, "Traditional pipeline\npYIN track + spectral-flux onsets\n→ one note at a time\nNaive NMF decoder is separate:\nloudest bin, not this pipeline"),
+        (8.2, 1.2, 7.4, 3.4, "What was run here\nBasic Pitch: in the repo, CPU\nMT3 and Onsets and Frames:\ncached VM MIDI only\nNeither is loaded by start.sh"),
+    ]
+    for x, y, w, h, text in boxes:
+        axis.add_patch(plt.Rectangle((x, y), w, h, fill=False, linewidth=1.5))
+        axis.text(x + w / 2, y + h / 2, text, ha="center", va="center", fontsize=12)
+    axis.set_title("Method taxonomy. These are different retrieval objectives.")
+    _save(fig, "method_taxonomy.png")
+
+
+def workflow_figure() -> None:
+    fig, axis = plt.subplots()
+    axis.set_xlim(0, 16)
+    axis.set_ylim(0, 9)
+    axis.axis("off")
+    steps = [
+        (0.4, 3.2, "1. WAV\ntrimmed by\n2.177 ms"),
+        (3.5, 3.2, "2. STFT\nHann 2048\nhop 10 ms"),
+        (6.6, 3.2, "3. Feature\nor network"),
+        (9.7, 3.2, "4. Notes\npitch, start, end"),
+        (12.8, 3.2, "5. MIDI\nfor a later\nsymbolic tool"),
+    ]
+    for x, y, text in steps:
+        axis.add_patch(plt.Rectangle((x, y), 2.6, 2.4, fill=False, linewidth=1.5))
+        axis.text(x + 1.3, y + 1.2, text, ha="center", va="center", fontsize=12)
+        if x < 12:
+            axis.annotate(
+                "",
+                xy=(x + 3.05, y + 1.2),
+                xytext=(x + 2.65, y + 1.2),
+                arrowprops={"arrowstyle": "->", "lw": 1.4},
+            )
+    axis.text(
+        8,
+        1.3,
+        "A1 example used in the app workflow view. The MIDI symmetry app is not in this repository.",
+        ha="center",
+        fontsize=12,
+    )
+    axis.set_title("Audio to MIDI. Analysis is not the same step as writing a note list.")
+    _save(fig, "audio_to_midi_workflow.png")
+
+
+def piano_methods_figure() -> None:
+    """Note F1 versus noise where the piano methods overlap. New file."""
+    mono = pd.read_csv(REPO_ROOT / "outputs" / "metrics" / "like_for_like" / "monophonic_notes.csv")
+    poly = pd.read_csv(REPO_ROOT / "outputs" / "metrics" / "like_for_like" / "polyphonic_piano_notes.csv")
+    order = ["clean", "20 dB", "10 dB", "0 dB"]
+    fig, axes = plt.subplots(1, 2, sharey=True)
+    panels = (
+        (axes[0], mono, "A1_scale_piano", "Monophonic A1. Offsets ignored."),
+        (axes[1], poly, "B1_block_chords", "Polyphonic B1. Offsets ignored."),
+    )
+    for axis, frame, family, title in panels:
+        methods = list(dict.fromkeys(frame["method"]))
+        for method in methods:
+            ys = []
+            for label in order:
+                eid = family if label == "clean" else f"{family}__snr{int(label.split()[0]):02d}db"
+                hit = frame[(frame["example_id"] == eid) & (frame["method"] == method)]
+                ys.append(float(hit["f1_without_offsets"].iloc[0]) if len(hit) else float("nan"))
+            axis.plot(range(4), ys, marker="o", label=method)
+        axis.set_xticks(range(4), order)
+        axis.set_ylim(-0.05, 1.05)
+        axis.set_xlabel("Noise condition")
+        axis.set_title(title)
+        axis.legend(fontsize=9)
+    axes[0].set_ylabel("Note F1, offsets ignored")
+    fig.suptitle("Piano clips only. MT3 drum counts are in the other MT3 figure, not in these F1 values.")
+    _save(fig, "piano_note_f1_by_method.png")
+
+
+def write_slide_tables() -> None:
+    joined = REPO_ROOT / "outputs" / "metrics" / "like_for_like"
+    lines = [
+        "# Like-for-like note tables",
+        "",
+        "Generated from the CSVs below. MT3 drum counts are a column on the same row as F1.",
+        "These are this corpus only.",
+        "",
+    ]
+    for name in ("monophonic_notes.csv", "polyphonic_piano_notes.csv", "multi_instrument_notes.csv"):
+        frame = pd.read_csv(joined / name)
+        lines.append(f"## {name}")
+        lines.append("")
+        lines.append("| " + " | ".join(frame.columns) + " |")
+        lines.append("| " + " | ".join("---" for _ in frame.columns) + " |")
+        for _, row in frame.iterrows():
+            cells = []
+            for column in frame.columns:
+                value = row[column]
+                if isinstance(value, float):
+                    cells.append(f"{value:.3f}")
+                else:
+                    cells.append(str(value))
+            lines.append("| " + " | ".join(cells) + " |")
+        lines.append("")
+    (OUT / "like_for_like.md").write_text("\n".join(lines) + "\n")
+
+
 def main() -> None:
     _style()
     onset_figure()
@@ -212,7 +369,12 @@ def main() -> None:
     pitch_figure()
     poly_figure()
     mt3_figure()
+    mt3_drums_figure()
+    taxonomy_figure()
+    workflow_figure()
+    piano_methods_figure()
     copy_sources()
+    write_slide_tables()
     print("wrote", OUT)
 
 

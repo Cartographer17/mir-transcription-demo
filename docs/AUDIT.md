@@ -149,7 +149,7 @@ The tests cover: DFT versus FFT; STFT versus librosa and a 440 Hz peak; autocorr
 
 Observed: on these 17 synthesized files, with the tolerances above, spectral flux matched every reference onset on the clean piano and bass-plus-piano examples and missed most onsets on the flute-plus-piano example. Basic Pitch's onset errors on matched notes were about 6–10 ms, and its offset errors were often tens or hundreds of milliseconds. YIN's fixed threshold emitted no voiced frames at 0 dB on A1, while pYIN and autocorrelation still produced voiced frames.
 
-Not inferred: that this ordering holds for recorded music, for other soundfonts, for other thresholds, or for Onsets and Frames and MT3, which were not run.
+Not inferred: that this ordering holds for recorded music, for other soundfonts, or for other thresholds. Onsets and Frames and MT3 were run later. Their cached scores are not part of the baseline files this paragraph describes.
 
 ## After the deployment review
 
@@ -177,6 +177,6 @@ Not done: a harmonic or template NMF. These comparison numbers have not had an i
 
 ## Onsets and Frames and MT3, after the later request
 
-Onsets and Frames did not run. The attempts and error text are in `docs/NEURAL_MODELS.md`. No file was saved under that name.
+Onsets and Frames later produced piano MIDI on the agent VM. The attempts, including the two failed installs, are in `docs/NEURAL_MODELS.md`. Those scores are not part of the baseline files.
 
 MT3 did run, in `/tmp/mt3-312`, not in the project `.venv`. Checkpoint `gs://mt3/checkpoints/mt3` (HTTPS listing of the same objects), 295 files, checkpoint-index SHA-256 `1a5ef8eddadfb4065840ed8e9c167b3856bd0a31218214b51fc69ea7593678b5`. Audio was resampled to 16 kHz. Scores are in `outputs/metrics/neural_models/mt3/scores.csv`, labeled new and not independently reviewed. Clean piano clips are at pitched-note F1 1.000 except B2 with offsets at 0.933. Clean C1 is 0.609. Noisy clips keep a high pitched-note F1 on A1 and also emit dozens of drum hits that are not in that F1 (66 drums on A1 at 0 dB). The baseline hashes above were checked again after this run and were unchanged.

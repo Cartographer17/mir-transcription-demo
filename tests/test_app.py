@@ -15,6 +15,10 @@ def test_new_comparison_page_is_separate_from_the_baseline():
     text = " ".join(getattr(item, "value", "") or "" for item in list(at.markdown) + list(at.caption))
     assert "NEW COMPARISON" in text
     assert "not yet independently reviewed" in text
+    at.selectbox[0].set_value("Monophonic notes").run()
+    assert not at.exception, at.exception
+    body = " ".join(getattr(item, "value", "") or "" for item in list(at.markdown) + list(at.text))
+    assert "A1_scale_piano__snr00db: pitched F1 0.938 with 66 spurious drum events" in body
 
 
 def test_app_starts_on_cached_results():

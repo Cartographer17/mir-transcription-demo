@@ -4,7 +4,7 @@ The slides already use most of the 30 minutes. This file is only the demonstrati
 
 Basic Pitch, when you reach it: it transcribes pitches and times. It does not separate instrument sources and it does not assign a General MIDI program.
 
-Onsets and Frames and MT3 are described in the slides and in `docs/METHODS.md`. They were not run. Do not show a score for them.
+Onsets and Frames and MT3 were evaluated on the agent VM. Their MIDI is cached. Neither is a live model on the presentation laptop: the checkpoints are not in this repository, and `./start.sh` does not load them. Do not promise a live click for either one. Onsets and Frames was scored on the piano clips only.
 
 ## 6–8 minute path
 
@@ -20,7 +20,7 @@ Sidebar: **Cached genuine results**, page **Example and method**.
 
 **6:00–7:30. One live click, or skip it.** Only if the previous clicks were smooth. Sidebar **Live inference**, example `A3_leaps`, method **YIN**, press **Run live inference**. Wait until the banner says **LIVE INFERENCE** and the status says ok. On the development VM that YIN call was about one second. If the laptop hesitates, switch straight back to **Cached genuine results**. Do not click Basic Pitch or pYIN live in the room. `scripts/warmup.py` runs in a different process and then exits, so it does not make the first Streamlit Basic Pitch click fast. The saved Basic Pitch rows are the result to show.
 
-**7:30–8:00. The boundary.** Say: Onsets and Frames and MT3 are real published models and they were not executed on this machine. Every number on screen is from these FluidSynth clips, not from a public test set.
+**7:30–8:00. The boundary.** Say: Onsets and Frames and MT3 were run on the development VM and the MIDI is cached. Neither is loaded by `./start.sh`, so do not promise a live click on the laptop. Every number on screen is from these FluidSynth clips, not from a public test set.
 
 ## 2–3 minute fallback
 
@@ -28,7 +28,7 @@ No live run. Cached results only. Three clicks.
 
 1. `A1_scale_piano`, **Autocorrelation F0**. Play a few seconds. Say the spectrogram is not a note list. Read raw pitch accuracy **0.979** at a 50 cent tolerance.
 2. `B1_block_chords`, **Basic Pitch**. Say it is pretrained multi-pitch transcription, not instrument separation. Read **0.774** without offsets and **0.645** with offsets.
-3. Close on one sentence: Onsets and Frames and MT3 were not run here, and these clips are synthetic.
+3. Close on one sentence: Onsets and Frames and MT3 exist here only as cached VM output, not as laptop live models. These clips are synthetic.
 
 ## Do not do in the room
 
@@ -45,4 +45,4 @@ Use this only if the 6–8 minute path is already finished. It is not part of th
 1. Task **Onset detection**, clip `A1_scale_piano`. Say both lists were scored with the same 50 ms onset metric after the same 30 ms merge. Flux F1 is 1.000. Basic Pitch's merged note starts are 0.968, with one extra attack.
 2. Switch the clip to `C2_flute_piano`. Flux recall is 0.25. Basic Pitch's onset recall is higher and its precision is lower. That is the same task, and it is still not a note score.
 3. If there is another minute, task **Monophonic audio-to-MIDI**, clip `A1_scale_piano`. The traditional pipeline is pYIN plus spectral flux. Its note F1 is 0.966 with or without offsets. Basic Pitch's no-offset F1 is 0.968 and its with-offset F1 is 0.774. Point at the three piano rolls.
-4. Only if asked about multi-instrument models: task **Multi-instrument notes**. MT3's cached pitched-note F1 on clean C1 is 0.609, and it does emit programs. Onsets and Frames did not run. Do not add this to the 6–8 minute path.
+4. Only if asked about multi-instrument models: task **Multi-instrument notes**. MT3's cached pitched-note F1 on clean C1 is 0.609, and it does emit programs. Onsets and Frames was not run on C1 or C2. Do not add this to the 6–8 minute path.

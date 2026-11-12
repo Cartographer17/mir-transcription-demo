@@ -1,5 +1,9 @@
 # Feasibility assessment
 
+This file is the first-day install log. It is not the final status. MT3 and, later, Onsets and Frames were run on this VM. See `docs/NEURAL_MODELS.md`. Sentences below that say either model was not executed describe only this earlier attempt. Neither checkpoint is loaded by `./start.sh`.
+
+
+
 Date of this assessment: 2026-11-12.
 
 This note records what was actually installed and executed on the development VM before the classroom demo was built. It is not a claim about the presenter's System76 laptop. Every timing below was measured on the VM described here.
@@ -92,7 +96,7 @@ fluidsynth -ni -g 0.5 -r 22050 -F /tmp/sf-test/one.wav \
 
 The renderer is usable. The corpus will downmix to mono, record the exact FluidSynth settings (including whether reverb and chorus are disabled), and keep MIDI note times as the reference. Acoustic decay after note-off is not the reference offset.
 
-## Onsets and Frames (not executed)
+## Onsets and Frames (not executed on this day)
 
 The original system is the Magenta implementation (Hawthorne et al., ISMIR 2018), distributed in the `magenta` package.
 
@@ -113,11 +117,11 @@ error: metadata-generation-failed
 
 `numpy.distutils` was removed from NumPy. The pinned Magenta 2.1.4 release is not installable on this Python. There is no separate `onsets-and-frames` wheel on PyPI. The official checkpoints are consumed through that Magenta code (or through the Magenta Colab-era TensorFlow 1.x graphs), not through a small CPU runtime analogous to Basic Pitch's ONNX file.
 
-Decision for the presentation: **do not integrate Onsets and Frames**. Do not run Kong et al.'s "High-resolution Piano Transcription" (`piano-transcription-inference`) and label it Onsets and Frames. That is a different model. The demo will describe Onsets and Frames from the paper and state that this environment did not execute it. No prediction files will be invented.
+Decision on this day: **do not integrate Onsets and Frames**. That decision was later reversed for a cached VM run of the official MAESTRO checkpoint on the piano clips only. Do not run Kong et al.'s "High-resolution Piano Transcription" (`piano-transcription-inference`) and label it Onsets and Frames. That is a different model. See `docs/NEURAL_MODELS.md`.
 
 A Python 3.10 environment plus historical TensorFlow might still be able to run Magenta, but that is a second environment, it was not brought up here, and it is not something to debug on the morning of the talk. Phase 2 will not be allowed to destabilize Phase 1.
 
-## MT3 (not executed)
+## MT3 (not executed on this day)
 
 The official code is [magenta/mt3](https://github.com/magenta/mt3). Its README points users to a Colab notebook for transcription. The checkpoint is not a small ONNX file.
 
@@ -129,7 +133,7 @@ Observed on this VM:
 
 That stack is a JAX / T5X research environment. It is not a CPU classroom install, and it downloads a checkpoint at inference time in the Colab path. This VM did not clone and build T5X. Doing so would compete with the Phase 1 environment for time and disk, and a successful build would still not meet "no downloads during the talk" unless the multi-gigabyte checkpoint were vendored and verified.
 
-Decision: **do not integrate MT3**. Describe it from Gardner et al., ICLR 2022, and state that it was not executed. No fake MIDI will be stored under that name.
+Decision on this day: **do not integrate MT3**. That decision was later reversed for a cached VM run only. The MIDI in `outputs/metrics/neural_models/mt3/` comes from the official checkpoint. It is not fake, and it is not a live laptop model. See `docs/NEURAL_MODELS.md`.
 
 ## What can be executed reliably for the talk
 
@@ -200,7 +204,7 @@ Cached rows in the UI are files written by `scripts/run_benchmarks.py`. Live mod
 2. **Python version.** The TensorFlow SavedModel inside basic-pitch 0.4.0 cannot load on Python 3.12. The demo depends on the ONNX file plus onnxruntime. `setup.sh` must install `basic-pitch==0.4.0 --no-deps` and fail if the ONNX hash does not match.
 3. **setuptools / resampy.** `setuptools` 70.3.0 is required so `pkg_resources` exists. A blind `pip install -U` will break pYIN and Basic Pitch's note decoder import (`resampy`).
 4. **Soundfont size.** FluidR3_GM is MIT-licensed and 142 MB. It is installed by apt, not committed. If apt fails on the laptop, synthesis cannot be repeated, but committed WAVs still play. Do not swap in another soundfont without recomputing every metric.
-5. **Onsets and Frames and MT3 will not run in this demo.** Slides that mention them need a spoken caveat: the live comparison is classical DSP plus Basic Pitch. Descriptions of the other two models are from the papers, not from a local run.
+5. **The talk path remains classical DSP plus Basic Pitch.** Onsets and Frames and MT3 were run later on the agent VM. Their cached scores are optional and are not loaded by `./start.sh`.
 6. **Synthetic audio.** FluidSynth piano is not a microphone recording and not the MAESTRO test set. High scores here are not a real-world benchmark. The UI and the audit will say that.
 7. **Acoustic vs MIDI timing.** Note-off in MIDI is not the end of the waveform. Offset F1 will move when the sustain tail or added noise confuses a decoder. That is a result, not a bug, and it is why both offset and no-offset note scores are reported.
 8. **NMF note lists can look arbitrarily bad or arbitrarily good depending on the decoder.** Only reconstruction error is a property of NMF itself. The naive decoder will be named as ours.

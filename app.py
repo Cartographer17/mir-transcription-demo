@@ -596,6 +596,46 @@ def _show_workflow() -> None:
         st.caption("This MIDI is a cached genuine transcription, not a new live run.")
 
 
+def _mt3_lines(frame: pd.DataFrame) -> None:
+    """Print pitched F1 and the drum count from the same row."""
+    if "n_drum_notes" not in frame.columns or "f1_without_offsets" not in frame.columns:
+        return
+    lines = []
+    for _, row in frame.iterrows():
+        drums = int(row["n_drum_notes"])
+        f1 = float(row["f1_without_offsets"])
+        lines.append(
+            f"{row['example_id']}: pitched F1 {f1:.3f} with {drums} spurious drum events"
+        )
+    if lines:
+        st.markdown("**MT3 pitched-note F1, with drum events on the same line**")
+        st.text("\n".join(lines))
+
+
+def _show_joined(filename: str) -> None:
+    path = ROOT / "outputs" / "metrics" / "like_for_like" / filename
+    if not path.is_file():
+        return
+    frame = pd.read_csv(path)
+    st.markdown("**Joined table. MT3 rows are cached VM output, not a live laptop model.**")
+    st.caption(
+        "Same reference notes and the same mir_eval note tolerances. "
+        "The 30 ms onset merge is not applied here. "
+        "Basic Pitch still uses its 127.7 ms minimum inside the decoder. "
+        "The pipeline and the NMF decoder drop notes under 50 ms. MT3 was not filtered. "
+        "n_drum_notes is 0 for every method except MT3, which can emit a drum channel. "
+        "A1 at 0 dB is the row to read with the drum count, not the F1 alone. "
+        "Onsets and Frames, when present, was scored with the same note function on the piano clips only. "
+        "Its runtime_s is start-to-written in the official script, and that interval includes a checkpoint restore."
+    )
+    mt3 = frame[frame["method"] == "mt3"] if "method" in frame.columns else frame.iloc[0:0]
+    _mt3_lines(mt3)
+    st.dataframe(frame, hide_index=True, use_container_width=True)
+    figure = ROOT / "outputs" / "slides" / "mt3_pitched_f1_and_drum_counts.png"
+    if figure.is_file() and not mt3.empty:
+        st.image(str(figure))
+
+
 def _new_comparisons() -> None:
     """Cached like-for-like results. This is not the reviewed baseline and not the talk path."""
     st.markdown(
@@ -638,6 +678,7 @@ def _new_comparisons() -> None:
         _show_onset_comparison(json.loads((ROOT / "outputs/metrics/comparisons/onset_comparison.json").read_text()))
     elif task == "Monophonic notes":
         _show_pipeline_comparison(json.loads((ROOT / "outputs/metrics/comparisons/monophonic_pipeline.json").read_text()))
+        _show_joined("monophonic_notes.csv")
     elif task == "Pitch":
         frame = pd.read_csv(ROOT / "outputs/metrics/comparisons/monophonic_pitch.csv")
         st.caption(
@@ -655,6 +696,7 @@ def _new_comparisons() -> None:
         )
         st.dataframe(frame, hide_index=True, use_container_width=True)
         st.image(str(ROOT / "outputs/metrics/comparisons/nmf_note_f1_vs_noise.png"))
+        _show_joined("polyphonic_piano_notes.csv")
     elif task == "Multi-instrument notes":
         frame = pd.read_csv(ROOT / "outputs/metrics/comparisons/nmf_vs_basic_pitch.csv")
         frame = frame[frame["example_id"].astype(str).str.startswith("C")]
@@ -669,8 +711,23 @@ def _new_comparisons() -> None:
             mt3 = mt3[mt3["example_id"].astype(str).str.startswith("C")]
             st.markdown("**MT3, a separate cached run. Not the reviewed baseline. Not Onsets and Frames.**")
             st.caption(
-                "Pitched-note F1 leaves drum hits out. Program-aware F1 also requires the "
-                "General MIDI program. Provenance is in docs/NEURAL_MODELS.md."
+                "Pitched-note F1 leaves drum hits out. Read n_drum_notes on the same row. "
+                "Program-aware F1 also requires the General MIDI program. "
+                "This table is cached VM output. ./start.sh does not load MT3."
+            )
+            _mt3_lines(mt3)
+            st.markdown(
+                "On clean C1 the reference is acoustic piano (program 0) and acoustic bass "
+                "(program 32). Four MT3 bass estimates are one octave higher than written. "
+                "Three of those use program 33, electric bass (finger), instead of acoustic bass. "
+                "One uses program 32 and is still an octave high. Those four are the "
+                "octave-heuristic estimates. The opening piano note and the opening bass note are missing."
+            )
+            st.markdown(
+                "On clean C2 the reference is piano and flute (program 73). MT3 also writes "
+                "program 66, tenor sax, on pitches that sit on the flute line. Those notes "
+                "can match when the program is ignored and fail when it is required. "
+                "That is why the program-aware F1 is lower than the instrument-agnostic F1."
             )
             st.dataframe(mt3, hide_index=True, use_container_width=True)
 

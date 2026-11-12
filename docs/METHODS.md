@@ -90,7 +90,7 @@ General neural-network language follows Simon J. D. Prince, *Understanding Deep 
 5. **Output.** Note events: start, end, MIDI pitch, amplitude, and a MIDI file written by the official code. No instrument program.
 6. **Suitable for.** Multi-pitch note transcription on CPU, and it is most reliable on single-instrument audio. Several notes may be active at once. The ONNX file is a few hundred kilobytes. After one process-wide load (0.25 s on the VM), a clip in this corpus took about 0.1–0.2 s.
 7. **Unsuitable for.** Instrument-source separation and instrument assignment. It does not unmix a flute from a piano, and it does not write a General MIDI program. The paper title says "instrument-agnostic," which means one network is applied to many instruments, not that the network labels or separates them. Also unsuitable: treating a cents error of 0 on the note-derived F0 as sub-cent tracking. That F0 is the nominal frequency of the MIDI pitch, sampled on the 10 ms grid, and only on monophonic files. A correct note has error 0 by construction. Offset errors on this corpus are often much larger than onset errors; see B3 in the audit.
-8. **Compared with.** YIN and pYIN on monophonic raw pitch accuracy, with the quantization caveat above. Spectral flux is not given a shared "winner" with Basic Pitch, because one emits attacks and the other emits notes. Onsets and Frames and MT3 are not in the comparison: they did not run.
+8. **Compared with.** YIN and pYIN on monophonic raw pitch accuracy, with the quantization caveat above. Spectral flux is not given a shared "winner" with Basic Pitch, because one emits attacks and the other emits notes. Onsets and Frames was not run. MT3 was run later on the agent VM. Its scores are in `outputs/metrics/neural_models/mt3/`, not in the Basic Pitch pitch table, and they are not a live laptop model.
 
 **Checkpoint actually used.** `basic-pitch` 0.4.0, file `models/basic_pitch/nmp.onnx`, SHA-256 `2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec`, backend ONNX Runtime 1.31.1, `CPUExecutionProvider`. The TensorFlow SavedModel in the same wheel does not load on Python 3.12, because that wheel depends on `tensorflow<2.15.1`, which has no 3.12 wheel. The ONNX file is Spotify's conversion of the ICASSP 2022 model, not a different architecture we trained.
 
@@ -98,23 +98,27 @@ General neural-network language follows Simon J. D. Prince, *Understanding Deep 
 
 **Decoding, in one sentence.** Posteriorgrams become notes when the onset and frame probabilities clear the thresholds and the note is long enough; the MIDI file is that list.
 
-## Onsets and Frames — described, not executed
+## Onsets and Frames — cached VM MIDI, not a laptop live model
 
 Hawthorne, Elsen, Song, Roberts, Simon, Raffel, and Engel, "Onsets and Frames: Dual-Objective Piano Transcription," ISMIR 2018.
 
 The acoustic model is a convolutional stack on a log-mel spectrogram, then a bidirectional LSTM, with two heads: one for onsets and one for frame activity. The frame head is conditioned on the onset posterior. The training losses are the onset loss and the frame loss; that is the "dual objective." Parameters would move by backpropagation through those losses (Prince, chapters 6, 7, 10, and the recurrent discussion in chapter 12). Decoding turns onset peaks and frame activations into piano notes. The model is piano-specific. The later MAESTRO paper (Hawthorne et al., ICLR 2019) trains the same family on a larger piano set.
 
-**This repository did not run it.** `pip install magenta==2.1.4` on Python 3.12 failed while building the pinned stack (`numpy.distutils` is gone, so the old `numba` metadata step fails). There is no small ONNX stand-in that is actually this model. Kong, Li, Song, and Wang's high-resolution piano transcription is a different system and is not used under this name.
+**What ran.** After two failed installs, the official script wrote piano MIDI on the agent VM. Scores are in `outputs/metrics/neural_models/onsets_and_frames/`. Provenance is in `docs/NEURAL_MODELS.md`. The first `pip install magenta==2.1.4` on Python 3.12 failed while building the pinned stack (`numpy.distutils` is gone, so the old `numba` metadata step fails). There is no small ONNX stand-in that is actually this model. Kong, Li, Song, and Wang's high-resolution piano transcription is a different system and is not used under this name.
+
+**What did not run.** `./start.sh` does not load this checkpoint. The Python 3.8 environment is not in the repository. A live click on the System76 laptop is not established. The model was not run on the multi-instrument clips.
 
 What it would have been suitable for: piano, where onset spikes are sharp. What it is unsuitable for, even in the paper's own terms: arbitrary instruments and multitrack scores. MT3 is the model in this list that tries that.
 
-## MT3 — described, not executed
+## MT3 — evaluated on the agent VM, not wired into the laptop demo
 
 Gardner, Simon, Manilow, Hawthorne, and Engel, "MT3: Multi-Task Multitrack Music Transcription," ICLR 2022.
 
-MT3 is an encoder-decoder Transformer (a T5-style model; Prince, chapter 12) trained on several transcription datasets at once. The input is a log-mel spectrogram tokenized for the encoder. The decoder emits a sequence of event tokens that include time, pitch, and instrument. Training minimizes the token loss, which updates every weight by gradient descent. Inference is autoregressive decoding of that token sequence into notes. The official distribution is the [magenta/mt3](https://github.com/magenta/mt3) repository and a Colab notebook. `t5x` is not on PyPI; `setup.py` installs T5X, Flax, and SeqIO from git and expects TensorFlow. The checkpoint is downloaded at transcription time in the Colab path.
+MT3 is an encoder-decoder Transformer (a T5-style model; Prince, chapter 12) trained on several transcription datasets at once. The input is a log-mel spectrogram. The decoder emits event tokens for time, pitch, and instrument. Training minimizes the token loss. Inference is that decoder with frozen weights. The official distribution is [magenta/mt3](https://github.com/magenta/mt3). `t5x` is not on PyPI. `setup.py` installs T5X, Flax, and SeqIO from git.
 
-**This repository did not run it,** and it did not invent MIDI under the name MT3. It is the model you would point to for multitrack, multi-instrument output. It is unsuitable for a one-command CPU classroom install on the morning of the talk.
+**What ran.** An isolated Python 3.12 environment on the agent VM loaded the official `mt3` checkpoint and wrote MIDI for every clip in this corpus. Scores are in `outputs/metrics/neural_models/mt3/scores.csv`. Provenance is in `docs/NEURAL_MODELS.md` and `docs/MODEL_CARDS.md`.
+
+**What did not run.** `./start.sh` does not load MT3. The checkpoint shards are not in the repository. A live MT3 click on the System76 laptop is not established. Do not describe the cached VM run as something the laptop will repeat during the talk.
 
 ## Architectures, and which of these models use them
 
@@ -123,9 +127,9 @@ These are the families a deep-learning course already knows. Only Basic Pitch, a
 | Family | What it computes | Inductive bias that matters in MIR | Cost | Which named model uses it |
 | --- | --- | --- | --- | --- |
 | MLP (Prince, ch. 3–4) | A stack of affine maps and pointwise nonlinearities on a fixed-length vector | None about time or frequency neighborhood | Cheap if the vector is small | Not the backbone of Basic Pitch, Onsets and Frames, or MT3. Fully connected layers can still appear as heads. |
-| CNN (Prince, ch. 10) | Shared local filters over a grid | A note's shape in time and frequency repeats across the spectrogram; the same filter can find it anywhere | Moderate. Basic Pitch's ONNX file is under 300 KB and runs on CPU | Basic Pitch (the executed model). Onsets and Frames' acoustic front-end (not executed). |
-| LSTM / GRU | A hidden state updated at each frame | The next frame depends on the recent past, which fits an onset that should stay "on" | Sequential, so a long clip does not parallelize like a convolution | Onsets and Frames uses a bidirectional LSTM after the convolutions (not executed). Basic Pitch's published stack in `models.py` is convolutional, not recurrent. |
-| Transformer (Prince, ch. 12) | Attention over a sequence, so any frame can depend on any other | A note's end can depend on context far from its start; a decoder can emit a variable-length event list | Heavy if the model is T5-sized. Not the classroom CPU path here | MT3 (not executed). |
+| CNN (Prince, ch. 10) | Shared local filters over a grid | A note's shape in time and frequency repeats across the spectrogram; the same filter can find it anywhere | Moderate. Basic Pitch's ONNX file is under 300 KB and runs on CPU | Basic Pitch (in the repo). Onsets and Frames' acoustic front end (cached VM MIDI only). |
+| LSTM / GRU | A hidden state updated at each frame | The next frame depends on the recent past, which fits an onset that should stay "on" | Sequential, so a long clip does not parallelize like a convolution | Onsets and Frames uses a bidirectional LSTM after the convolutions. Cached VM MIDI only. Basic Pitch's published stack is convolutional. |
+| Transformer (Prince, ch. 12) | Attention over a sequence, so any frame can depend on any other | A note's end can depend on context far from its start; a decoder can emit a variable-length event list | The VM run was a few seconds per clip on CPU. The laptop demo does not include it | MT3, cached VM outputs only. |
 
 Learning, in the sense of the course: a loss is computed on paired examples, and gradient descent changes weights (Prince, chapters 6 and 7). Applying Basic Pitch in this demo does not do that. The weights stay the file on disk.
 
