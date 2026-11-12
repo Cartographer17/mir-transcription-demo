@@ -550,6 +550,52 @@ def _num(value) -> str:
     return f"{float(value):.3f}"
 
 
+def _show_workflow() -> None:
+    """Sections 9–10: audio, spectrogram, a feature, then notes and a MIDI file."""
+    import json
+    st.markdown(
+        "Continuous audio is analyzed, then turned into notes. The MIDI file is what a "
+        "separate symbolic tool, such as the MIDI symmetry application, could read. "
+        "That application is not part of this demo."
+    )
+    example_id = "A1_scale_piano"
+    audio_path = ROOT / "data" / "audio" / f"{example_id}.wav"
+    audio, sample_rate = sf.read(str(audio_path), always_2d=False, dtype="float64")
+    _player(audio_path)
+    _show_figure(plot_waveform(np.asarray(audio), int(sample_rate), "1. Waveform"), "workflow_waveform.png")
+    magnitude, freqs, times = magnitude_spectrogram(np.asarray(audio))
+    _show_figure(plot_spectrogram(magnitude, times, freqs, "2. Spectrogram"), "workflow_spectrogram.png")
+    onset_payload = json.loads((ROOT / "outputs/metrics/comparisons/onset_comparison.json").read_text())
+    row = next(item for item in onset_payload["rows"] if item["example_id"] == example_id)
+    fig, axis = plt.subplots(figsize=(9, 2.8))
+    axis.plot(row["flux_times_s"], row["flux"], color="#1f4e79", linewidth=0.7)
+    axis.plot(row["spectral_flux_onsets_s"], np.full(len(row["spectral_flux_onsets_s"]), max(row["flux"]) * 0.9), "v", color="#c45c26")
+    axis.set_xlabel("Time (s)")
+    axis.set_title("3. Spectral-flux onsets, a feature, not yet MIDI")
+    _show_figure(fig, "workflow_flux.png")
+    pipe = json.loads((ROOT / "outputs/metrics/comparisons/monophonic_pipeline.json").read_text())
+    notes = next(item for item in pipe["rows"] if item["example_id"] == example_id)
+    manifest = load_manifest()
+    example = next(item for item in manifest["examples"] if item["id"] == example_id)
+    fig, axes = plt.subplots(2, 1, figsize=(9, 4.2), sharex=True)
+    from mir_demo.plotting import _draw_roll
+
+    _draw_roll(axes[0], example["notes"], "#1f4e79")
+    _draw_roll(axes[1], notes["basic_pitch_notes"], "#c45c26")
+    axes[0].set_title("4. Reference MIDI")
+    axes[1].set_title("5. Basic Pitch notes, cached")
+    _show_figure(fig, "workflow_notes.png")
+    midi_path = ROOT / "outputs" / "predictions" / example_id / "basic_pitch.mid"
+    if midi_path.is_file():
+        st.download_button(
+            "Download the cached Basic Pitch MIDI",
+            data=midi_path.read_bytes(),
+            file_name="A1_scale_piano_basic_pitch.mid",
+            mime="audio/midi",
+        )
+        st.caption("This MIDI is a cached genuine transcription, not a new live run.")
+
+
 def _new_comparisons() -> None:
     """Cached like-for-like results. This is not the reviewed baseline and not the talk path."""
     st.markdown(
@@ -570,20 +616,29 @@ def _new_comparisons() -> None:
         return
     import json
 
+    st.caption(
+        "Grouped by the musical feature being retrieved. FFT, YIN, and NMF are not complete "
+        "audio-to-MIDI systems. The pYIN-plus-flux pipeline and the naive NMF decoder are. "
+        "Basic Pitch is a trained note model. It does not separate instruments."
+    )
     task = st.selectbox(
-        "Comparison task",
+        "Retrieved musical feature",
         [
-            "Onset detection",
-            "Monophonic audio-to-MIDI",
-            "Monophonic pitch",
-            "Naive NMF decoder vs Basic Pitch",
+            "Workflow: audio to notes",
+            "Pitch",
+            "Onsets",
+            "Monophonic notes",
+            "Polyphonic notes",
+            "Multi-instrument notes",
         ],
     )
-    if task == "Onset detection":
+    if task == "Workflow: audio to notes":
+        _show_workflow()
+    elif task == "Onsets":
         _show_onset_comparison(json.loads((ROOT / "outputs/metrics/comparisons/onset_comparison.json").read_text()))
-    elif task == "Monophonic audio-to-MIDI":
+    elif task == "Monophonic notes":
         _show_pipeline_comparison(json.loads((ROOT / "outputs/metrics/comparisons/monophonic_pipeline.json").read_text()))
-    elif task == "Monophonic pitch":
+    elif task == "Pitch":
         frame = pd.read_csv(ROOT / "outputs/metrics/comparisons/monophonic_pitch.csv")
         st.caption(
             "Recomputed from the reviewed baseline pitch CSVs. Runtimes were not re-measured. "
@@ -591,14 +646,33 @@ def _new_comparisons() -> None:
         )
         st.dataframe(frame, hide_index=True, use_container_width=True)
         st.image(str(ROOT / "outputs/metrics/comparisons/monophonic_pitch_vs_noise.png"))
-    else:
+    elif task == "Polyphonic notes":
         frame = pd.read_csv(ROOT / "outputs/metrics/comparisons/nmf_vs_basic_pitch.csv")
+        frame = frame[frame["example_id"].astype(str).str.startswith("B")]
         st.warning(
             "The NMF column is this repository's naive loudest-bin decoder. "
             "It is not a published transcription system and it is not the monophonic pipeline."
         )
         st.dataframe(frame, hide_index=True, use_container_width=True)
         st.image(str(ROOT / "outputs/metrics/comparisons/nmf_note_f1_vs_noise.png"))
+    elif task == "Multi-instrument notes":
+        frame = pd.read_csv(ROOT / "outputs/metrics/comparisons/nmf_vs_basic_pitch.csv")
+        frame = frame[frame["example_id"].astype(str).str.startswith("C")]
+        st.caption(
+            "Instrument-agnostic note scores for the naive NMF decoder and Basic Pitch. "
+            "Neither of those two assigns a General MIDI program."
+        )
+        st.dataframe(frame, hide_index=True, use_container_width=True)
+        mt3_csv = ROOT / "outputs" / "metrics" / "neural_models" / "mt3" / "scores.csv"
+        if mt3_csv.is_file():
+            mt3 = pd.read_csv(mt3_csv)
+            mt3 = mt3[mt3["example_id"].astype(str).str.startswith("C")]
+            st.markdown("**MT3, a separate cached run. Not the reviewed baseline. Not Onsets and Frames.**")
+            st.caption(
+                "Pitched-note F1 leaves drum hits out. Program-aware F1 also requires the "
+                "General MIDI program. Provenance is in docs/NEURAL_MODELS.md."
+            )
+            st.dataframe(mt3, hide_index=True, use_container_width=True)
 
 
 def _show_onset_comparison(payload: dict) -> None:

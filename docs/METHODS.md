@@ -129,6 +129,22 @@ These are the families a deep-learning course already knows. Only Basic Pitch, a
 
 Learning, in the sense of the course: a loss is computed on paired examples, and gradient descent changes weights (Prince, chapters 6 and 7). Applying Basic Pitch in this demo does not do that. The weights stay the file on disk.
 
+## Taxonomy of what was benchmarked
+
+These are not interchangeable systems. A transform does not emit MIDI. A feature extractor emits a pitch track or onset times. A complete transcription system emits notes.
+
+| Method | Class | Objective on this corpus | Implementation and provenance | Reference | Metric | Limitation |
+| --- | --- | --- | --- | --- | --- | --- |
+| DFT / FFT / STFT | Representation | Show frequency content over time | `mir_demo/signal.py`, NumPy and a Hann STFT matched to librosa | None. Not a transcription | Numerical agreement of DFT and FFT; spectrogram shape | Does not choose notes |
+| Autocorrelation, YIN, pYIN | Feature extractor | One F0 per frame on monophonic audio | This repo (autocorrelation, YIN); `librosa.pyin` 0.11.0 (Mauch and Dixon 2014) | MIDI-derived F0, 10 ms grid, monophonic clips only | Raw pitch accuracy, voicing recall and false alarm, cents error, 50 cents | One period per frame. YIN's 0.1 threshold can mark every frame unvoiced |
+| Spectral flux | Feature extractor | Attack times | `mir_demo/onset.py` | Note starts, merged within 30 ms in the new onset comparison; 50 ms `mir_eval.onset` | Precision, recall, F1, timing error | No pitch and no offset |
+| NMF | Matrix decomposition | Reconstruct a magnitude spectrogram | scikit-learn 1.9.1, rank 8, Frobenius | The spectrogram itself | Relative Frobenius error | Not a note list |
+| Naive NMF decoder | Traditional pipeline, custom | Turn factors into notes | Loudest-bin rule in `mir_demo/nmf_decompose.py`. Not Smaragdis and Brown | Reference MIDI | Note F1 with and without offsets | Peak bin is often a harmonic. Not a published system |
+| pYIN + spectral flux | Traditional pipeline | Monophonic audio to MIDI | `mir_demo/comparisons.py`. pYIN for pitch, flux for onsets. No reference input | Reference MIDI, monophonic clips | Note F1 with and without offsets, onset and offset error | One note at a time. Misses onsets the flux misses |
+| Basic Pitch | Trained neural transcription model | Notes, including chords, without instrument labels | `basic-pitch` 0.4.0, ONNX `nmp.onnx`, SHA-256 `2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec`. Inference only | Reference MIDI. Instrument-agnostic | Note F1 with and without offsets; onset F1 after the 30 ms merge | Does not assign instruments. Offset errors are often large |
+| Onsets and Frames | Trained neural piano model | Piano notes | Not executed. See `docs/NEURAL_MODELS.md` | — | — | Magenta 2.1.4 did not install |
+| MT3 | Trained neural multi-instrument model | Notes plus instrument programs | Official `mt3` checkpoint, isolated Python 3.12 env, JAX on CPU. See `docs/NEURAL_MODELS.md`. Not Onsets and Frames | Reference MIDI. Pitched notes, drums reported separately | Note F1 with and without offsets; program-aware F1 | Drum hits under noise are not in the pitched F1. Checkpoint is not in the git repo |
+
 ## What the tolerances mean
 
 All of these are the defaults of mir_eval 0.8.2 unless noted.

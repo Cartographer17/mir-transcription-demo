@@ -1,0 +1,1105 @@
+{
+  "label": "NEW / not yet independently reviewed",
+  "model": "MT3",
+  "implementation": "magenta/mt3 commit 7ecf19d75f5d5863ef46c5b47aceba0ab3bcbff9",
+  "not_onsets_and_frames": true,
+  "checkpoint": {
+    "name": "mt3",
+    "source": "https://storage.googleapis.com/mt3/checkpoints/mt3/",
+    "files": 295,
+    "bytes": 171589452,
+    "checkpoint_index_sha256": "1a5ef8eddadfb4065840ed8e9c167b3856bd0a31218214b51fc69ea7593678b5"
+  },
+  "environment": {
+    "isolated_venv": "/tmp/mt3-312",
+    "python": "3.12.3",
+    "jax": "0.12.0.1",
+    "tensorflow": "2.21.0",
+    "note_seq": "0.0.5",
+    "t5x_package_version": "0.0.0",
+    "t5x_git_commit_from_install_log": "2045b332cf19887885a74ef1bd6b2adb2a7ca634",
+    "device": "CpuDevice",
+    "audio_sample_rate_hz": 16000,
+    "model_load_s": 0.863
+  },
+  "hardware": {
+    "hostname": "cursor",
+    "platform": "Linux-6.12.113+-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "python_implementation": "CPython",
+    "cpu_model": "Intel(R) Xeon(R) Processor",
+    "cpu_count": 4,
+    "machine": "x86_64",
+    "memtotal_kb": 16387328,
+    "gpu": "none detected (nvidia-smi is not used; this record assumes CPU execution)",
+    "timing_scope": "Wall times in this file were measured on this machine with time.perf_counter. They are not System76 Pop!_OS laptop timings unless hostname and platform say so."
+  },
+  "scoring": {
+    "agnostic": "mir_eval.transcription, all notes, programs ignored",
+    "program_aware": "Same tolerances, micro-averaged inside each General MIDI program",
+    "tolerances": "onset 50 ms, pitch 50 cents, offsets max(0.2 * duration, 50 ms) when required"
+  },
+  "rows": [
+    {
+      "example_id": "A1_scale_piano",
+      "condition": "A",
+      "polyphony": "monophonic",
+      "snr": "clean",
+      "agnostic": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 15,
+        "n_estimated": 15,
+        "with_offsets": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "average_overlap_ratio": 0.9899762755439611
+        },
+        "without_offsets": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "average_overlap_ratio": 0.9899762755439611
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 15,
+          "mean_abs_onset_error_s": 0.0006060606060606173,
+          "median_abs_onset_error_s": 0.0,
+          "mean_abs_offset_error_s": 0.004545454545454527,
+          "median_abs_offset_error_s": 0.0
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable"
+      },
+      "program_aware": {
+        "without_offsets": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n_matched": 15,
+          "n_reference": 15,
+          "n_estimated": 15
+        },
+        "with_offsets": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n_matched": 15,
+          "n_reference": 15,
+          "n_estimated": 15
+        }
+      },
+      "n_octave_heuristic": 0,
+      "programs_estimated": [
+        0
+      ],
+      "predict_s": 1.33,
+      "n_estimated": 15,
+      "n_drum_notes": 0
+    },
+    {
+      "example_id": "A2_melody_rests",
+      "condition": "A",
+      "polyphony": "monophonic",
+      "snr": "clean",
+      "agnostic": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 6,
+        "n_estimated": 6,
+        "with_offsets": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "average_overlap_ratio": 0.958326421597584
+        },
+        "without_offsets": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "average_overlap_ratio": 0.958326421597584
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 6,
+          "mean_abs_onset_error_s": 0.004545454545454491,
+          "median_abs_onset_error_s": 0.004545454545454408,
+          "mean_abs_offset_error_s": 0.009848484848484773,
+          "median_abs_offset_error_s": 0.004545454545454408
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable"
+      },
+      "program_aware": {
+        "without_offsets": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n_matched": 6,
+          "n_reference": 6,
+          "n_estimated": 6
+        },
+        "with_offsets": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n_matched": 6,
+          "n_reference": 6,
+          "n_estimated": 6
+        }
+      },
+      "n_octave_heuristic": 0,
+      "programs_estimated": [
+        0
+      ],
+      "predict_s": 2.9,
+      "n_estimated": 6,
+      "n_drum_notes": 0
+    },
+    {
+      "example_id": "A3_leaps",
+      "condition": "A",
+      "polyphony": "monophonic",
+      "snr": "clean",
+      "agnostic": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 8,
+        "n_estimated": 8,
+        "with_offsets": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "average_overlap_ratio": 0.9977272727272727
+        },
+        "without_offsets": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "average_overlap_ratio": 0.9977272727272727
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 8,
+          "mean_abs_onset_error_s": 0.0,
+          "median_abs_onset_error_s": 0.0,
+          "mean_abs_offset_error_s": 0.0011363636363636576,
+          "median_abs_offset_error_s": 0.0
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable"
+      },
+      "program_aware": {
+        "without_offsets": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n_matched": 8,
+          "n_reference": 8,
+          "n_estimated": 8
+        },
+        "with_offsets": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n_matched": 8,
+          "n_reference": 8,
+          "n_estimated": 8
+        }
+      },
+      "n_octave_heuristic": 0,
+      "programs_estimated": [
+        0
+      ],
+      "predict_s": 1.04,
+      "n_estimated": 8,
+      "n_drum_notes": 0
+    },
+    {
+      "example_id": "B1_block_chords",
+      "condition": "B",
+      "polyphony": "polyphonic_piano",
+      "snr": "clean",
+      "agnostic": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 12,
+        "n_estimated": 12,
+        "with_offsets": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "average_overlap_ratio": 0.993222768222768
+        },
+        "without_offsets": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "average_overlap_ratio": 0.993222768222768
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 12,
+          "mean_abs_onset_error_s": 0.002272727272727315,
+          "median_abs_onset_error_s": 0.0,
+          "mean_abs_offset_error_s": 0.00454545454545463,
+          "median_abs_offset_error_s": 0.00454545454545463
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable"
+      },
+      "program_aware": {
+        "without_offsets": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n_matched": 12,
+          "n_reference": 12,
+          "n_estimated": 12
+        },
+        "with_offsets": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n_matched": 12,
+          "n_reference": 12,
+          "n_estimated": 12
+        }
+      },
+      "n_octave_heuristic": 0,
+      "programs_estimated": [
+        0
+      ],
+      "predict_s": 1.09,
+      "n_estimated": 12,
+      "n_drum_notes": 0
+    },
+    {
+      "example_id": "B2_two_voices",
+      "condition": "B",
+      "polyphony": "polyphonic_piano",
+      "snr": "clean",
+      "agnostic": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 15,
+        "n_estimated": 15,
+        "with_offsets": {
+          "precision": 0.9333333333333333,
+          "recall": 0.9333333333333333,
+          "f1": 0.9333333333333333,
+          "average_overlap_ratio": 0.9798717029809468
+        },
+        "without_offsets": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "average_overlap_ratio": 0.9478802561155504
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 15,
+          "mean_abs_onset_error_s": 0.004848484848484798,
+          "median_abs_onset_error_s": 0.009090909090908816,
+          "mean_abs_offset_error_s": 0.039696969696969654,
+          "median_abs_offset_error_s": 0.009090909090908816
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable"
+      },
+      "program_aware": {
+        "without_offsets": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n_matched": 15,
+          "n_reference": 15,
+          "n_estimated": 15
+        },
+        "with_offsets": {
+          "precision": 0.9333333333333333,
+          "recall": 0.9333333333333333,
+          "f1": 0.9333333333333333,
+          "n_matched": 14,
+          "n_reference": 15,
+          "n_estimated": 15
+        }
+      },
+      "n_octave_heuristic": 0,
+      "programs_estimated": [
+        0
+      ],
+      "predict_s": 1.2,
+      "n_estimated": 15,
+      "n_drum_notes": 0
+    },
+    {
+      "example_id": "B3_staggered_chord",
+      "condition": "B",
+      "polyphony": "polyphonic_piano",
+      "snr": "clean",
+      "agnostic": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 6,
+        "n_estimated": 6,
+        "with_offsets": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "average_overlap_ratio": 0.9933764144788645
+        },
+        "without_offsets": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "average_overlap_ratio": 0.9933764144788645
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 6,
+          "mean_abs_onset_error_s": 0.0,
+          "median_abs_onset_error_s": 0.0,
+          "mean_abs_offset_error_s": 0.011363636363636465,
+          "median_abs_offset_error_s": 0.00909090909090926
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable"
+      },
+      "program_aware": {
+        "without_offsets": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n_matched": 6,
+          "n_reference": 6,
+          "n_estimated": 6
+        },
+        "with_offsets": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n_matched": 6,
+          "n_reference": 6,
+          "n_estimated": 6
+        }
+      },
+      "n_octave_heuristic": 0,
+      "programs_estimated": [
+        0
+      ],
+      "predict_s": 1.17,
+      "n_estimated": 6,
+      "n_drum_notes": 0
+    },
+    {
+      "example_id": "C1_piano_bass",
+      "condition": "C",
+      "polyphony": "multi_instrument",
+      "snr": "clean",
+      "agnostic": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 12,
+        "n_estimated": 11,
+        "with_offsets": {
+          "precision": 0.6363636363636364,
+          "recall": 0.5833333333333334,
+          "f1": 0.6086956521739131,
+          "average_overlap_ratio": 0.9739790653103345
+        },
+        "without_offsets": {
+          "precision": 0.6363636363636364,
+          "recall": 0.5833333333333334,
+          "f1": 0.6086956521739131,
+          "average_overlap_ratio": 0.9739790653103345
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 7,
+          "mean_abs_onset_error_s": 0.003896103896103969,
+          "median_abs_onset_error_s": 0.0,
+          "mean_abs_offset_error_s": 0.009740259740259763,
+          "median_abs_offset_error_s": 0.009090909090908816
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable"
+      },
+      "program_aware": {
+        "without_offsets": {
+          "precision": 0.6363636363636364,
+          "recall": 0.5833333333333334,
+          "f1": 0.6086956521739131,
+          "n_matched": 7,
+          "n_reference": 12,
+          "n_estimated": 11
+        },
+        "with_offsets": {
+          "precision": 0.6363636363636364,
+          "recall": 0.5833333333333334,
+          "f1": 0.6086956521739131,
+          "n_matched": 7,
+          "n_reference": 12,
+          "n_estimated": 11
+        }
+      },
+      "n_octave_heuristic": 4,
+      "programs_estimated": [
+        0,
+        32,
+        33
+      ],
+      "predict_s": 1.83,
+      "n_estimated": 11,
+      "n_drum_notes": 0
+    },
+    {
+      "example_id": "C2_flute_piano",
+      "condition": "C",
+      "polyphony": "multi_instrument",
+      "snr": "clean",
+      "agnostic": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 28,
+        "n_estimated": 24,
+        "with_offsets": {
+          "precision": 0.875,
+          "recall": 0.75,
+          "f1": 0.8076923076923077,
+          "average_overlap_ratio": 0.9765069371719122
+        },
+        "without_offsets": {
+          "precision": 1.0,
+          "recall": 0.8571428571428571,
+          "f1": 0.923076923076923,
+          "average_overlap_ratio": 0.8768258752202281
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 24,
+          "mean_abs_onset_error_s": 0.008238636363636599,
+          "median_abs_onset_error_s": 0.00909090909090926,
+          "mean_abs_offset_error_s": 0.05842803030303062,
+          "median_abs_offset_error_s": 0.009090909090909705
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable"
+      },
+      "program_aware": {
+        "without_offsets": {
+          "precision": 0.7083333333333334,
+          "recall": 0.6071428571428571,
+          "f1": 0.6538461538461539,
+          "n_matched": 17,
+          "n_reference": 28,
+          "n_estimated": 24
+        },
+        "with_offsets": {
+          "precision": 0.625,
+          "recall": 0.5357142857142857,
+          "f1": 0.576923076923077,
+          "n_matched": 15,
+          "n_reference": 28,
+          "n_estimated": 24
+        }
+      },
+      "n_octave_heuristic": 6,
+      "programs_estimated": [
+        0,
+        66,
+        73
+      ],
+      "predict_s": 3.15,
+      "n_estimated": 24,
+      "n_drum_notes": 0
+    },
+    {
+      "example_id": "A1_scale_piano__snr20db",
+      "condition": "D",
+      "polyphony": "monophonic",
+      "snr": "20 dB",
+      "agnostic": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 15,
+        "n_estimated": 15,
+        "with_offsets": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "average_overlap_ratio": 0.9904329004329004
+        },
+        "without_offsets": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "average_overlap_ratio": 0.9904329004329004
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 15,
+          "mean_abs_onset_error_s": 0.0024242424242424104,
+          "median_abs_onset_error_s": 0.0,
+          "mean_abs_offset_error_s": 0.0024242424242424104,
+          "median_abs_offset_error_s": 0.0
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable"
+      },
+      "program_aware": {
+        "without_offsets": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n_matched": 15,
+          "n_reference": 15,
+          "n_estimated": 15
+        },
+        "with_offsets": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n_matched": 15,
+          "n_reference": 15,
+          "n_estimated": 15
+        }
+      },
+      "n_octave_heuristic": 0,
+      "programs_estimated": [
+        0
+      ],
+      "predict_s": 1.76,
+      "n_estimated": 15,
+      "n_drum_notes": 26
+    },
+    {
+      "example_id": "A1_scale_piano__snr10db",
+      "condition": "D",
+      "polyphony": "monophonic",
+      "snr": "10 dB",
+      "agnostic": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 15,
+        "n_estimated": 15,
+        "with_offsets": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "average_overlap_ratio": 0.9940043290043289
+        },
+        "without_offsets": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "average_overlap_ratio": 0.9940043290043289
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 15,
+          "mean_abs_onset_error_s": 0.0012121212121212347,
+          "median_abs_onset_error_s": 0.0,
+          "mean_abs_offset_error_s": 0.0018181818181818225,
+          "median_abs_offset_error_s": 0.0
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable"
+      },
+      "program_aware": {
+        "without_offsets": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n_matched": 15,
+          "n_reference": 15,
+          "n_estimated": 15
+        },
+        "with_offsets": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n_matched": 15,
+          "n_reference": 15,
+          "n_estimated": 15
+        }
+      },
+      "n_octave_heuristic": 0,
+      "programs_estimated": [
+        0
+      ],
+      "predict_s": 3.15,
+      "n_estimated": 15,
+      "n_drum_notes": 37
+    },
+    {
+      "example_id": "A1_scale_piano__snr00db",
+      "condition": "D",
+      "polyphony": "monophonic",
+      "snr": "0 dB",
+      "agnostic": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 15,
+        "n_estimated": 17,
+        "with_offsets": {
+          "precision": 0.8823529411764706,
+          "recall": 1.0,
+          "f1": 0.9375,
+          "average_overlap_ratio": 0.9790942533860985
+        },
+        "without_offsets": {
+          "precision": 0.8823529411764706,
+          "recall": 1.0,
+          "f1": 0.9375,
+          "average_overlap_ratio": 0.9790942533860985
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 15,
+          "mean_abs_onset_error_s": 0.0024242424242424585,
+          "median_abs_onset_error_s": 0.0,
+          "mean_abs_offset_error_s": 0.008181818181818335,
+          "median_abs_offset_error_s": 0.00909090909090926
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable"
+      },
+      "program_aware": {
+        "without_offsets": {
+          "precision": 0.8823529411764706,
+          "recall": 1.0,
+          "f1": 0.9375,
+          "n_matched": 15,
+          "n_reference": 15,
+          "n_estimated": 17
+        },
+        "with_offsets": {
+          "precision": 0.8823529411764706,
+          "recall": 1.0,
+          "f1": 0.9375,
+          "n_matched": 15,
+          "n_reference": 15,
+          "n_estimated": 17
+        }
+      },
+      "n_octave_heuristic": 2,
+      "programs_estimated": [
+        0
+      ],
+      "predict_s": 5.12,
+      "n_estimated": 17,
+      "n_drum_notes": 66
+    },
+    {
+      "example_id": "B1_block_chords__snr20db",
+      "condition": "D",
+      "polyphony": "polyphonic_piano",
+      "snr": "20 dB",
+      "agnostic": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 12,
+        "n_estimated": 12,
+        "with_offsets": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "average_overlap_ratio": 0.9864045864045864
+        },
+        "without_offsets": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "average_overlap_ratio": 0.9864045864045864
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 12,
+          "mean_abs_onset_error_s": 0.006818181818181736,
+          "median_abs_onset_error_s": 0.009090909090908927,
+          "mean_abs_offset_error_s": 0.00681818181818189,
+          "median_abs_offset_error_s": 0.00909090909090915
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable"
+      },
+      "program_aware": {
+        "without_offsets": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n_matched": 12,
+          "n_reference": 12,
+          "n_estimated": 12
+        },
+        "with_offsets": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n_matched": 12,
+          "n_reference": 12,
+          "n_estimated": 12
+        }
+      },
+      "n_octave_heuristic": 0,
+      "programs_estimated": [
+        0
+      ],
+      "predict_s": 1.62,
+      "n_estimated": 12,
+      "n_drum_notes": 0
+    },
+    {
+      "example_id": "B1_block_chords__snr10db",
+      "condition": "D",
+      "polyphony": "polyphonic_piano",
+      "snr": "10 dB",
+      "agnostic": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 12,
+        "n_estimated": 9,
+        "with_offsets": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.8571428571428571,
+          "average_overlap_ratio": 0.9642883157075295
+        },
+        "without_offsets": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.8571428571428571,
+          "average_overlap_ratio": 0.9642883157075295
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 9,
+          "mean_abs_onset_error_s": 0.0030303030303030867,
+          "median_abs_onset_error_s": 0.0,
+          "mean_abs_offset_error_s": 0.03333333333333344,
+          "median_abs_offset_error_s": 0.029545454545454763
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable"
+      },
+      "program_aware": {
+        "without_offsets": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.8571428571428571,
+          "n_matched": 9,
+          "n_reference": 12,
+          "n_estimated": 9
+        },
+        "with_offsets": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.8571428571428571,
+          "n_matched": 9,
+          "n_reference": 12,
+          "n_estimated": 9
+        }
+      },
+      "n_octave_heuristic": 0,
+      "programs_estimated": [
+        0
+      ],
+      "predict_s": 3.11,
+      "n_estimated": 9,
+      "n_drum_notes": 57
+    },
+    {
+      "example_id": "B1_block_chords__snr00db",
+      "condition": "D",
+      "polyphony": "polyphonic_piano",
+      "snr": "0 dB",
+      "agnostic": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 12,
+        "n_estimated": 7,
+        "with_offsets": {
+          "precision": 0.8571428571428571,
+          "recall": 0.5,
+          "f1": 0.631578947368421,
+          "average_overlap_ratio": 0.9305279872965463
+        },
+        "without_offsets": {
+          "precision": 0.8571428571428571,
+          "recall": 0.5,
+          "f1": 0.631578947368421,
+          "average_overlap_ratio": 0.9305279872965463
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 6,
+          "mean_abs_onset_error_s": 0.00909090909090915,
+          "median_abs_onset_error_s": 0.00909090909090915,
+          "mean_abs_offset_error_s": 0.06590909090909092,
+          "median_abs_offset_error_s": 0.06590909090909092
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable"
+      },
+      "program_aware": {
+        "without_offsets": {
+          "precision": 0.8571428571428571,
+          "recall": 0.5,
+          "f1": 0.631578947368421,
+          "n_matched": 6,
+          "n_reference": 12,
+          "n_estimated": 7
+        },
+        "with_offsets": {
+          "precision": 0.8571428571428571,
+          "recall": 0.5,
+          "f1": 0.631578947368421,
+          "n_matched": 6,
+          "n_reference": 12,
+          "n_estimated": 7
+        }
+      },
+      "n_octave_heuristic": 1,
+      "programs_estimated": [
+        0
+      ],
+      "predict_s": 1.77,
+      "n_estimated": 7,
+      "n_drum_notes": 17
+    },
+    {
+      "example_id": "C1_piano_bass__snr20db",
+      "condition": "D",
+      "polyphony": "multi_instrument",
+      "snr": "20 dB",
+      "agnostic": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 12,
+        "n_estimated": 12,
+        "with_offsets": {
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "f1": 0.6666666666666666,
+          "average_overlap_ratio": 0.9775162337662333
+        },
+        "without_offsets": {
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "f1": 0.6666666666666666,
+          "average_overlap_ratio": 0.9775162337662333
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 8,
+          "mean_abs_onset_error_s": 0.0034090909090909727,
+          "median_abs_onset_error_s": 0.0,
+          "mean_abs_offset_error_s": 0.007954545454545568,
+          "median_abs_offset_error_s": 0.00909090909090926
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable"
+      },
+      "program_aware": {
+        "without_offsets": {
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "f1": 0.6666666666666666,
+          "n_matched": 8,
+          "n_reference": 12,
+          "n_estimated": 12
+        },
+        "with_offsets": {
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "f1": 0.6666666666666666,
+          "n_matched": 8,
+          "n_reference": 12,
+          "n_estimated": 12
+        }
+      },
+      "n_octave_heuristic": 4,
+      "programs_estimated": [
+        0,
+        32
+      ],
+      "predict_s": 3.09,
+      "n_estimated": 12,
+      "n_drum_notes": 20
+    },
+    {
+      "example_id": "C1_piano_bass__snr10db",
+      "condition": "D",
+      "polyphony": "multi_instrument",
+      "snr": "10 dB",
+      "agnostic": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 12,
+        "n_estimated": 10,
+        "with_offsets": {
+          "precision": 0.7,
+          "recall": 0.5833333333333334,
+          "f1": 0.6363636363636365,
+          "average_overlap_ratio": 0.9974025974025974
+        },
+        "without_offsets": {
+          "precision": 0.7,
+          "recall": 0.5833333333333334,
+          "f1": 0.6363636363636365,
+          "average_overlap_ratio": 0.9974025974025974
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 7,
+          "mean_abs_onset_error_s": 0.0,
+          "median_abs_onset_error_s": 0.0,
+          "mean_abs_offset_error_s": 0.001298701298701323,
+          "median_abs_offset_error_s": 0.0
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable"
+      },
+      "program_aware": {
+        "without_offsets": {
+          "precision": 0.7,
+          "recall": 0.5833333333333334,
+          "f1": 0.6363636363636365,
+          "n_matched": 7,
+          "n_reference": 12,
+          "n_estimated": 10
+        },
+        "with_offsets": {
+          "precision": 0.7,
+          "recall": 0.5833333333333334,
+          "f1": 0.6363636363636365,
+          "n_matched": 7,
+          "n_reference": 12,
+          "n_estimated": 10
+        }
+      },
+      "n_octave_heuristic": 3,
+      "programs_estimated": [
+        0,
+        32
+      ],
+      "predict_s": 3.1,
+      "n_estimated": 10,
+      "n_drum_notes": 13
+    },
+    {
+      "example_id": "C1_piano_bass__snr00db",
+      "condition": "D",
+      "polyphony": "multi_instrument",
+      "snr": "0 dB",
+      "agnostic": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 12,
+        "n_estimated": 11,
+        "with_offsets": {
+          "precision": 0.7272727272727273,
+          "recall": 0.6666666666666666,
+          "f1": 0.6956521739130435,
+          "average_overlap_ratio": 0.9227763436609859
+        },
+        "without_offsets": {
+          "precision": 0.7272727272727273,
+          "recall": 0.6666666666666666,
+          "f1": 0.6956521739130435,
+          "average_overlap_ratio": 0.9227763436609859
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 8,
+          "mean_abs_onset_error_s": 0.008238636363636392,
+          "median_abs_onset_error_s": 0.00909090909090915,
+          "mean_abs_offset_error_s": 0.04005681818181814,
+          "median_abs_offset_error_s": 0.014772727272727382
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable"
+      },
+      "program_aware": {
+        "without_offsets": {
+          "precision": 0.6363636363636364,
+          "recall": 0.5833333333333334,
+          "f1": 0.6086956521739131,
+          "n_matched": 7,
+          "n_reference": 12,
+          "n_estimated": 11
+        },
+        "with_offsets": {
+          "precision": 0.6363636363636364,
+          "recall": 0.5833333333333334,
+          "f1": 0.6086956521739131,
+          "n_matched": 7,
+          "n_reference": 12,
+          "n_estimated": 11
+        }
+      },
+      "n_octave_heuristic": 3,
+      "programs_estimated": [
+        0,
+        32
+      ],
+      "predict_s": 2.31,
+      "n_estimated": 11,
+      "n_drum_notes": 36
+    }
+  ]
+}

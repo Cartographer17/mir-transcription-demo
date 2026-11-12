@@ -173,4 +173,10 @@ Monophonic pipeline: pYIN plus spectral flux, rules in the comparison header. On
 
 The pitch table and the NMF-versus-Basic Pitch table were recomputed from the baseline prediction CSVs. Their runtimes were copied from the baseline JSON, not measured again. Basic Pitch's median absolute cents error recomputed to about `4.9e-7`, which is the same zero the baseline reported, up to floating-point rounding of an exact MIDI frequency.
 
-Not done: a harmonic or template NMF. No new model. These comparison numbers have not had an independent review.
+Not done: a harmonic or template NMF. These comparison numbers have not had an independent review.
+
+## Onsets and Frames and MT3, after the later request
+
+Onsets and Frames did not run. The attempts and error text are in `docs/NEURAL_MODELS.md`. No file was saved under that name.
+
+MT3 did run, in `/tmp/mt3-312`, not in the project `.venv`. Checkpoint `gs://mt3/checkpoints/mt3` (HTTPS listing of the same objects), 295 files, checkpoint-index SHA-256 `1a5ef8eddadfb4065840ed8e9c167b3856bd0a31218214b51fc69ea7593678b5`. Audio was resampled to 16 kHz. Scores are in `outputs/metrics/neural_models/mt3/scores.csv`, labeled new and not independently reviewed. Clean piano clips are at pitched-note F1 1.000 except B2 with offsets at 0.933. Clean C1 is 0.609. Noisy clips keep a high pitched-note F1 on A1 and also emit dozens of drum hits that are not in that F1 (66 drums on A1 at 0 dB). The baseline hashes above were checked again after this run and were unchanged.
