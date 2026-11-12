@@ -50,13 +50,30 @@ def show_presentation() -> None:
         <style>
         header {visibility: hidden;}
         footer {visibility: hidden;}
-        .block-container {padding-top: 0.4rem; padding-bottom: 0.2rem; max-width: 100%;}
-        div[data-testid="stRadio"] label {font-size: 1.15rem;}
+        .block-container {padding-top: 0.35rem; padding-bottom: 0.15rem; max-width: 100%;}
+        [data-testid="stRadio"] [data-testid="stWidgetLabel"] p,
+        [data-testid="stSlider"] [data-testid="stWidgetLabel"] p {
+          font-size: 1.35rem !important;
+          font-weight: 700;
+        }
+        [data-testid="stRadio"] label p {
+          font-size: 1.25rem !important;
+        }
+        .stButton button {
+          font-size: 1.25rem !important;
+          min-height: 3.1rem;
+          white-space: normal;
+        }
+        [data-testid="stCaptionContainer"] p {
+          font-size: 1.15rem !important;
+          line-height: 1.35;
+        }
+        h2 { font-size: 2rem !important; }
         </style>
         """,
         unsafe_allow_html=True,
     )
-    st.markdown("## From the recording to the notes")
+    st.markdown("<h2 style='font-size:2rem;margin:0 0 0.3rem 0'>From the recording to the notes</h2>", unsafe_allow_html=True)
     controls = st.columns([1.2, 1.6, 1.1])
     with controls[0]:
         st.radio(
@@ -94,31 +111,56 @@ def show_presentation() -> None:
     note_row = load_score_row(piece_id, "note_transcription", model_id)
     left, right = st.columns([2.5, 1.0], gap="small")
     with right:
-        st.markdown("**Note transcription**")
+        st.markdown("<div style='font-size:1.45rem;font-weight:800'>Note transcription</div>", unsafe_allow_html=True)
         st.markdown(
-            f"<div style='font-size:1.35rem;line-height:1.35'>"
+            f"<div style='font-size:1.55rem;line-height:1.4'>"
             f"F1 without offsets <b>{float(note_row['f1']):.3f}</b><br>"
             f"F1 with offsets <b>{float(note_row['f1_with_offsets']):.3f}</b></div>",
             unsafe_allow_html=True,
         )
+        st.markdown(
+            """
+            <div style="font-size:1.2rem;line-height:1.45">
+            <div><span style="display:inline-block;width:22px;height:14px;background:#0072B2;margin-right:6px"></span>matched, including the release</div>
+            <div><span style="display:inline-block;width:22px;height:14px;background:#E69F00;margin-right:6px"></span>attack and pitch match, release does not</div>
+            <div><span style="display:inline-block;width:18px;height:12px;border:2px solid #D55E00;margin-right:6px"></span>missing from the estimate</div>
+            <div><span style="display:inline-block;width:22px;height:14px;background:#009E73;margin-right:6px"></span>extra estimate</div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
         if model_id == "mt3":
             drums = int(float(note_row["n_drum_notes"]))
-            st.markdown(f"MT3 pitched-note F1, with **{drums}** spurious drum events.")
-        st.markdown("**Onset detection, a separate task**")
-        st.caption("Not ranked with the note F1 above.")
+            st.markdown(
+                f"<div style='font-size:1.25rem'>MT3 pitched-note F1, with <b>{drums}</b> spurious drum events.</div>",
+                unsafe_allow_html=True,
+            )
+        st.markdown(
+            "<div style='font-size:1.45rem;font-weight:800;margin-top:0.6rem'>Onset detection, a separate task</div>",
+            unsafe_allow_html=True,
+        )
+        st.markdown(
+            "<div style='font-size:1.15rem'>Not ranked with the note F1 above.</div>",
+            unsafe_allow_html=True,
+        )
         flux = load_score_row(piece_id, "onset_detection", "spectral_flux")
         attacks = load_score_row(piece_id, "onset_detection", "basic_pitch_onsets")
         st.markdown(
-            f"Spectral flux F1 **{float(flux['f1']):.3f}**  \n"
-            f"Basic Pitch note-start F1 **{float(attacks['f1']):.3f}**"
+            f"<div style='font-size:1.3rem;line-height:1.45'>"
+            f"Spectral flux F1 <b>{float(flux['f1']):.3f}</b><br>"
+            f"Basic Pitch note-start F1 <b>{float(attacks['f1']):.3f}</b></div>",
+            unsafe_allow_html=True,
         )
         if (
             piece_id == ERROR_PASSAGE["piece"]
             and model_id == ERROR_PASSAGE["model"]
             and abs(st.session_state.pres_span[0] - ERROR_PASSAGE["t0"]) < 1e-6
         ):
-            st.markdown("**What to point at**")
-            st.markdown(passage_explanation())
+            st.markdown("<div style='font-size:1.35rem;font-weight:800;margin-top:0.5rem'>What to point at</div>", unsafe_allow_html=True)
+            st.markdown(
+                f"<div style='font-size:1.15rem;line-height:1.4'>{passage_explanation()}</div>",
+                unsafe_allow_html=True,
+            )
 
     duration = 25.0
     with left:
@@ -150,7 +192,7 @@ def show_presentation() -> None:
             t0,
             t1,
         )
-        st.components.v1.html(html_doc, height=620, scrolling=False)
+        st.components.v1.html(html_doc, height=630, scrolling=False)
 
 
 def _slice_synth(piece_id: str, name: str, t0: float, t1: float) -> bytes | None:

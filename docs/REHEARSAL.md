@@ -24,9 +24,23 @@ Do this once on the laptop that will be in the room, after `./setup.sh` has fini
 
 4. If a yellow soundfont warning is visible, read it and leave it. The committed WAV files are what the page plays. Do not regenerate.
 
+## Offline rehearsal checklist
+
+Do this on the laptop, with the browser at 100% zoom and the projector set to 1920×1080.
+
+1. Turn Wi-Fi off.
+2. From the repository root, run `./start.sh`.
+3. Confirm the first page is **Example and method** with **Cached genuine results**. Play a few seconds of `A1_scale_piano`. You should hear the scale from the laptop speakers or the room output.
+4. Sidebar: **Presentation demo**. Leave the piece on **Bach, BWV 850** and the model on **Basic Pitch**. Press play on **Original recording**. The vertical line should move. Then press play on **Synthesized from predicted MIDI**. That sound is a piano render, not the recording.
+5. Click **MT3**, then **Onsets and Frames**, then **Naive NMF**, then back to **Basic Pitch**. The note F1 numbers should change. The onset box stays a separate task.
+6. Click **Error passage, 3.0–6.5 s**. The sentence should say Basic Pitch releases MIDI pitch 73 at 5.424 s, earlier than the reference hold to 6.103 s. Do not say Basic Pitch ignores the pedal.
+7. Switch the piece to **Chopin, Op. 15 No. 1** and select **Onsets and Frames**. Read the warning that this recording is in the v1 validation split.
+8. If the page asks the network for anything, or a player stays silent, stop and use the cached synthetic page instead. Do not click **Live inference**, Basic Pitch live, or pYIN live. Do not run `scripts/run_benchmarks.py` or `scripts/build_corpus.py`.
+9. Fallback: sidebar **Cached genuine results**, page **Example and method**, the 2–3 minute path in `docs/DEMO_SEQUENCE.md`.
+
 ## In the room
 
-Follow the 6–8 minute path in `docs/DEMO_SEQUENCE.md`. If the room is behind, use the 2–3 minute fallback on that same page. Both stay on cached results except for one optional YIN click.
+Follow the 6–8 minute path in `docs/DEMO_SEQUENCE.md` for the synthetic clips. Use the Presentation demo section of that file when you show the real recordings. If the room is behind, use the 2–3 minute fallback. Both stay on cached results except for one optional YIN click on the synthetic page.
 
 ## If something fails
 
@@ -39,4 +53,4 @@ Follow the 6–8 minute path in `docs/DEMO_SEQUENCE.md`. If the room is behind, 
 | The page says the cached file is missing | Restore `outputs/metrics/results.json` from git. Do not launch `scripts/run_benchmarks.py` in class. |
 | Streamlit will not start | The backup is the files: `outputs/metrics/results.csv`, `outputs/figures/`, and `data/audio/`. |
 
-What not to say: that Onsets and Frames or MT3 were evaluated; that Basic Pitch separated the flute from the piano; that these FluidSynth clips are a public benchmark; that one accuracy describes every method.
+What not to say: that Basic Pitch separated the flute from the piano; that the FluidSynth clips are a public benchmark; that one accuracy describes every method; that Basic Pitch ignores the sustain pedal; that Onsets and Frames or MT3 will run live on this laptop. They were evaluated on the development VM. The Presentation demo only plays those cached files.

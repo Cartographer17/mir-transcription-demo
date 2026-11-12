@@ -22,7 +22,61 @@ chmod +x setup.sh start.sh
 
 `fluidsynth` and `fluid-soundfont-gm` are optional. If apt cannot install them, or the soundfont hash does not match, setup prints a warning and continues. The app plays `data/audio` and reads `outputs/metrics`.
 
-## Pop!_OS 22.04
+## Fresh install of tag `presentation-v1` on Pop!_OS 22.04
+
+These commands were not run on a Pop!_OS machine. The development VM is Ubuntu 24.04, where `python3` is already 3.12 and `./setup.sh` was run. On Pop!_OS 22.04, `python3` is 3.10. Do not run `update-alternatives`. Do not replace `/usr/bin/python3`.
+
+`ffmpeg` is not required. The talk plays committed WAV files. `fluidsynth` and `fluid-soundfont-gm` are optional: `./setup.sh` tries to install them and continues if they are missing. The synthesized piano files under `outputs/presentation_demo/` are already in the tag. `libsndfile1` is what the `soundfile` package uses to read those WAVs. `git` is required to clone.
+
+```bash
+python3 --version
+sudo apt-get update
+sudo apt-get install -y git libsndfile1
+sudo add-apt-repository -y ppa:deadsnakes/ppa
+sudo apt-get update
+sudo apt-get install -y python3.12 python3.12-venv
+python3 --version
+python3.12 --version
+gh auth login
+gh repo clone Cartographer17/mir-transcription-demo
+cd mir-transcription-demo
+git fetch --tags
+git checkout presentation-v1
+./setup.sh
+./start.sh
+```
+
+`./setup.sh` selects `python3.12`, creates `.venv` with that binary, runs `pip install -r requirements.txt`, then `pip install "basic-pitch==0.4.0" --no-deps`. It does not change `/usr/bin/python3`. After the two version commands, `python3` should still be 3.10 and `python3.12` should be 3.12.
+
+If `gh` is not logged in, clone with SSH instead of `gh repo clone`:
+
+```bash
+git clone git@github.com:Cartographer17/mir-transcription-demo.git
+```
+
+The deadsnakes and `gh auth login` steps were not executed on the Ubuntu 24.04 VM.
+
+## Check out and verify tag `presentation-v1`
+
+```bash
+cd mir-transcription-demo
+git fetch --tags
+git checkout presentation-v1
+git rev-parse HEAD
+git rev-parse presentation-v1^{}
+git status --short
+sha256sum outputs/metrics/results.csv outputs/metrics/results.json
+.venv/bin/python -m pytest -q
+```
+
+Expected hashes:
+
+- `outputs/metrics/results.csv` `c5c20eaa938d6fa84ad579e5a008f99c07ee236dd3c81e0af4252d7ec8738d44`
+- `outputs/metrics/results.json` `14ec5eb43468770aefe083553961df8a174ce9cac7feeda093dcfe6c0b1cbef1`
+
+`git rev-parse HEAD` and `git rev-parse presentation-v1^{}` should print the same commit. This repository has no annotated-tag signature to check with `git tag -v`. `git status --short` should be empty. If `.venv` is missing, run `./setup.sh` first. The pytest line was run on the Ubuntu 24.04 VM against the tag after it was created. It was not run on Pop!_OS.
+
+## Pop!_OS 22.04, shorter form already in this file
 
 `python3` on 22.04 is 3.10. Leave that binary in place. Python 3.12 is not in the default 22.04 archives. This deadsnakes sequence was not run on the development VM:
 

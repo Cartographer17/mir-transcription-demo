@@ -231,10 +231,11 @@ def passage_explanation() -> str:
         f"but not the release: {p['n_end_early']} of those estimates end early and "
         f"{p['n_end_late']} end late. There is {p['n_missing']} missed note and "
         f"{p['n_extra']} extra note. "
-        f"One case: MIDI pitch {p['example_pitch']} starts at {p['example_ref_start']:.3f} s "
-        f"in the reference and is held until {p['example_ref_end']:.3f} s after the sustain pedal. "
-        f"Basic Pitch starts it at {p['example_est_start']:.3f} s and releases it at "
-        f"{p['example_est_end']:.3f} s. The reference offset already includes the pedal."
+        f"One case: MIDI pitch {p['example_pitch']}. "
+        f"After CC64 is applied, the reference is held until {p['example_ref_end']:.3f} s. "
+        f"Basic Pitch predicts the release earlier, at {p['example_est_end']:.3f} s "
+        f"(it starts the note at {p['example_est_start']:.3f} s; the reference start is "
+        f"{p['example_ref_start']:.3f} s). This does not say whether Basic Pitch models the pedal."
     )
 
 
@@ -359,12 +360,6 @@ def build_player_html(
     <canvas id="roll" width="1100" height="280"></canvas>
     <div id="cursor"></div>
   </div>
-  <div class="legend">
-    <span class="swatch solid"></span> matched, including the release
-    <span class="swatch hatch"></span> attack and pitch match, release does not
-    <span class="swatch miss"></span> missing from the estimate
-    <span class="swatch extra"></span> extra estimate
-  </div>
   {pred_audio}
   {ref_audio}
 </div>
@@ -463,7 +458,7 @@ function draw() {{
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   ctx.fillStyle = "#f7f7f7";
   ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.font = "14px sans-serif";
+  ctx.font = "18px sans-serif";
   ctx.fillStyle = "#222";
   ctx.fillText("Reference", 8, 16);
   notes.reference.forEach(note => drawNote(note, 0));
@@ -492,8 +487,8 @@ placeCursor();
 </script>
 <style>
 #player {{ font-family: sans-serif; color: #1a1a1a; }}
-#player audio {{ width: 100%; height: 36px; margin: 2px 0 6px; }}
-.tag {{ font-size: 16px; font-weight: 700; margin-top: 4px; }}
+#player audio {{ width: 100%; height: 32px; margin: 0 0 2px; }}
+.tag {{ font-size: 20px; font-weight: 700; margin-top: 2px; line-height: 1.2; }}
 .stage {{ position: relative; }}
 #spec {{ width: 100%; height: 120px; display: block; object-fit: fill; }}
 #roll {{ width: 100%; height: 280px; display: block; background: #f7f7f7; }}
@@ -501,12 +496,6 @@ placeCursor();
   position: absolute; top: 0; bottom: 0; width: 2px; background: #111;
   left: 0; pointer-events: none;
 }}
-.legend {{ font-size: 16px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin: 6px 0; }}
-.swatch {{ width: 22px; height: 14px; display: inline-block; border: 2px solid #333; margin-right: 4px; }}
-.solid {{ background: #0072B2; border-color: #0072B2; }}
-.hatch {{ background: repeating-linear-gradient(135deg, #E69F00, #E69F00 3px, #7A4E00 3px, #7A4E00 4px); border-color: #E69F00; }}
-.miss {{ background: #fff; border-color: #D55E00; }}
-.extra {{ background: repeating-linear-gradient(90deg, #E6F4EF, #E6F4EF 3px, #009E73 3px, #009E73 4px); border-color: #009E73; }}
 </style>
 """
 

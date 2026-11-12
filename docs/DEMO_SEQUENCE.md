@@ -36,7 +36,7 @@ Sidebar page **Presentation demo**. This is separate from the synthetic 6–8 mi
 
 1. Leave the piece on **Bach, BWV 850** and the model on **Basic Pitch**. Press play on **Original recording**. The vertical line follows that audio. Say: the top row is the reference MIDI, the bottom row is the model's notes, and both share the same time axis.
 2. Read the two note numbers only: F1 without offsets and F1 with offsets. They come from the cached score file. Then point at the box **Onset detection, a separate task**. Those two F1 numbers are not part of the note score.
-3. Press **Error passage, 3.0–6.5 s**. Say the sentence on the right: in this stretch Basic Pitch usually finds the attack, and the release disagrees with the pedal-extended reference. The example on screen is MIDI pitch 73, reference 5.073–6.103 s, estimate 5.076–5.424 s.
+3. Press **Error passage, 3.0–6.5 s**. Say the sentence on the right: in this stretch Basic Pitch usually finds the attack, and it predicts the release earlier than the sustain-extended reference. MIDI pitch 73: after CC64 is applied the reference is held to 6.103 s; Basic Pitch releases at 5.424 s. Do not say that Basic Pitch ignores the sustain pedal. That was not established.
 4. Switch the model to **MT3** or **Onsets and Frames** only if asked. Say out loud: cached inference, evaluated on the agent VM, not a live model on this laptop. If Onsets and Frames is showing the Chopin excerpt, read the warning: that recording is in the MAESTRO v1 validation split.
 5. The players labeled **Synthesized from predicted MIDI** and **Synthesized from reference MIDI** are FluidSynth piano renders. They are not the MAESTRO recording.
 
