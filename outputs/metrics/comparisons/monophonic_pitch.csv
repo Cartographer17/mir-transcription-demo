@@ -1,0 +1,25 @@
+example_id,snr,method,raw_pitch_accuracy,voicing_recall,voicing_false_alarm,median_abs_cents_error_both_voiced,runtime_s,f0_source
+A1_scale_piano,clean,autocorrelation,0.9787234042553191,1.0,0.12056737588652482,21.449677973802977,0.141289327000095,Frame tracker saved in the baseline prediction CSV.
+A1_scale_piano,clean,yin,0.8218085106382979,0.8218085106382979,0.12056737588652482,19.372103695038682,1.3376334760000645,Frame tracker saved in the baseline prediction CSV.
+A1_scale_piano,clean,pyin,0.9534574468085106,1.0,0.2978723404255319,19.209719753370017,3.475721809000106,Frame tracker saved in the baseline prediction CSV.
+A1_scale_piano,clean,basic_pitch,0.9069148936170213,0.9148936170212766,0.20567375886524822,4.869048113788781e-07,0.17990902799988362,"Discrete Basic Pitch note events sampled onto the frame grid, not a continuous F0 regression."
+A2_melody_rests,clean,autocorrelation,0.9900497512437811,1.0,0.23421052631578948,16.670795769347592,0.09054028300010941,Frame tracker saved in the baseline prediction CSV.
+A2_melody_rests,clean,yin,0.8606965174129353,0.8606965174129353,0.2131578947368421,15.922358203524063,0.8961857410001812,Frame tracker saved in the baseline prediction CSV.
+A2_melody_rests,clean,pyin,0.9800995024875622,1.0,0.4763157894736842,19.209718117237497,1.7068079939999734,Frame tracker saved in the baseline prediction CSV.
+A2_melody_rests,clean,basic_pitch,0.972636815920398,0.9751243781094527,0.3736842105263158,4.869048113788781e-07,0.09896236999998109,"Discrete Basic Pitch note events sampled onto the frame grid, not a continuous F0 regression."
+A3_leaps,clean,autocorrelation,0.8653366583541147,1.0,0.12455516014234876,17.748728336781113,0.08304124099981891,Frame tracker saved in the baseline prediction CSV.
+A3_leaps,clean,yin,0.7755610972568578,0.7905236907730673,0.12455516014234876,16.975744185379448,0.7594789280001351,Frame tracker saved in the baseline prediction CSV.
+A3_leaps,clean,pyin,0.8678304239401496,0.8678304239401496,0.302491103202847,19.209719201462978,1.4889017010000316,Frame tracker saved in the baseline prediction CSV.
+A3_leaps,clean,basic_pitch,0.7082294264339152,0.713216957605985,0.17793594306049823,4.869048113788781e-07,0.1362404300000435,"Discrete Basic Pitch note events sampled onto the frame grid, not a continuous F0 regression."
+A1_scale_piano__snr20db,20 dB,autocorrelation,0.9773936170212766,1.0,0.06382978723404255,21.328123653177546,0.16843671500009805,Frame tracker saved in the baseline prediction CSV.
+A1_scale_piano__snr20db,20 dB,yin,0.7393617021276596,0.7393617021276596,0.031914893617021274,18.661820779360703,1.9388404030000856,Frame tracker saved in the baseline prediction CSV.
+A1_scale_piano__snr20db,20 dB,pyin,0.9547872340425532,1.0,0.07446808510638298,19.209719753370017,2.300968971999964,Frame tracker saved in the baseline prediction CSV.
+A1_scale_piano__snr20db,20 dB,basic_pitch,0.9281914893617021,0.9375,0.1099290780141844,4.869048113788781e-07,0.13606500599985338,"Discrete Basic Pitch note events sampled onto the frame grid, not a continuous F0 regression."
+A1_scale_piano__snr10db,10 dB,autocorrelation,0.9574468085106383,0.9933510638297872,0.031914893617021274,19.973949431485423,0.16783014499992532,Frame tracker saved in the baseline prediction CSV.
+A1_scale_piano__snr10db,10 dB,yin,0.42021276595744683,0.42021276595744683,0.0,14.60673067108044,1.801347597999893,Frame tracker saved in the baseline prediction CSV.
+A1_scale_piano__snr10db,10 dB,pyin,0.9348404255319149,0.9813829787234043,0.1773049645390071,19.209719753370017,2.2823570319999362,Frame tracker saved in the baseline prediction CSV.
+A1_scale_piano__snr10db,10 dB,basic_pitch,0.9375,0.9428191489361702,0.0425531914893617,4.869048113788781e-07,0.12866712100003497,"Discrete Basic Pitch note events sampled onto the frame grid, not a continuous F0 regression."
+A1_scale_piano__snr00db,0 dB,autocorrelation,0.5372340425531915,0.6050531914893617,0.0035460992907801418,22.77721717019456,0.16688088099999732,Frame tracker saved in the baseline prediction CSV.
+A1_scale_piano__snr00db,0 dB,yin,0.0,0.0,0.0,,1.773272544000065,Frame tracker saved in the baseline prediction CSV.
+A1_scale_piano__snr00db,0 dB,pyin,0.5611702127659575,0.601063829787234,0.0851063829787234,29.209717670030003,2.3032863789999283,Frame tracker saved in the baseline prediction CSV.
+A1_scale_piano__snr00db,0 dB,basic_pitch,0.8218085106382979,0.8284574468085106,0.09929078014184398,4.869048113788781e-07,0.13354442300010305,"Discrete Basic Pitch note events sampled onto the frame grid, not a continuous F0 regression."

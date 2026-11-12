@@ -1,0 +1,771 @@
+example_id,condition,polyphony,method,status,task,metric,value,unit,tolerance,note
+A1_scale_piano,A,monophonic,autocorrelation,ok,monophonic_pitch,raw_pitch_accuracy,0.9787234042553191,fraction,50.0 cents,mir_eval.melody
+A1_scale_piano,A,monophonic,autocorrelation,ok,monophonic_pitch,raw_chroma_accuracy,0.9813829787234043,fraction,50.0 cents,mir_eval.melody
+A1_scale_piano,A,monophonic,autocorrelation,ok,monophonic_pitch,overall_accuracy,0.9516441005802708,fraction,50.0 cents,includes voicing
+A1_scale_piano,A,monophonic,autocorrelation,ok,monophonic_pitch,voicing_recall,1.0,fraction,,mir_eval.melody.voicing_measures
+A1_scale_piano,A,monophonic,autocorrelation,ok,monophonic_pitch,voicing_false_alarm,0.12056737588652482,fraction,,0 if no unvoiced reference frames
+A1_scale_piano,A,monophonic,autocorrelation,ok,monophonic_pitch,voicing_accuracy,0.9671179883945842,fraction,,"frame agreement, this repository"
+A1_scale_piano,A,monophonic,autocorrelation,ok,monophonic_pitch,median_abs_cents_error_both_voiced,21.44967825743616,cents,both voiced,not mir_eval
+A1_scale_piano,A,monophonic,autocorrelation,ok,monophonic_pitch,mean_abs_cents_error_both_voiced,30.024778873774242,cents,both voiced,not mir_eval
+A1_scale_piano,A,monophonic,autocorrelation,ok,runtime,seconds_excluding_model_load,0.141289327000095,seconds,,time.perf_counter
+A1_scale_piano,A,monophonic,autocorrelation,ok,runtime,python_tracemalloc_peak_bytes,18794281,bytes,,"tracemalloc, not RSS"
+A1_scale_piano,A,monophonic,yin,ok,monophonic_pitch,raw_pitch_accuracy,0.8218085106382979,fraction,50.0 cents,mir_eval.melody
+A1_scale_piano,A,monophonic,yin,ok,monophonic_pitch,raw_chroma_accuracy,0.8218085106382979,fraction,50.0 cents,mir_eval.melody
+A1_scale_piano,A,monophonic,yin,ok,monophonic_pitch,overall_accuracy,0.8375241779497099,fraction,50.0 cents,includes voicing
+A1_scale_piano,A,monophonic,yin,ok,monophonic_pitch,voicing_recall,0.8218085106382979,fraction,,mir_eval.melody.voicing_measures
+A1_scale_piano,A,monophonic,yin,ok,monophonic_pitch,voicing_false_alarm,0.12056737588652482,fraction,,0 if no unvoiced reference frames
+A1_scale_piano,A,monophonic,yin,ok,monophonic_pitch,voicing_accuracy,0.8375241779497099,fraction,,"frame agreement, this repository"
+A1_scale_piano,A,monophonic,yin,ok,monophonic_pitch,median_abs_cents_error_both_voiced,19.372102871737667,cents,both voiced,not mir_eval
+A1_scale_piano,A,monophonic,yin,ok,monophonic_pitch,mean_abs_cents_error_both_voiced,20.051659106088604,cents,both voiced,not mir_eval
+A1_scale_piano,A,monophonic,yin,ok,runtime,seconds_excluding_model_load,1.3376334760000645,seconds,,time.perf_counter
+A1_scale_piano,A,monophonic,yin,ok,runtime,python_tracemalloc_peak_bytes,26418723,bytes,,"tracemalloc, not RSS"
+A1_scale_piano,A,monophonic,pyin,ok,monophonic_pitch,raw_pitch_accuracy,0.9534574468085106,fraction,50.0 cents,mir_eval.melody
+A1_scale_piano,A,monophonic,pyin,ok,monophonic_pitch,raw_chroma_accuracy,0.9534574468085106,fraction,50.0 cents,mir_eval.melody
+A1_scale_piano,A,monophonic,pyin,ok,monophonic_pitch,overall_accuracy,0.8849129593810445,fraction,50.0 cents,includes voicing
+A1_scale_piano,A,monophonic,pyin,ok,monophonic_pitch,voicing_recall,1.0,fraction,,mir_eval.melody.voicing_measures
+A1_scale_piano,A,monophonic,pyin,ok,monophonic_pitch,voicing_false_alarm,0.2978723404255319,fraction,,0 if no unvoiced reference frames
+A1_scale_piano,A,monophonic,pyin,ok,monophonic_pitch,voicing_accuracy,0.9187620889748549,fraction,,"frame agreement, this repository"
+A1_scale_piano,A,monophonic,pyin,ok,monophonic_pitch,median_abs_cents_error_both_voiced,19.209719404554193,cents,both voiced,not mir_eval
+A1_scale_piano,A,monophonic,pyin,ok,monophonic_pitch,mean_abs_cents_error_both_voiced,27.4166899982305,cents,both voiced,not mir_eval
+A1_scale_piano,A,monophonic,pyin,ok,runtime,seconds_excluding_model_load,3.475721809000106,seconds,,time.perf_counter
+A1_scale_piano,A,monophonic,pyin,ok,runtime,python_tracemalloc_peak_bytes,101625672,bytes,,"tracemalloc, not RSS"
+A1_scale_piano,A,monophonic,spectral_flux,ok,onset_detection,precision,1.0,fraction,0.05 s,mir_eval.onset
+A1_scale_piano,A,monophonic,spectral_flux,ok,onset_detection,recall,1.0,fraction,0.05 s,mir_eval.onset
+A1_scale_piano,A,monophonic,spectral_flux,ok,onset_detection,f1,1.0,fraction,0.05 s,mir_eval.onset
+A1_scale_piano,A,monophonic,spectral_flux,ok,onset_detection,mean_abs_timing_error_s,0.0034315948601662243,seconds,0.05 s matches,matched onsets only
+A1_scale_piano,A,monophonic,spectral_flux,ok,runtime,seconds_excluding_model_load,0.07157418599990706,seconds,,time.perf_counter
+A1_scale_piano,A,monophonic,spectral_flux,ok,runtime,python_tracemalloc_peak_bytes,50866895,bytes,,"tracemalloc, not RSS"
+A1_scale_piano,A,monophonic,nmf,ok,note_transcription,with_offsets_precision,0.5333333333333333,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+A1_scale_piano,A,monophonic,nmf,ok,note_transcription,with_offsets_recall,0.5333333333333333,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+A1_scale_piano,A,monophonic,nmf,ok,note_transcription,with_offsets_f1,0.5333333333333333,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+A1_scale_piano,A,monophonic,nmf,ok,note_transcription,without_offsets_precision,1.0,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+A1_scale_piano,A,monophonic,nmf,ok,note_transcription,without_offsets_recall,1.0,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+A1_scale_piano,A,monophonic,nmf,ok,note_transcription,without_offsets_f1,1.0,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+A1_scale_piano,A,monophonic,nmf,ok,note_transcription,mean_abs_onset_error_s,0.013348450491307654,seconds,matches ignoring offsets,Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+A1_scale_piano,A,monophonic,nmf,ok,note_transcription,mean_abs_offset_error_s,0.12329554043839762,seconds,matches ignoring offsets,Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+A1_scale_piano,A,monophonic,nmf,ok,spectrogram_factorization,relative_frobenius,0.183020539386175,ratio,rank 8,||V-WH||_F / ||V||_F
+A1_scale_piano,A,monophonic,nmf,ok,spectrogram_factorization,sklearn_reconstruction_err,728.3723093780446,frobenius,rank 8,sklearn NMF
+A1_scale_piano,A,monophonic,nmf,ok,runtime,seconds_excluding_model_load,0.6805718719999732,seconds,,time.perf_counter
+A1_scale_piano,A,monophonic,nmf,ok,runtime,python_tracemalloc_peak_bytes,50866911,bytes,,"tracemalloc, not RSS"
+A1_scale_piano,A,monophonic,basic_pitch,ok,monophonic_pitch,raw_pitch_accuracy,0.9069148936170213,fraction,50.0 cents,mir_eval.melody
+A1_scale_piano,A,monophonic,basic_pitch,ok,monophonic_pitch,raw_chroma_accuracy,0.9069148936170213,fraction,50.0 cents,mir_eval.melody
+A1_scale_piano,A,monophonic,basic_pitch,ok,monophonic_pitch,overall_accuracy,0.8762088974854932,fraction,50.0 cents,includes voicing
+A1_scale_piano,A,monophonic,basic_pitch,ok,monophonic_pitch,voicing_recall,0.9148936170212766,fraction,,mir_eval.melody.voicing_measures
+A1_scale_piano,A,monophonic,basic_pitch,ok,monophonic_pitch,voicing_false_alarm,0.20567375886524822,fraction,,0 if no unvoiced reference frames
+A1_scale_piano,A,monophonic,basic_pitch,ok,monophonic_pitch,voicing_accuracy,0.8820116054158608,fraction,,"frame agreement, this repository"
+A1_scale_piano,A,monophonic,basic_pitch,ok,monophonic_pitch,median_abs_cents_error_both_voiced,0.0,cents,both voiced,not mir_eval
+A1_scale_piano,A,monophonic,basic_pitch,ok,monophonic_pitch,mean_abs_cents_error_both_voiced,1.453488372093023,cents,both voiced,not mir_eval
+A1_scale_piano,A,monophonic,basic_pitch,ok,note_transcription,with_offsets_precision,0.75,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Basic Pitch note events
+A1_scale_piano,A,monophonic,basic_pitch,ok,note_transcription,with_offsets_recall,0.8,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Basic Pitch note events
+A1_scale_piano,A,monophonic,basic_pitch,ok,note_transcription,with_offsets_f1,0.7741935483870969,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Basic Pitch note events
+A1_scale_piano,A,monophonic,basic_pitch,ok,note_transcription,without_offsets_precision,0.9375,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Basic Pitch note events
+A1_scale_piano,A,monophonic,basic_pitch,ok,note_transcription,without_offsets_recall,1.0,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Basic Pitch note events
+A1_scale_piano,A,monophonic,basic_pitch,ok,note_transcription,without_offsets_f1,0.967741935483871,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Basic Pitch note events
+A1_scale_piano,A,monophonic,basic_pitch,ok,note_transcription,mean_abs_onset_error_s,0.006711806500378036,seconds,matches ignoring offsets,Basic Pitch note events
+A1_scale_piano,A,monophonic,basic_pitch,ok,note_transcription,mean_abs_offset_error_s,0.07454028722600156,seconds,matches ignoring offsets,Basic Pitch note events
+A1_scale_piano,A,monophonic,basic_pitch,ok,runtime,seconds_excluding_model_load,0.17990902799988362,seconds,,time.perf_counter
+A1_scale_piano,A,monophonic,basic_pitch,ok,runtime,python_tracemalloc_peak_bytes,6457805,bytes,,"tracemalloc, not RSS"
+A2_melody_rests,A,monophonic,autocorrelation,ok,monophonic_pitch,raw_pitch_accuracy,0.9900497512437811,fraction,50.0 cents,mir_eval.melody
+A2_melody_rests,A,monophonic,autocorrelation,ok,monophonic_pitch,raw_chroma_accuracy,0.9925373134328358,fraction,50.0 cents,mir_eval.melody
+A2_melody_rests,A,monophonic,autocorrelation,ok,monophonic_pitch,overall_accuracy,0.881074168797954,fraction,50.0 cents,includes voicing
+A2_melody_rests,A,monophonic,autocorrelation,ok,monophonic_pitch,voicing_recall,1.0,fraction,,mir_eval.melody.voicing_measures
+A2_melody_rests,A,monophonic,autocorrelation,ok,monophonic_pitch,voicing_false_alarm,0.23421052631578948,fraction,,0 if no unvoiced reference frames
+A2_melody_rests,A,monophonic,autocorrelation,ok,monophonic_pitch,voicing_accuracy,0.8861892583120204,fraction,,"frame agreement, this repository"
+A2_melody_rests,A,monophonic,autocorrelation,ok,monophonic_pitch,median_abs_cents_error_both_voiced,16.670793964157493,cents,both voiced,not mir_eval
+A2_melody_rests,A,monophonic,autocorrelation,ok,monophonic_pitch,mean_abs_cents_error_both_voiced,21.218877313897146,cents,both voiced,not mir_eval
+A2_melody_rests,A,monophonic,autocorrelation,ok,runtime,seconds_excluding_model_load,0.09054028300010941,seconds,,time.perf_counter
+A2_melody_rests,A,monophonic,autocorrelation,ok,runtime,python_tracemalloc_peak_bytes,14217585,bytes,,"tracemalloc, not RSS"
+A2_melody_rests,A,monophonic,yin,ok,monophonic_pitch,raw_pitch_accuracy,0.8606965174129353,fraction,50.0 cents,mir_eval.melody
+A2_melody_rests,A,monophonic,yin,ok,monophonic_pitch,raw_chroma_accuracy,0.8606965174129353,fraction,50.0 cents,mir_eval.melody
+A2_melody_rests,A,monophonic,yin,ok,monophonic_pitch,overall_accuracy,0.8248081841432225,fraction,50.0 cents,includes voicing
+A2_melody_rests,A,monophonic,yin,ok,monophonic_pitch,voicing_recall,0.8606965174129353,fraction,,mir_eval.melody.voicing_measures
+A2_melody_rests,A,monophonic,yin,ok,monophonic_pitch,voicing_false_alarm,0.2131578947368421,fraction,,0 if no unvoiced reference frames
+A2_melody_rests,A,monophonic,yin,ok,monophonic_pitch,voicing_accuracy,0.8248081841432225,fraction,,"frame agreement, this repository"
+A2_melody_rests,A,monophonic,yin,ok,monophonic_pitch,median_abs_cents_error_both_voiced,15.922357551265932,cents,both voiced,not mir_eval
+A2_melody_rests,A,monophonic,yin,ok,monophonic_pitch,mean_abs_cents_error_both_voiced,15.776796352930159,cents,both voiced,not mir_eval
+A2_melody_rests,A,monophonic,yin,ok,runtime,seconds_excluding_model_load,0.8961857410001812,seconds,,time.perf_counter
+A2_melody_rests,A,monophonic,yin,ok,runtime,python_tracemalloc_peak_bytes,22261908,bytes,,"tracemalloc, not RSS"
+A2_melody_rests,A,monophonic,pyin,ok,monophonic_pitch,raw_pitch_accuracy,0.9800995024875622,fraction,50.0 cents,mir_eval.melody
+A2_melody_rests,A,monophonic,pyin,ok,monophonic_pitch,raw_chroma_accuracy,0.9800995024875622,fraction,50.0 cents,mir_eval.melody
+A2_melody_rests,A,monophonic,pyin,ok,monophonic_pitch,overall_accuracy,0.7583120204603581,fraction,50.0 cents,includes voicing
+A2_melody_rests,A,monophonic,pyin,ok,monophonic_pitch,voicing_recall,1.0,fraction,,mir_eval.melody.voicing_measures
+A2_melody_rests,A,monophonic,pyin,ok,monophonic_pitch,voicing_false_alarm,0.4763157894736842,fraction,,0 if no unvoiced reference frames
+A2_melody_rests,A,monophonic,pyin,ok,monophonic_pitch,voicing_accuracy,0.768542199488491,fraction,,"frame agreement, this repository"
+A2_melody_rests,A,monophonic,pyin,ok,monophonic_pitch,median_abs_cents_error_both_voiced,19.209719404554,cents,both voiced,not mir_eval
+A2_melody_rests,A,monophonic,pyin,ok,monophonic_pitch,mean_abs_cents_error_both_voiced,20.73114035932462,cents,both voiced,not mir_eval
+A2_melody_rests,A,monophonic,pyin,ok,runtime,seconds_excluding_model_load,1.7068079939999734,seconds,,time.perf_counter
+A2_melody_rests,A,monophonic,pyin,ok,runtime,python_tracemalloc_peak_bytes,65474325,bytes,,"tracemalloc, not RSS"
+A2_melody_rests,A,monophonic,spectral_flux,ok,onset_detection,precision,1.0,fraction,0.05 s,mir_eval.onset
+A2_melody_rests,A,monophonic,spectral_flux,ok,onset_detection,recall,1.0,fraction,0.05 s,mir_eval.onset
+A2_melody_rests,A,monophonic,spectral_flux,ok,onset_detection,f1,1.0,fraction,0.05 s,mir_eval.onset
+A2_melody_rests,A,monophonic,spectral_flux,ok,onset_detection,mean_abs_timing_error_s,0.006103552532124042,seconds,0.05 s matches,matched onsets only
+A2_melody_rests,A,monophonic,spectral_flux,ok,runtime,seconds_excluding_model_load,0.055663460000005216,seconds,,time.perf_counter
+A2_melody_rests,A,monophonic,spectral_flux,ok,runtime,python_tracemalloc_peak_bytes,38474495,bytes,,"tracemalloc, not RSS"
+A2_melody_rests,A,monophonic,nmf,ok,note_transcription,with_offsets_precision,0.3,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+A2_melody_rests,A,monophonic,nmf,ok,note_transcription,with_offsets_recall,0.5,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+A2_melody_rests,A,monophonic,nmf,ok,note_transcription,with_offsets_f1,0.37499999999999994,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+A2_melody_rests,A,monophonic,nmf,ok,note_transcription,without_offsets_precision,0.6,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+A2_melody_rests,A,monophonic,nmf,ok,note_transcription,without_offsets_recall,1.0,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+A2_melody_rests,A,monophonic,nmf,ok,note_transcription,without_offsets_f1,0.7499999999999999,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+A2_melody_rests,A,monophonic,nmf,ok,note_transcription,mean_abs_onset_error_s,0.02050264550264547,seconds,matches ignoring offsets,Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+A2_melody_rests,A,monophonic,nmf,ok,note_transcription,mean_abs_offset_error_s,0.19155328798185947,seconds,matches ignoring offsets,Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+A2_melody_rests,A,monophonic,nmf,ok,spectrogram_factorization,relative_frobenius,0.12436459204619323,ratio,rank 8,||V-WH||_F / ||V||_F
+A2_melody_rests,A,monophonic,nmf,ok,spectrogram_factorization,sklearn_reconstruction_err,360.8509341421617,frobenius,rank 8,sklearn NMF
+A2_melody_rests,A,monophonic,nmf,ok,runtime,seconds_excluding_model_load,0.11856354999986252,seconds,,time.perf_counter
+A2_melody_rests,A,monophonic,nmf,ok,runtime,python_tracemalloc_peak_bytes,38474511,bytes,,"tracemalloc, not RSS"
+A2_melody_rests,A,monophonic,basic_pitch,ok,monophonic_pitch,raw_pitch_accuracy,0.972636815920398,fraction,50.0 cents,mir_eval.melody
+A2_melody_rests,A,monophonic,basic_pitch,ok,monophonic_pitch,raw_chroma_accuracy,0.972636815920398,fraction,50.0 cents,mir_eval.melody
+A2_melody_rests,A,monophonic,basic_pitch,ok,monophonic_pitch,overall_accuracy,0.8043478260869565,fraction,50.0 cents,includes voicing
+A2_melody_rests,A,monophonic,basic_pitch,ok,monophonic_pitch,voicing_recall,0.9751243781094527,fraction,,mir_eval.melody.voicing_measures
+A2_melody_rests,A,monophonic,basic_pitch,ok,monophonic_pitch,voicing_false_alarm,0.3736842105263158,fraction,,0 if no unvoiced reference frames
+A2_melody_rests,A,monophonic,basic_pitch,ok,monophonic_pitch,voicing_accuracy,0.8056265984654731,fraction,,"frame agreement, this repository"
+A2_melody_rests,A,monophonic,basic_pitch,ok,monophonic_pitch,median_abs_cents_error_both_voiced,0.0,cents,both voiced,not mir_eval
+A2_melody_rests,A,monophonic,basic_pitch,ok,monophonic_pitch,mean_abs_cents_error_both_voiced,0.5102040816326523,cents,both voiced,not mir_eval
+A2_melody_rests,A,monophonic,basic_pitch,ok,note_transcription,with_offsets_precision,0.3333333333333333,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Basic Pitch note events
+A2_melody_rests,A,monophonic,basic_pitch,ok,note_transcription,with_offsets_recall,0.3333333333333333,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Basic Pitch note events
+A2_melody_rests,A,monophonic,basic_pitch,ok,note_transcription,with_offsets_f1,0.3333333333333333,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Basic Pitch note events
+A2_melody_rests,A,monophonic,basic_pitch,ok,note_transcription,without_offsets_precision,1.0,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Basic Pitch note events
+A2_melody_rests,A,monophonic,basic_pitch,ok,note_transcription,without_offsets_recall,1.0,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Basic Pitch note events
+A2_melody_rests,A,monophonic,basic_pitch,ok,note_transcription,without_offsets_f1,1.0,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Basic Pitch note events
+A2_melody_rests,A,monophonic,basic_pitch,ok,note_transcription,mean_abs_onset_error_s,0.007393726379440688,seconds,matches ignoring offsets,Basic Pitch note events
+A2_melody_rests,A,monophonic,basic_pitch,ok,note_transcription,mean_abs_offset_error_s,0.25168828420256983,seconds,matches ignoring offsets,Basic Pitch note events
+A2_melody_rests,A,monophonic,basic_pitch,ok,runtime,seconds_excluding_model_load,0.09896236999998109,seconds,,time.perf_counter
+A2_melody_rests,A,monophonic,basic_pitch,ok,runtime,python_tracemalloc_peak_bytes,4623424,bytes,,"tracemalloc, not RSS"
+A3_leaps,A,monophonic,autocorrelation,ok,monophonic_pitch,raw_pitch_accuracy,0.8653366583541147,fraction,50.0 cents,mir_eval.melody
+A3_leaps,A,monophonic,autocorrelation,ok,monophonic_pitch,raw_chroma_accuracy,0.9002493765586035,fraction,50.0 cents,mir_eval.melody
+A3_leaps,A,monophonic,autocorrelation,ok,monophonic_pitch,overall_accuracy,0.8695014662756598,fraction,50.0 cents,includes voicing
+A3_leaps,A,monophonic,autocorrelation,ok,monophonic_pitch,voicing_recall,1.0,fraction,,mir_eval.melody.voicing_measures
+A3_leaps,A,monophonic,autocorrelation,ok,monophonic_pitch,voicing_false_alarm,0.12455516014234876,fraction,,0 if no unvoiced reference frames
+A3_leaps,A,monophonic,autocorrelation,ok,monophonic_pitch,voicing_accuracy,0.9486803519061584,fraction,,"frame agreement, this repository"
+A3_leaps,A,monophonic,autocorrelation,ok,monophonic_pitch,median_abs_cents_error_both_voiced,17.748728821881897,cents,both voiced,not mir_eval
+A3_leaps,A,monophonic,autocorrelation,ok,monophonic_pitch,mean_abs_cents_error_both_voiced,246.3814751209413,cents,both voiced,not mir_eval
+A3_leaps,A,monophonic,autocorrelation,ok,runtime,seconds_excluding_model_load,0.08304124099981891,seconds,,time.perf_counter
+A3_leaps,A,monophonic,autocorrelation,ok,runtime,python_tracemalloc_peak_bytes,12402433,bytes,,"tracemalloc, not RSS"
+A3_leaps,A,monophonic,yin,ok,monophonic_pitch,raw_pitch_accuracy,0.7755610972568578,fraction,50.0 cents,mir_eval.melody
+A3_leaps,A,monophonic,yin,ok,monophonic_pitch,raw_chroma_accuracy,0.7855361596009975,fraction,50.0 cents,mir_eval.melody
+A3_leaps,A,monophonic,yin,ok,monophonic_pitch,overall_accuracy,0.8167155425219942,fraction,50.0 cents,includes voicing
+A3_leaps,A,monophonic,yin,ok,monophonic_pitch,voicing_recall,0.7905236907730673,fraction,,mir_eval.melody.voicing_measures
+A3_leaps,A,monophonic,yin,ok,monophonic_pitch,voicing_false_alarm,0.12455516014234876,fraction,,0 if no unvoiced reference frames
+A3_leaps,A,monophonic,yin,ok,monophonic_pitch,voicing_accuracy,0.8255131964809385,fraction,,"frame agreement, this repository"
+A3_leaps,A,monophonic,yin,ok,monophonic_pitch,median_abs_cents_error_both_voiced,16.975743720919155,cents,both voiced,not mir_eval
+A3_leaps,A,monophonic,yin,ok,monophonic_pitch,mean_abs_cents_error_both_voiced,42.446745769614374,cents,both voiced,not mir_eval
+A3_leaps,A,monophonic,yin,ok,runtime,seconds_excluding_model_load,0.7594789280001351,seconds,,time.perf_counter
+A3_leaps,A,monophonic,yin,ok,runtime,python_tracemalloc_peak_bytes,20592569,bytes,,"tracemalloc, not RSS"
+A3_leaps,A,monophonic,pyin,ok,monophonic_pitch,raw_pitch_accuracy,0.8678304239401496,fraction,50.0 cents,mir_eval.melody
+A3_leaps,A,monophonic,pyin,ok,monophonic_pitch,raw_chroma_accuracy,0.8678304239401496,fraction,50.0 cents,mir_eval.melody
+A3_leaps,A,monophonic,pyin,ok,monophonic_pitch,overall_accuracy,0.7976539589442815,fraction,50.0 cents,includes voicing
+A3_leaps,A,monophonic,pyin,ok,monophonic_pitch,voicing_recall,0.8678304239401496,fraction,,mir_eval.melody.voicing_measures
+A3_leaps,A,monophonic,pyin,ok,monophonic_pitch,voicing_false_alarm,0.302491103202847,fraction,,0 if no unvoiced reference frames
+A3_leaps,A,monophonic,pyin,ok,monophonic_pitch,voicing_accuracy,0.7976539589442815,fraction,,"frame agreement, this repository"
+A3_leaps,A,monophonic,pyin,ok,monophonic_pitch,median_abs_cents_error_both_voiced,19.209719404554,cents,both voiced,not mir_eval
+A3_leaps,A,monophonic,pyin,ok,monophonic_pitch,mean_abs_cents_error_both_voiced,17.33439231576034,cents,both voiced,not mir_eval
+A3_leaps,A,monophonic,pyin,ok,runtime,seconds_excluding_model_load,1.4889017010000316,seconds,,time.perf_counter
+A3_leaps,A,monophonic,pyin,ok,runtime,python_tracemalloc_peak_bytes,57104821,bytes,,"tracemalloc, not RSS"
+A3_leaps,A,monophonic,spectral_flux,ok,onset_detection,precision,1.0,fraction,0.05 s,mir_eval.onset
+A3_leaps,A,monophonic,spectral_flux,ok,onset_detection,recall,1.0,fraction,0.05 s,mir_eval.onset
+A3_leaps,A,monophonic,spectral_flux,ok,onset_detection,f1,1.0,fraction,0.05 s,mir_eval.onset
+A3_leaps,A,monophonic,spectral_flux,ok,onset_detection,mean_abs_timing_error_s,0.004478458049886579,seconds,0.05 s matches,matched onsets only
+A3_leaps,A,monophonic,spectral_flux,ok,runtime,seconds_excluding_model_load,0.04795659799992791,seconds,,time.perf_counter
+A3_leaps,A,monophonic,spectral_flux,ok,runtime,python_tracemalloc_peak_bytes,33556895,bytes,,"tracemalloc, not RSS"
+A3_leaps,A,monophonic,nmf,ok,note_transcription,with_offsets_precision,0.75,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+A3_leaps,A,monophonic,nmf,ok,note_transcription,with_offsets_recall,0.75,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+A3_leaps,A,monophonic,nmf,ok,note_transcription,with_offsets_f1,0.75,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+A3_leaps,A,monophonic,nmf,ok,note_transcription,without_offsets_precision,1.0,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+A3_leaps,A,monophonic,nmf,ok,note_transcription,without_offsets_recall,1.0,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+A3_leaps,A,monophonic,nmf,ok,note_transcription,without_offsets_f1,1.0,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+A3_leaps,A,monophonic,nmf,ok,note_transcription,mean_abs_onset_error_s,0.010997732426303919,seconds,matches ignoring offsets,Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+A3_leaps,A,monophonic,nmf,ok,note_transcription,mean_abs_offset_error_s,0.11558956916099769,seconds,matches ignoring offsets,Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+A3_leaps,A,monophonic,nmf,ok,spectrogram_factorization,relative_frobenius,0.16067653202519785,ratio,rank 8,||V-WH||_F / ||V||_F
+A3_leaps,A,monophonic,nmf,ok,spectrogram_factorization,sklearn_reconstruction_err,538.0570368488583,frobenius,rank 8,sklearn NMF
+A3_leaps,A,monophonic,nmf,ok,runtime,seconds_excluding_model_load,0.306526649000034,seconds,,time.perf_counter
+A3_leaps,A,monophonic,nmf,ok,runtime,python_tracemalloc_peak_bytes,33556911,bytes,,"tracemalloc, not RSS"
+A3_leaps,A,monophonic,basic_pitch,ok,monophonic_pitch,raw_pitch_accuracy,0.7082294264339152,fraction,50.0 cents,mir_eval.melody
+A3_leaps,A,monophonic,basic_pitch,ok,monophonic_pitch,raw_chroma_accuracy,0.7082294264339152,fraction,50.0 cents,mir_eval.melody
+A3_leaps,A,monophonic,basic_pitch,ok,monophonic_pitch,overall_accuracy,0.7551319648093842,fraction,50.0 cents,includes voicing
+A3_leaps,A,monophonic,basic_pitch,ok,monophonic_pitch,voicing_recall,0.713216957605985,fraction,,mir_eval.melody.voicing_measures
+A3_leaps,A,monophonic,basic_pitch,ok,monophonic_pitch,voicing_false_alarm,0.17793594306049823,fraction,,0 if no unvoiced reference frames
+A3_leaps,A,monophonic,basic_pitch,ok,monophonic_pitch,voicing_accuracy,0.7580645161290323,fraction,,"frame agreement, this repository"
+A3_leaps,A,monophonic,basic_pitch,ok,monophonic_pitch,median_abs_cents_error_both_voiced,0.0,cents,both voiced,not mir_eval
+A3_leaps,A,monophonic,basic_pitch,ok,monophonic_pitch,mean_abs_cents_error_both_voiced,5.944055944055944,cents,both voiced,not mir_eval
+A3_leaps,A,monophonic,basic_pitch,ok,note_transcription,with_offsets_precision,0.36363636363636365,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Basic Pitch note events
+A3_leaps,A,monophonic,basic_pitch,ok,note_transcription,with_offsets_recall,0.5,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Basic Pitch note events
+A3_leaps,A,monophonic,basic_pitch,ok,note_transcription,with_offsets_f1,0.4210526315789474,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Basic Pitch note events
+A3_leaps,A,monophonic,basic_pitch,ok,note_transcription,without_offsets_precision,0.7272727272727273,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Basic Pitch note events
+A3_leaps,A,monophonic,basic_pitch,ok,note_transcription,without_offsets_recall,1.0,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Basic Pitch note events
+A3_leaps,A,monophonic,basic_pitch,ok,note_transcription,without_offsets_f1,0.8421052631578948,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Basic Pitch note events
+A3_leaps,A,monophonic,basic_pitch,ok,note_transcription,mean_abs_onset_error_s,0.006254988662131587,seconds,matches ignoring offsets,Basic Pitch note events
+A3_leaps,A,monophonic,basic_pitch,ok,note_transcription,mean_abs_offset_error_s,0.11417154195011334,seconds,matches ignoring offsets,Basic Pitch note events
+A3_leaps,A,monophonic,basic_pitch,ok,runtime,seconds_excluding_model_load,0.1362404300000435,seconds,,time.perf_counter
+A3_leaps,A,monophonic,basic_pitch,ok,runtime,python_tracemalloc_peak_bytes,4204471,bytes,,"tracemalloc, not RSS"
+B1_block_chords,B,polyphonic_piano,autocorrelation,ok,runtime,seconds_excluding_model_load,0.08177435900006458,seconds,,time.perf_counter
+B1_block_chords,B,polyphonic_piano,autocorrelation,ok,runtime,python_tracemalloc_peak_bytes,12039105,bytes,,"tracemalloc, not RSS"
+B1_block_chords,B,polyphonic_piano,yin,ok,runtime,seconds_excluding_model_load,0.8059958359999655,seconds,,time.perf_counter
+B1_block_chords,B,polyphonic_piano,yin,ok,runtime,python_tracemalloc_peak_bytes,20268719,bytes,,"tracemalloc, not RSS"
+B1_block_chords,B,polyphonic_piano,pyin,ok,runtime,seconds_excluding_model_load,1.4362660430001597,seconds,,time.perf_counter
+B1_block_chords,B,polyphonic_piano,pyin,ok,runtime,python_tracemalloc_peak_bytes,55430613,bytes,,"tracemalloc, not RSS"
+B1_block_chords,B,polyphonic_piano,spectral_flux,ok,onset_detection,precision,1.0,fraction,0.05 s,mir_eval.onset
+B1_block_chords,B,polyphonic_piano,spectral_flux,ok,onset_detection,recall,1.0,fraction,0.05 s,mir_eval.onset
+B1_block_chords,B,polyphonic_piano,spectral_flux,ok,onset_detection,f1,1.0,fraction,0.05 s,mir_eval.onset
+B1_block_chords,B,polyphonic_piano,spectral_flux,ok,onset_detection,mean_abs_timing_error_s,0.004988662131519301,seconds,0.05 s matches,matched onsets only
+B1_block_chords,B,polyphonic_piano,spectral_flux,ok,runtime,seconds_excluding_model_load,0.048745250999900236,seconds,,time.perf_counter
+B1_block_chords,B,polyphonic_piano,spectral_flux,ok,runtime,python_tracemalloc_peak_bytes,32573375,bytes,,"tracemalloc, not RSS"
+B1_block_chords,B,polyphonic_piano,nmf,ok,note_transcription,with_offsets_precision,0.125,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+B1_block_chords,B,polyphonic_piano,nmf,ok,note_transcription,with_offsets_recall,0.08333333333333333,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+B1_block_chords,B,polyphonic_piano,nmf,ok,note_transcription,with_offsets_f1,0.1,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+B1_block_chords,B,polyphonic_piano,nmf,ok,note_transcription,without_offsets_precision,0.625,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+B1_block_chords,B,polyphonic_piano,nmf,ok,note_transcription,without_offsets_recall,0.4166666666666667,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+B1_block_chords,B,polyphonic_piano,nmf,ok,note_transcription,without_offsets_f1,0.5,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+B1_block_chords,B,polyphonic_piano,nmf,ok,note_transcription,mean_abs_onset_error_s,0.026303854875283507,seconds,matches ignoring offsets,Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+B1_block_chords,B,polyphonic_piano,nmf,ok,note_transcription,mean_abs_offset_error_s,0.7482086167800454,seconds,matches ignoring offsets,Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+B1_block_chords,B,polyphonic_piano,nmf,ok,spectrogram_factorization,relative_frobenius,0.1057776457208528,ratio,rank 8,||V-WH||_F / ||V||_F
+B1_block_chords,B,polyphonic_piano,nmf,ok,spectrogram_factorization,sklearn_reconstruction_err,264.69575510293225,frobenius,rank 8,sklearn NMF
+B1_block_chords,B,polyphonic_piano,nmf,ok,runtime,seconds_excluding_model_load,0.8860350960001142,seconds,,time.perf_counter
+B1_block_chords,B,polyphonic_piano,nmf,ok,runtime,python_tracemalloc_peak_bytes,32573391,bytes,,"tracemalloc, not RSS"
+B1_block_chords,B,polyphonic_piano,basic_pitch,ok,note_transcription,with_offsets_precision,0.5263157894736842,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Basic Pitch note events
+B1_block_chords,B,polyphonic_piano,basic_pitch,ok,note_transcription,with_offsets_recall,0.8333333333333334,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Basic Pitch note events
+B1_block_chords,B,polyphonic_piano,basic_pitch,ok,note_transcription,with_offsets_f1,0.6451612903225806,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Basic Pitch note events
+B1_block_chords,B,polyphonic_piano,basic_pitch,ok,note_transcription,without_offsets_precision,0.631578947368421,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Basic Pitch note events
+B1_block_chords,B,polyphonic_piano,basic_pitch,ok,note_transcription,without_offsets_recall,1.0,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Basic Pitch note events
+B1_block_chords,B,polyphonic_piano,basic_pitch,ok,note_transcription,without_offsets_f1,0.7741935483870968,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Basic Pitch note events
+B1_block_chords,B,polyphonic_piano,basic_pitch,ok,note_transcription,mean_abs_onset_error_s,0.009528495842781589,seconds,matches ignoring offsets,Basic Pitch note events
+B1_block_chords,B,polyphonic_piano,basic_pitch,ok,note_transcription,mean_abs_offset_error_s,0.05714637188208612,seconds,matches ignoring offsets,Basic Pitch note events
+B1_block_chords,B,polyphonic_piano,basic_pitch,ok,runtime,seconds_excluding_model_load,0.10394136499985507,seconds,,time.perf_counter
+B1_block_chords,B,polyphonic_piano,basic_pitch,ok,runtime,python_tracemalloc_peak_bytes,4115904,bytes,,"tracemalloc, not RSS"
+B2_two_voices,B,polyphonic_piano,autocorrelation,ok,runtime,seconds_excluding_model_load,0.09968575700008842,seconds,,time.perf_counter
+B2_two_voices,B,polyphonic_piano,autocorrelation,ok,runtime,python_tracemalloc_peak_bytes,14054065,bytes,,"tracemalloc, not RSS"
+B2_two_voices,B,polyphonic_piano,yin,ok,runtime,seconds_excluding_model_load,1.0780614289999448,seconds,,time.perf_counter
+B2_two_voices,B,polyphonic_piano,yin,ok,runtime,python_tracemalloc_peak_bytes,22086171,bytes,,"tracemalloc, not RSS"
+B2_two_voices,B,polyphonic_piano,pyin,ok,runtime,seconds_excluding_model_load,1.6632601270000578,seconds,,time.perf_counter
+B2_two_voices,B,polyphonic_piano,pyin,ok,runtime,python_tracemalloc_peak_bytes,64720957,bytes,,"tracemalloc, not RSS"
+B2_two_voices,B,polyphonic_piano,spectral_flux,ok,onset_detection,precision,1.0,fraction,0.05 s,mir_eval.onset
+B2_two_voices,B,polyphonic_piano,spectral_flux,ok,onset_detection,recall,1.0,fraction,0.05 s,mir_eval.onset
+B2_two_voices,B,polyphonic_piano,spectral_flux,ok,onset_detection,f1,1.0,fraction,0.05 s,mir_eval.onset
+B2_two_voices,B,polyphonic_piano,spectral_flux,ok,onset_detection,mean_abs_timing_error_s,0.0033333333333332936,seconds,0.05 s matches,matched onsets only
+B2_two_voices,B,polyphonic_piano,spectral_flux,ok,runtime,seconds_excluding_model_load,0.05194184099991617,seconds,,time.perf_counter
+B2_two_voices,B,polyphonic_piano,spectral_flux,ok,runtime,python_tracemalloc_peak_bytes,38031911,bytes,,"tracemalloc, not RSS"
+B2_two_voices,B,polyphonic_piano,nmf,ok,note_transcription,with_offsets_precision,0.4166666666666667,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+B2_two_voices,B,polyphonic_piano,nmf,ok,note_transcription,with_offsets_recall,0.3333333333333333,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+B2_two_voices,B,polyphonic_piano,nmf,ok,note_transcription,with_offsets_f1,0.3703703703703704,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+B2_two_voices,B,polyphonic_piano,nmf,ok,note_transcription,without_offsets_precision,0.8333333333333334,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+B2_two_voices,B,polyphonic_piano,nmf,ok,note_transcription,without_offsets_recall,0.6666666666666666,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+B2_two_voices,B,polyphonic_piano,nmf,ok,note_transcription,without_offsets_f1,0.7407407407407408,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+B2_two_voices,B,polyphonic_piano,nmf,ok,note_transcription,mean_abs_onset_error_s,0.012630385487528439,seconds,matches ignoring offsets,Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+B2_two_voices,B,polyphonic_piano,nmf,ok,note_transcription,mean_abs_offset_error_s,0.21206349206349198,seconds,matches ignoring offsets,Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+B2_two_voices,B,polyphonic_piano,nmf,ok,spectrogram_factorization,relative_frobenius,0.1740744732612879,ratio,rank 8,||V-WH||_F / ||V||_F
+B2_two_voices,B,polyphonic_piano,nmf,ok,spectrogram_factorization,sklearn_reconstruction_err,523.8278205741319,frobenius,rank 8,sklearn NMF
+B2_two_voices,B,polyphonic_piano,nmf,ok,runtime,seconds_excluding_model_load,0.17871630099989488,seconds,,time.perf_counter
+B2_two_voices,B,polyphonic_piano,nmf,ok,runtime,python_tracemalloc_peak_bytes,38031927,bytes,,"tracemalloc, not RSS"
+B2_two_voices,B,polyphonic_piano,basic_pitch,ok,note_transcription,with_offsets_precision,0.631578947368421,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Basic Pitch note events
+B2_two_voices,B,polyphonic_piano,basic_pitch,ok,note_transcription,with_offsets_recall,0.8,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Basic Pitch note events
+B2_two_voices,B,polyphonic_piano,basic_pitch,ok,note_transcription,with_offsets_f1,0.7058823529411765,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Basic Pitch note events
+B2_two_voices,B,polyphonic_piano,basic_pitch,ok,note_transcription,without_offsets_precision,0.7894736842105263,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Basic Pitch note events
+B2_two_voices,B,polyphonic_piano,basic_pitch,ok,note_transcription,without_offsets_recall,1.0,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Basic Pitch note events
+B2_two_voices,B,polyphonic_piano,basic_pitch,ok,note_transcription,without_offsets_f1,0.8823529411764706,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Basic Pitch note events
+B2_two_voices,B,polyphonic_piano,basic_pitch,ok,note_transcription,mean_abs_onset_error_s,0.00846258503401363,seconds,matches ignoring offsets,Basic Pitch note events
+B2_two_voices,B,polyphonic_piano,basic_pitch,ok,note_transcription,mean_abs_offset_error_s,0.10404961451247165,seconds,matches ignoring offsets,Basic Pitch note events
+B2_two_voices,B,polyphonic_piano,basic_pitch,ok,runtime,seconds_excluding_model_load,0.12059266500000376,seconds,,time.perf_counter
+B2_two_voices,B,polyphonic_piano,basic_pitch,ok,runtime,python_tracemalloc_peak_bytes,4583972,bytes,,"tracemalloc, not RSS"
+B3_staggered_chord,B,polyphonic_piano,autocorrelation,ok,runtime,seconds_excluding_model_load,0.07768793199988977,seconds,,time.perf_counter
+B3_staggered_chord,B,polyphonic_piano,autocorrelation,ok,runtime,python_tracemalloc_peak_bytes,12237425,bytes,,"tracemalloc, not RSS"
+B3_staggered_chord,B,polyphonic_piano,yin,ok,runtime,seconds_excluding_model_load,0.7647775420000471,seconds,,time.perf_counter
+B3_staggered_chord,B,polyphonic_piano,yin,ok,runtime,python_tracemalloc_peak_bytes,20445247,bytes,,"tracemalloc, not RSS"
+B3_staggered_chord,B,polyphonic_piano,pyin,ok,runtime,seconds_excluding_model_load,1.4752339209999263,seconds,,time.perf_counter
+B3_staggered_chord,B,polyphonic_piano,pyin,ok,runtime,python_tracemalloc_peak_bytes,56349917,bytes,,"tracemalloc, not RSS"
+B3_staggered_chord,B,polyphonic_piano,spectral_flux,ok,onset_detection,precision,1.0,fraction,0.05 s,mir_eval.onset
+B3_staggered_chord,B,polyphonic_piano,spectral_flux,ok,onset_detection,recall,1.0,fraction,0.05 s,mir_eval.onset
+B3_staggered_chord,B,polyphonic_piano,spectral_flux,ok,onset_detection,f1,1.0,fraction,0.05 s,mir_eval.onset
+B3_staggered_chord,B,polyphonic_piano,spectral_flux,ok,onset_detection,mean_abs_timing_error_s,0.004459561602418774,seconds,0.05 s matches,matched onsets only
+B3_staggered_chord,B,polyphonic_piano,spectral_flux,ok,runtime,seconds_excluding_model_load,0.047101239999847166,seconds,,time.perf_counter
+B3_staggered_chord,B,polyphonic_piano,spectral_flux,ok,runtime,python_tracemalloc_peak_bytes,33114311,bytes,,"tracemalloc, not RSS"
+B3_staggered_chord,B,polyphonic_piano,nmf,ok,note_transcription,with_offsets_precision,0.0,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+B3_staggered_chord,B,polyphonic_piano,nmf,ok,note_transcription,with_offsets_recall,0.0,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+B3_staggered_chord,B,polyphonic_piano,nmf,ok,note_transcription,with_offsets_f1,0.0,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+B3_staggered_chord,B,polyphonic_piano,nmf,ok,note_transcription,without_offsets_precision,0.5714285714285714,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+B3_staggered_chord,B,polyphonic_piano,nmf,ok,note_transcription,without_offsets_recall,0.6666666666666666,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+B3_staggered_chord,B,polyphonic_piano,nmf,ok,note_transcription,without_offsets_f1,0.6153846153846153,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+B3_staggered_chord,B,polyphonic_piano,nmf,ok,note_transcription,mean_abs_onset_error_s,0.01434240362811795,seconds,matches ignoring offsets,Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+B3_staggered_chord,B,polyphonic_piano,nmf,ok,note_transcription,mean_abs_offset_error_s,1.1317460317460317,seconds,matches ignoring offsets,Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+B3_staggered_chord,B,polyphonic_piano,nmf,ok,spectrogram_factorization,relative_frobenius,0.1448431240042203,ratio,rank 8,||V-WH||_F / ||V||_F
+B3_staggered_chord,B,polyphonic_piano,nmf,ok,spectrogram_factorization,sklearn_reconstruction_err,415.1553979298239,frobenius,rank 8,sklearn NMF
+B3_staggered_chord,B,polyphonic_piano,nmf,ok,runtime,seconds_excluding_model_load,0.2640981230001671,seconds,,time.perf_counter
+B3_staggered_chord,B,polyphonic_piano,nmf,ok,runtime,python_tracemalloc_peak_bytes,33114327,bytes,,"tracemalloc, not RSS"
+B3_staggered_chord,B,polyphonic_piano,basic_pitch,ok,note_transcription,with_offsets_precision,0.09090909090909091,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Basic Pitch note events
+B3_staggered_chord,B,polyphonic_piano,basic_pitch,ok,note_transcription,with_offsets_recall,0.16666666666666666,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Basic Pitch note events
+B3_staggered_chord,B,polyphonic_piano,basic_pitch,ok,note_transcription,with_offsets_f1,0.11764705882352942,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Basic Pitch note events
+B3_staggered_chord,B,polyphonic_piano,basic_pitch,ok,note_transcription,without_offsets_precision,0.5454545454545454,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Basic Pitch note events
+B3_staggered_chord,B,polyphonic_piano,basic_pitch,ok,note_transcription,without_offsets_recall,1.0,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Basic Pitch note events
+B3_staggered_chord,B,polyphonic_piano,basic_pitch,ok,note_transcription,without_offsets_f1,0.7058823529411764,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Basic Pitch note events
+B3_staggered_chord,B,polyphonic_piano,basic_pitch,ok,note_transcription,mean_abs_onset_error_s,0.009460997732426367,seconds,matches ignoring offsets,Basic Pitch note events
+B3_staggered_chord,B,polyphonic_piano,basic_pitch,ok,note_transcription,mean_abs_offset_error_s,0.8725042328042326,seconds,matches ignoring offsets,Basic Pitch note events
+B3_staggered_chord,B,polyphonic_piano,basic_pitch,ok,runtime,seconds_excluding_model_load,0.11639571799992154,seconds,,time.perf_counter
+B3_staggered_chord,B,polyphonic_piano,basic_pitch,ok,runtime,python_tracemalloc_peak_bytes,4160262,bytes,,"tracemalloc, not RSS"
+C1_piano_bass,C,multi_instrument,autocorrelation,ok,runtime,seconds_excluding_model_load,0.08329296500005512,seconds,,time.perf_counter
+C1_piano_bass,C,multi_instrument,autocorrelation,ok,runtime,python_tracemalloc_peak_bytes,12402433,bytes,,"tracemalloc, not RSS"
+C1_piano_bass,C,multi_instrument,yin,ok,runtime,seconds_excluding_model_load,0.7970311819999552,seconds,,time.perf_counter
+C1_piano_bass,C,multi_instrument,yin,ok,runtime,python_tracemalloc_peak_bytes,20589561,bytes,,"tracemalloc, not RSS"
+C1_piano_bass,C,multi_instrument,pyin,ok,runtime,seconds_excluding_model_load,1.4778276520000873,seconds,,time.perf_counter
+C1_piano_bass,C,multi_instrument,pyin,ok,runtime,python_tracemalloc_peak_bytes,57104821,bytes,,"tracemalloc, not RSS"
+C1_piano_bass,C,multi_instrument,spectral_flux,ok,onset_detection,precision,1.0,fraction,0.05 s,mir_eval.onset
+C1_piano_bass,C,multi_instrument,spectral_flux,ok,onset_detection,recall,1.0,fraction,0.05 s,mir_eval.onset
+C1_piano_bass,C,multi_instrument,spectral_flux,ok,onset_detection,f1,1.0,fraction,0.05 s,mir_eval.onset
+C1_piano_bass,C,multi_instrument,spectral_flux,ok,onset_detection,mean_abs_timing_error_s,0.004138321995464815,seconds,0.05 s matches,matched onsets only
+C1_piano_bass,C,multi_instrument,spectral_flux,ok,runtime,seconds_excluding_model_load,0.0451512790000379,seconds,,time.perf_counter
+C1_piano_bass,C,multi_instrument,spectral_flux,ok,runtime,python_tracemalloc_peak_bytes,33556895,bytes,,"tracemalloc, not RSS"
+C1_piano_bass,C,multi_instrument,nmf,ok,note_transcription,with_offsets_precision,0.3,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+C1_piano_bass,C,multi_instrument,nmf,ok,note_transcription,with_offsets_recall,0.25,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+C1_piano_bass,C,multi_instrument,nmf,ok,note_transcription,with_offsets_f1,0.2727272727272727,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+C1_piano_bass,C,multi_instrument,nmf,ok,note_transcription,without_offsets_precision,0.7,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+C1_piano_bass,C,multi_instrument,nmf,ok,note_transcription,without_offsets_recall,0.5833333333333334,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+C1_piano_bass,C,multi_instrument,nmf,ok,note_transcription,without_offsets_f1,0.6363636363636365,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+C1_piano_bass,C,multi_instrument,nmf,ok,note_transcription,mean_abs_onset_error_s,0.017654680919987058,seconds,matches ignoring offsets,Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+C1_piano_bass,C,multi_instrument,nmf,ok,note_transcription,mean_abs_offset_error_s,0.30207321023647554,seconds,matches ignoring offsets,Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+C1_piano_bass,C,multi_instrument,nmf,ok,spectrogram_factorization,relative_frobenius,0.13752233390882684,ratio,rank 8,||V-WH||_F / ||V||_F
+C1_piano_bass,C,multi_instrument,nmf,ok,spectrogram_factorization,sklearn_reconstruction_err,412.21027890958,frobenius,rank 8,sklearn NMF
+C1_piano_bass,C,multi_instrument,nmf,ok,runtime,seconds_excluding_model_load,0.1893937760000881,seconds,,time.perf_counter
+C1_piano_bass,C,multi_instrument,nmf,ok,runtime,python_tracemalloc_peak_bytes,33556911,bytes,,"tracemalloc, not RSS"
+C1_piano_bass,C,multi_instrument,basic_pitch,ok,note_transcription,with_offsets_precision,0.7333333333333333,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Basic Pitch note events
+C1_piano_bass,C,multi_instrument,basic_pitch,ok,note_transcription,with_offsets_recall,0.9166666666666666,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Basic Pitch note events
+C1_piano_bass,C,multi_instrument,basic_pitch,ok,note_transcription,with_offsets_f1,0.8148148148148148,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Basic Pitch note events
+C1_piano_bass,C,multi_instrument,basic_pitch,ok,note_transcription,without_offsets_precision,0.8,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Basic Pitch note events
+C1_piano_bass,C,multi_instrument,basic_pitch,ok,note_transcription,without_offsets_recall,1.0,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Basic Pitch note events
+C1_piano_bass,C,multi_instrument,basic_pitch,ok,note_transcription,without_offsets_f1,0.888888888888889,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Basic Pitch note events
+C1_piano_bass,C,multi_instrument,basic_pitch,ok,note_transcription,mean_abs_onset_error_s,0.006747467876039373,seconds,matches ignoring offsets,Basic Pitch note events
+C1_piano_bass,C,multi_instrument,basic_pitch,ok,note_transcription,mean_abs_offset_error_s,0.058999395313681,seconds,matches ignoring offsets,Basic Pitch note events
+C1_piano_bass,C,multi_instrument,basic_pitch,ok,runtime,seconds_excluding_model_load,0.11417771500009621,seconds,,time.perf_counter
+C1_piano_bass,C,multi_instrument,basic_pitch,ok,runtime,python_tracemalloc_peak_bytes,4204308,bytes,,"tracemalloc, not RSS"
+C2_flute_piano,C,multi_instrument,autocorrelation,ok,runtime,seconds_excluding_model_load,0.14831879500002287,seconds,,time.perf_counter
+C2_flute_piano,C,multi_instrument,autocorrelation,ok,runtime,python_tracemalloc_peak_bytes,19139633,bytes,,"tracemalloc, not RSS"
+C2_flute_piano,C,multi_instrument,yin,ok,runtime,seconds_excluding_model_load,1.4956838929999776,seconds,,time.perf_counter
+C2_flute_piano,C,multi_instrument,yin,ok,runtime,python_tracemalloc_peak_bytes,26681401,bytes,,"tracemalloc, not RSS"
+C2_flute_piano,C,multi_instrument,pyin,ok,runtime,seconds_excluding_model_load,2.244314820999989,seconds,,time.perf_counter
+C2_flute_piano,C,multi_instrument,pyin,ok,runtime,python_tracemalloc_peak_bytes,88158845,bytes,,"tracemalloc, not RSS"
+C2_flute_piano,C,multi_instrument,spectral_flux,ok,onset_detection,precision,1.0,fraction,0.05 s,mir_eval.onset
+C2_flute_piano,C,multi_instrument,spectral_flux,ok,onset_detection,recall,0.25,fraction,0.05 s,mir_eval.onset
+C2_flute_piano,C,multi_instrument,spectral_flux,ok,onset_detection,f1,0.4,fraction,0.05 s,mir_eval.onset
+C2_flute_piano,C,multi_instrument,spectral_flux,ok,onset_detection,mean_abs_timing_error_s,0.004988662131519218,seconds,0.05 s matches,matched onsets only
+C2_flute_piano,C,multi_instrument,spectral_flux,ok,runtime,seconds_excluding_model_load,0.0811279460001515,seconds,,time.perf_counter
+C2_flute_piano,C,multi_instrument,spectral_flux,ok,runtime,python_tracemalloc_peak_bytes,51801191,bytes,,"tracemalloc, not RSS"
+C2_flute_piano,C,multi_instrument,nmf,ok,note_transcription,with_offsets_precision,0.375,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+C2_flute_piano,C,multi_instrument,nmf,ok,note_transcription,with_offsets_recall,0.21428571428571427,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+C2_flute_piano,C,multi_instrument,nmf,ok,note_transcription,with_offsets_f1,0.2727272727272727,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+C2_flute_piano,C,multi_instrument,nmf,ok,note_transcription,without_offsets_precision,0.375,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+C2_flute_piano,C,multi_instrument,nmf,ok,note_transcription,without_offsets_recall,0.21428571428571427,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+C2_flute_piano,C,multi_instrument,nmf,ok,note_transcription,without_offsets_f1,0.2727272727272727,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+C2_flute_piano,C,multi_instrument,nmf,ok,note_transcription,mean_abs_onset_error_s,0.037755102040816335,seconds,matches ignoring offsets,Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+C2_flute_piano,C,multi_instrument,nmf,ok,note_transcription,mean_abs_offset_error_s,0.2770219198790628,seconds,matches ignoring offsets,Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+C2_flute_piano,C,multi_instrument,nmf,ok,spectrogram_factorization,relative_frobenius,0.2588671294230211,ratio,rank 8,||V-WH||_F / ||V||_F
+C2_flute_piano,C,multi_instrument,nmf,ok,spectrogram_factorization,sklearn_reconstruction_err,1548.092203175934,frobenius,rank 8,sklearn NMF
+C2_flute_piano,C,multi_instrument,nmf,ok,runtime,seconds_excluding_model_load,0.08141780399978416,seconds,,time.perf_counter
+C2_flute_piano,C,multi_instrument,nmf,ok,runtime,python_tracemalloc_peak_bytes,51801207,bytes,,"tracemalloc, not RSS"
+C2_flute_piano,C,multi_instrument,basic_pitch,ok,note_transcription,with_offsets_precision,0.39473684210526316,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Basic Pitch note events
+C2_flute_piano,C,multi_instrument,basic_pitch,ok,note_transcription,with_offsets_recall,0.5357142857142857,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Basic Pitch note events
+C2_flute_piano,C,multi_instrument,basic_pitch,ok,note_transcription,with_offsets_f1,0.45454545454545453,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Basic Pitch note events
+C2_flute_piano,C,multi_instrument,basic_pitch,ok,note_transcription,without_offsets_precision,0.5789473684210527,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Basic Pitch note events
+C2_flute_piano,C,multi_instrument,basic_pitch,ok,note_transcription,without_offsets_recall,0.7857142857142857,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Basic Pitch note events
+C2_flute_piano,C,multi_instrument,basic_pitch,ok,note_transcription,without_offsets_f1,0.6666666666666667,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Basic Pitch note events
+C2_flute_piano,C,multi_instrument,basic_pitch,ok,note_transcription,mean_abs_onset_error_s,0.010124036281179243,seconds,matches ignoring offsets,Basic Pitch note events
+C2_flute_piano,C,multi_instrument,basic_pitch,ok,note_transcription,mean_abs_offset_error_s,0.2502649350649351,seconds,matches ignoring offsets,Basic Pitch note events
+C2_flute_piano,C,multi_instrument,basic_pitch,ok,runtime,seconds_excluding_model_load,0.15181364499994743,seconds,,time.perf_counter
+C2_flute_piano,C,multi_instrument,basic_pitch,ok,runtime,python_tracemalloc_peak_bytes,6271940,bytes,,"tracemalloc, not RSS"
+A1_scale_piano__snr20db,D,monophonic,autocorrelation,ok,monophonic_pitch,raw_pitch_accuracy,0.9773936170212766,fraction,50.0 cents,mir_eval.melody
+A1_scale_piano__snr20db,D,monophonic,autocorrelation,ok,monophonic_pitch,raw_chroma_accuracy,0.9800531914893617,fraction,50.0 cents,mir_eval.melody
+A1_scale_piano__snr20db,D,monophonic,autocorrelation,ok,monophonic_pitch,overall_accuracy,0.9661508704061895,fraction,50.0 cents,includes voicing
+A1_scale_piano__snr20db,D,monophonic,autocorrelation,ok,monophonic_pitch,voicing_recall,1.0,fraction,,mir_eval.melody.voicing_measures
+A1_scale_piano__snr20db,D,monophonic,autocorrelation,ok,monophonic_pitch,voicing_false_alarm,0.06382978723404255,fraction,,0 if no unvoiced reference frames
+A1_scale_piano__snr20db,D,monophonic,autocorrelation,ok,monophonic_pitch,voicing_accuracy,0.9825918762088974,fraction,,"frame agreement, this repository"
+A1_scale_piano__snr20db,D,monophonic,autocorrelation,ok,monophonic_pitch,median_abs_cents_error_both_voiced,21.328124197384344,cents,both voiced,not mir_eval
+A1_scale_piano__snr20db,D,monophonic,autocorrelation,ok,monophonic_pitch,mean_abs_cents_error_both_voiced,30.17136575520441,cents,both voiced,not mir_eval
+A1_scale_piano__snr20db,D,monophonic,autocorrelation,ok,runtime,seconds_excluding_model_load,0.16843671500009805,seconds,,time.perf_counter
+A1_scale_piano__snr20db,D,monophonic,autocorrelation,ok,runtime,python_tracemalloc_peak_bytes,18793217,bytes,,"tracemalloc, not RSS"
+A1_scale_piano__snr20db,D,monophonic,yin,ok,monophonic_pitch,raw_pitch_accuracy,0.7393617021276596,fraction,50.0 cents,mir_eval.melody
+A1_scale_piano__snr20db,D,monophonic,yin,ok,monophonic_pitch,raw_chroma_accuracy,0.7393617021276596,fraction,50.0 cents,mir_eval.melody
+A1_scale_piano__snr20db,D,monophonic,yin,ok,monophonic_pitch,overall_accuracy,0.8017408123791102,fraction,50.0 cents,includes voicing
+A1_scale_piano__snr20db,D,monophonic,yin,ok,monophonic_pitch,voicing_recall,0.7393617021276596,fraction,,mir_eval.melody.voicing_measures
+A1_scale_piano__snr20db,D,monophonic,yin,ok,monophonic_pitch,voicing_false_alarm,0.031914893617021274,fraction,,0 if no unvoiced reference frames
+A1_scale_piano__snr20db,D,monophonic,yin,ok,monophonic_pitch,voicing_accuracy,0.8017408123791102,fraction,,"frame agreement, this repository"
+A1_scale_piano__snr20db,D,monophonic,yin,ok,monophonic_pitch,median_abs_cents_error_both_voiced,18.661822132293786,cents,both voiced,not mir_eval
+A1_scale_piano__snr20db,D,monophonic,yin,ok,monophonic_pitch,mean_abs_cents_error_both_voiced,19.25110614113632,cents,both voiced,not mir_eval
+A1_scale_piano__snr20db,D,monophonic,yin,ok,runtime,seconds_excluding_model_load,1.9388404030000856,seconds,,time.perf_counter
+A1_scale_piano__snr20db,D,monophonic,yin,ok,runtime,python_tracemalloc_peak_bytes,26365583,bytes,,"tracemalloc, not RSS"
+A1_scale_piano__snr20db,D,monophonic,pyin,ok,monophonic_pitch,raw_pitch_accuracy,0.9547872340425532,fraction,50.0 cents,mir_eval.melody
+A1_scale_piano__snr20db,D,monophonic,pyin,ok,monophonic_pitch,raw_chroma_accuracy,0.9547872340425532,fraction,50.0 cents,mir_eval.melody
+A1_scale_piano__snr20db,D,monophonic,pyin,ok,monophonic_pitch,overall_accuracy,0.9468085106382979,fraction,50.0 cents,includes voicing
+A1_scale_piano__snr20db,D,monophonic,pyin,ok,monophonic_pitch,voicing_recall,1.0,fraction,,mir_eval.melody.voicing_measures
+A1_scale_piano__snr20db,D,monophonic,pyin,ok,monophonic_pitch,voicing_false_alarm,0.07446808510638298,fraction,,0 if no unvoiced reference frames
+A1_scale_piano__snr20db,D,monophonic,pyin,ok,monophonic_pitch,voicing_accuracy,0.9796905222437138,fraction,,"frame agreement, this repository"
+A1_scale_piano__snr20db,D,monophonic,pyin,ok,monophonic_pitch,median_abs_cents_error_both_voiced,19.209719404554384,cents,both voiced,not mir_eval
+A1_scale_piano__snr20db,D,monophonic,pyin,ok,monophonic_pitch,mean_abs_cents_error_both_voiced,27.417377010005296,cents,both voiced,not mir_eval
+A1_scale_piano__snr20db,D,monophonic,pyin,ok,runtime,seconds_excluding_model_load,2.300968971999964,seconds,,time.perf_counter
+A1_scale_piano__snr20db,D,monophonic,pyin,ok,runtime,python_tracemalloc_peak_bytes,86567093,bytes,,"tracemalloc, not RSS"
+A1_scale_piano__snr20db,D,monophonic,spectral_flux,ok,onset_detection,precision,1.0,fraction,0.05 s,mir_eval.onset
+A1_scale_piano__snr20db,D,monophonic,spectral_flux,ok,onset_detection,recall,1.0,fraction,0.05 s,mir_eval.onset
+A1_scale_piano__snr20db,D,monophonic,spectral_flux,ok,onset_detection,f1,1.0,fraction,0.05 s,mir_eval.onset
+A1_scale_piano__snr20db,D,monophonic,spectral_flux,ok,onset_detection,mean_abs_timing_error_s,0.0034315948601662243,seconds,0.05 s matches,matched onsets only
+A1_scale_piano__snr20db,D,monophonic,spectral_flux,ok,runtime,seconds_excluding_model_load,0.0772334129999308,seconds,,time.perf_counter
+A1_scale_piano__snr20db,D,monophonic,spectral_flux,ok,runtime,python_tracemalloc_peak_bytes,50866847,bytes,,"tracemalloc, not RSS"
+A1_scale_piano__snr20db,D,monophonic,nmf,ok,note_transcription,with_offsets_precision,0.5333333333333333,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+A1_scale_piano__snr20db,D,monophonic,nmf,ok,note_transcription,with_offsets_recall,0.5333333333333333,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+A1_scale_piano__snr20db,D,monophonic,nmf,ok,note_transcription,with_offsets_f1,0.5333333333333333,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+A1_scale_piano__snr20db,D,monophonic,nmf,ok,note_transcription,without_offsets_precision,1.0,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+A1_scale_piano__snr20db,D,monophonic,nmf,ok,note_transcription,without_offsets_recall,1.0,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+A1_scale_piano__snr20db,D,monophonic,nmf,ok,note_transcription,without_offsets_f1,1.0,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+A1_scale_piano__snr20db,D,monophonic,nmf,ok,note_transcription,mean_abs_onset_error_s,0.013348450491307654,seconds,matches ignoring offsets,Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+A1_scale_piano__snr20db,D,monophonic,nmf,ok,note_transcription,mean_abs_offset_error_s,0.12196523053665918,seconds,matches ignoring offsets,Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+A1_scale_piano__snr20db,D,monophonic,nmf,ok,spectrogram_factorization,relative_frobenius,0.19062513455931146,ratio,rank 8,||V-WH||_F / ||V||_F
+A1_scale_piano__snr20db,D,monophonic,nmf,ok,spectrogram_factorization,sklearn_reconstruction_err,762.1448326236616,frobenius,rank 8,sklearn NMF
+A1_scale_piano__snr20db,D,monophonic,nmf,ok,runtime,seconds_excluding_model_load,0.08132710499990026,seconds,,time.perf_counter
+A1_scale_piano__snr20db,D,monophonic,nmf,ok,runtime,python_tracemalloc_peak_bytes,50866863,bytes,,"tracemalloc, not RSS"
+A1_scale_piano__snr20db,D,monophonic,basic_pitch,ok,monophonic_pitch,raw_pitch_accuracy,0.9281914893617021,fraction,50.0 cents,mir_eval.melody
+A1_scale_piano__snr20db,D,monophonic,basic_pitch,ok,monophonic_pitch,raw_chroma_accuracy,0.9281914893617021,fraction,50.0 cents,mir_eval.melody
+A1_scale_piano__snr20db,D,monophonic,basic_pitch,ok,monophonic_pitch,overall_accuracy,0.9177949709864603,fraction,50.0 cents,includes voicing
+A1_scale_piano__snr20db,D,monophonic,basic_pitch,ok,monophonic_pitch,voicing_recall,0.9375,fraction,,mir_eval.melody.voicing_measures
+A1_scale_piano__snr20db,D,monophonic,basic_pitch,ok,monophonic_pitch,voicing_false_alarm,0.1099290780141844,fraction,,0 if no unvoiced reference frames
+A1_scale_piano__snr20db,D,monophonic,basic_pitch,ok,monophonic_pitch,voicing_accuracy,0.9245647969052224,fraction,,"frame agreement, this repository"
+A1_scale_piano__snr20db,D,monophonic,basic_pitch,ok,monophonic_pitch,median_abs_cents_error_both_voiced,0.0,cents,both voiced,not mir_eval
+A1_scale_piano__snr20db,D,monophonic,basic_pitch,ok,monophonic_pitch,mean_abs_cents_error_both_voiced,1.7021276595744677,cents,both voiced,not mir_eval
+A1_scale_piano__snr20db,D,monophonic,basic_pitch,ok,note_transcription,with_offsets_precision,0.875,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Basic Pitch note events
+A1_scale_piano__snr20db,D,monophonic,basic_pitch,ok,note_transcription,with_offsets_recall,0.9333333333333333,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Basic Pitch note events
+A1_scale_piano__snr20db,D,monophonic,basic_pitch,ok,note_transcription,with_offsets_f1,0.9032258064516129,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Basic Pitch note events
+A1_scale_piano__snr20db,D,monophonic,basic_pitch,ok,note_transcription,without_offsets_precision,0.9375,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Basic Pitch note events
+A1_scale_piano__snr20db,D,monophonic,basic_pitch,ok,note_transcription,without_offsets_recall,1.0,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Basic Pitch note events
+A1_scale_piano__snr20db,D,monophonic,basic_pitch,ok,note_transcription,without_offsets_f1,0.967741935483871,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Basic Pitch note events
+A1_scale_piano__snr20db,D,monophonic,basic_pitch,ok,note_transcription,mean_abs_onset_error_s,0.009033801965230603,seconds,matches ignoring offsets,Basic Pitch note events
+A1_scale_piano__snr20db,D,monophonic,basic_pitch,ok,note_transcription,mean_abs_offset_error_s,0.043163537414965945,seconds,matches ignoring offsets,Basic Pitch note events
+A1_scale_piano__snr20db,D,monophonic,basic_pitch,ok,runtime,seconds_excluding_model_load,0.13606500599985338,seconds,,time.perf_counter
+A1_scale_piano__snr20db,D,monophonic,basic_pitch,ok,runtime,python_tracemalloc_peak_bytes,6188206,bytes,,"tracemalloc, not RSS"
+A1_scale_piano__snr10db,D,monophonic,autocorrelation,ok,monophonic_pitch,raw_pitch_accuracy,0.9574468085106383,fraction,50.0 cents,mir_eval.melody
+A1_scale_piano__snr10db,D,monophonic,autocorrelation,ok,monophonic_pitch,raw_chroma_accuracy,0.9720744680851063,fraction,50.0 cents,mir_eval.melody
+A1_scale_piano__snr10db,D,monophonic,autocorrelation,ok,monophonic_pitch,overall_accuracy,0.960348162475822,fraction,50.0 cents,includes voicing
+A1_scale_piano__snr10db,D,monophonic,autocorrelation,ok,monophonic_pitch,voicing_recall,0.9933510638297872,fraction,,mir_eval.melody.voicing_measures
+A1_scale_piano__snr10db,D,monophonic,autocorrelation,ok,monophonic_pitch,voicing_false_alarm,0.031914893617021274,fraction,,0 if no unvoiced reference frames
+A1_scale_piano__snr10db,D,monophonic,autocorrelation,ok,monophonic_pitch,voicing_accuracy,0.9864603481624759,fraction,,"frame agreement, this repository"
+A1_scale_piano__snr10db,D,monophonic,autocorrelation,ok,monophonic_pitch,median_abs_cents_error_both_voiced,19.973947656499657,cents,both voiced,not mir_eval
+A1_scale_piano__snr10db,D,monophonic,autocorrelation,ok,monophonic_pitch,mean_abs_cents_error_both_voiced,55.55748727777734,cents,both voiced,not mir_eval
+A1_scale_piano__snr10db,D,monophonic,autocorrelation,ok,runtime,seconds_excluding_model_load,0.16783014499992532,seconds,,time.perf_counter
+A1_scale_piano__snr10db,D,monophonic,autocorrelation,ok,runtime,python_tracemalloc_peak_bytes,18793217,bytes,,"tracemalloc, not RSS"
+A1_scale_piano__snr10db,D,monophonic,yin,ok,monophonic_pitch,raw_pitch_accuracy,0.42021276595744683,fraction,50.0 cents,mir_eval.melody
+A1_scale_piano__snr10db,D,monophonic,yin,ok,monophonic_pitch,raw_chroma_accuracy,0.42021276595744683,fraction,50.0 cents,mir_eval.melody
+A1_scale_piano__snr10db,D,monophonic,yin,ok,monophonic_pitch,overall_accuracy,0.5783365570599613,fraction,50.0 cents,includes voicing
+A1_scale_piano__snr10db,D,monophonic,yin,ok,monophonic_pitch,voicing_recall,0.42021276595744683,fraction,,mir_eval.melody.voicing_measures
+A1_scale_piano__snr10db,D,monophonic,yin,ok,monophonic_pitch,voicing_false_alarm,0.0,fraction,,0 if no unvoiced reference frames
+A1_scale_piano__snr10db,D,monophonic,yin,ok,monophonic_pitch,voicing_accuracy,0.5783365570599613,fraction,,"frame agreement, this repository"
+A1_scale_piano__snr10db,D,monophonic,yin,ok,monophonic_pitch,median_abs_cents_error_both_voiced,14.60673036508099,cents,both voiced,not mir_eval
+A1_scale_piano__snr10db,D,monophonic,yin,ok,monophonic_pitch,mean_abs_cents_error_both_voiced,14.296663118568127,cents,both voiced,not mir_eval
+A1_scale_piano__snr10db,D,monophonic,yin,ok,runtime,seconds_excluding_model_load,1.801347597999893,seconds,,time.perf_counter
+A1_scale_piano__snr10db,D,monophonic,yin,ok,runtime,python_tracemalloc_peak_bytes,26364825,bytes,,"tracemalloc, not RSS"
+A1_scale_piano__snr10db,D,monophonic,pyin,ok,monophonic_pitch,raw_pitch_accuracy,0.9348404255319149,fraction,50.0 cents,mir_eval.melody
+A1_scale_piano__snr10db,D,monophonic,pyin,ok,monophonic_pitch,raw_chroma_accuracy,0.9348404255319149,fraction,50.0 cents,mir_eval.melody
+A1_scale_piano__snr10db,D,monophonic,pyin,ok,monophonic_pitch,overall_accuracy,0.9042553191489362,fraction,50.0 cents,includes voicing
+A1_scale_piano__snr10db,D,monophonic,pyin,ok,monophonic_pitch,voicing_recall,0.9813829787234043,fraction,,mir_eval.melody.voicing_measures
+A1_scale_piano__snr10db,D,monophonic,pyin,ok,monophonic_pitch,voicing_false_alarm,0.1773049645390071,fraction,,0 if no unvoiced reference frames
+A1_scale_piano__snr10db,D,monophonic,pyin,ok,monophonic_pitch,voicing_accuracy,0.9381044487427466,fraction,,"frame agreement, this repository"
+A1_scale_piano__snr10db,D,monophonic,pyin,ok,monophonic_pitch,median_abs_cents_error_both_voiced,19.209719404554384,cents,both voiced,not mir_eval
+A1_scale_piano__snr10db,D,monophonic,pyin,ok,monophonic_pitch,mean_abs_cents_error_both_voiced,28.608571582589875,cents,both voiced,not mir_eval
+A1_scale_piano__snr10db,D,monophonic,pyin,ok,runtime,seconds_excluding_model_load,2.2823570319999362,seconds,,time.perf_counter
+A1_scale_piano__snr10db,D,monophonic,pyin,ok,runtime,python_tracemalloc_peak_bytes,86567093,bytes,,"tracemalloc, not RSS"
+A1_scale_piano__snr10db,D,monophonic,spectral_flux,ok,onset_detection,precision,1.0,fraction,0.05 s,mir_eval.onset
+A1_scale_piano__snr10db,D,monophonic,spectral_flux,ok,onset_detection,recall,1.0,fraction,0.05 s,mir_eval.onset
+A1_scale_piano__snr10db,D,monophonic,spectral_flux,ok,onset_detection,f1,1.0,fraction,0.05 s,mir_eval.onset
+A1_scale_piano__snr10db,D,monophonic,spectral_flux,ok,onset_detection,mean_abs_timing_error_s,0.0032199546485260134,seconds,0.05 s matches,matched onsets only
+A1_scale_piano__snr10db,D,monophonic,spectral_flux,ok,runtime,seconds_excluding_model_load,0.07981617700011157,seconds,,time.perf_counter
+A1_scale_piano__snr10db,D,monophonic,spectral_flux,ok,runtime,python_tracemalloc_peak_bytes,50866847,bytes,,"tracemalloc, not RSS"
+A1_scale_piano__snr10db,D,monophonic,nmf,ok,note_transcription,with_offsets_precision,0.5333333333333333,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+A1_scale_piano__snr10db,D,monophonic,nmf,ok,note_transcription,with_offsets_recall,0.5333333333333333,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+A1_scale_piano__snr10db,D,monophonic,nmf,ok,note_transcription,with_offsets_f1,0.5333333333333333,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+A1_scale_piano__snr10db,D,monophonic,nmf,ok,note_transcription,without_offsets_precision,1.0,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+A1_scale_piano__snr10db,D,monophonic,nmf,ok,note_transcription,without_offsets_recall,1.0,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+A1_scale_piano__snr10db,D,monophonic,nmf,ok,note_transcription,without_offsets_f1,1.0,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+A1_scale_piano__snr10db,D,monophonic,nmf,ok,note_transcription,mean_abs_onset_error_s,0.013348450491307654,seconds,matches ignoring offsets,Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+A1_scale_piano__snr10db,D,monophonic,nmf,ok,note_transcription,mean_abs_offset_error_s,0.11597883597883599,seconds,matches ignoring offsets,Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+A1_scale_piano__snr10db,D,monophonic,nmf,ok,spectrogram_factorization,relative_frobenius,0.2401013030965238,ratio,rank 8,||V-WH||_F / ||V||_F
+A1_scale_piano__snr10db,D,monophonic,nmf,ok,spectrogram_factorization,sklearn_reconstruction_err,1002.2144865067673,frobenius,rank 8,sklearn NMF
+A1_scale_piano__snr10db,D,monophonic,nmf,ok,runtime,seconds_excluding_model_load,0.25817745199992714,seconds,,time.perf_counter
+A1_scale_piano__snr10db,D,monophonic,nmf,ok,runtime,python_tracemalloc_peak_bytes,50866863,bytes,,"tracemalloc, not RSS"
+A1_scale_piano__snr10db,D,monophonic,basic_pitch,ok,monophonic_pitch,raw_pitch_accuracy,0.9375,fraction,50.0 cents,mir_eval.melody
+A1_scale_piano__snr10db,D,monophonic,basic_pitch,ok,monophonic_pitch,raw_chroma_accuracy,0.9375,fraction,50.0 cents,mir_eval.melody
+A1_scale_piano__snr10db,D,monophonic,basic_pitch,ok,monophonic_pitch,overall_accuracy,0.9429400386847195,fraction,50.0 cents,includes voicing
+A1_scale_piano__snr10db,D,monophonic,basic_pitch,ok,monophonic_pitch,voicing_recall,0.9428191489361702,fraction,,mir_eval.melody.voicing_measures
+A1_scale_piano__snr10db,D,monophonic,basic_pitch,ok,monophonic_pitch,voicing_false_alarm,0.0425531914893617,fraction,,0 if no unvoiced reference frames
+A1_scale_piano__snr10db,D,monophonic,basic_pitch,ok,monophonic_pitch,voicing_accuracy,0.9468085106382979,fraction,,"frame agreement, this repository"
+A1_scale_piano__snr10db,D,monophonic,basic_pitch,ok,monophonic_pitch,median_abs_cents_error_both_voiced,0.0,cents,both voiced,not mir_eval
+A1_scale_piano__snr10db,D,monophonic,basic_pitch,ok,monophonic_pitch,mean_abs_cents_error_both_voiced,1.1283497884344142,cents,both voiced,not mir_eval
+A1_scale_piano__snr10db,D,monophonic,basic_pitch,ok,note_transcription,with_offsets_precision,0.9333333333333333,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Basic Pitch note events
+A1_scale_piano__snr10db,D,monophonic,basic_pitch,ok,note_transcription,with_offsets_recall,0.9333333333333333,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Basic Pitch note events
+A1_scale_piano__snr10db,D,monophonic,basic_pitch,ok,note_transcription,with_offsets_f1,0.9333333333333333,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Basic Pitch note events
+A1_scale_piano__snr10db,D,monophonic,basic_pitch,ok,note_transcription,without_offsets_precision,1.0,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Basic Pitch note events
+A1_scale_piano__snr10db,D,monophonic,basic_pitch,ok,note_transcription,without_offsets_recall,1.0,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Basic Pitch note events
+A1_scale_piano__snr10db,D,monophonic,basic_pitch,ok,note_transcription,without_offsets_f1,1.0,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Basic Pitch note events
+A1_scale_piano__snr10db,D,monophonic,basic_pitch,ok,note_transcription,mean_abs_onset_error_s,0.005814996220710621,seconds,matches ignoring offsets,Basic Pitch note events
+A1_scale_piano__snr10db,D,monophonic,basic_pitch,ok,note_transcription,mean_abs_offset_error_s,0.037600332577475436,seconds,matches ignoring offsets,Basic Pitch note events
+A1_scale_piano__snr10db,D,monophonic,basic_pitch,ok,runtime,seconds_excluding_model_load,0.12866712100003497,seconds,,time.perf_counter
+A1_scale_piano__snr10db,D,monophonic,basic_pitch,ok,runtime,python_tracemalloc_peak_bytes,6187858,bytes,,"tracemalloc, not RSS"
+A1_scale_piano__snr00db,D,monophonic,autocorrelation,ok,monophonic_pitch,raw_pitch_accuracy,0.5372340425531915,fraction,50.0 cents,mir_eval.melody
+A1_scale_piano__snr00db,D,monophonic,autocorrelation,ok,monophonic_pitch,raw_chroma_accuracy,0.589095744680851,fraction,50.0 cents,mir_eval.melody
+A1_scale_piano__snr00db,D,monophonic,autocorrelation,ok,monophonic_pitch,overall_accuracy,0.6624758220502901,fraction,50.0 cents,includes voicing
+A1_scale_piano__snr00db,D,monophonic,autocorrelation,ok,monophonic_pitch,voicing_recall,0.6050531914893617,fraction,,mir_eval.melody.voicing_measures
+A1_scale_piano__snr00db,D,monophonic,autocorrelation,ok,monophonic_pitch,voicing_false_alarm,0.0035460992907801418,fraction,,0 if no unvoiced reference frames
+A1_scale_piano__snr00db,D,monophonic,autocorrelation,ok,monophonic_pitch,voicing_accuracy,0.7117988394584139,fraction,,"frame agreement, this repository"
+A1_scale_piano__snr00db,D,monophonic,autocorrelation,ok,monophonic_pitch,median_abs_cents_error_both_voiced,22.777219059183178,cents,both voiced,not mir_eval
+A1_scale_piano__snr00db,D,monophonic,autocorrelation,ok,monophonic_pitch,mean_abs_cents_error_both_voiced,134.37057098393853,cents,both voiced,not mir_eval
+A1_scale_piano__snr00db,D,monophonic,autocorrelation,ok,runtime,seconds_excluding_model_load,0.16688088099999732,seconds,,time.perf_counter
+A1_scale_piano__snr00db,D,monophonic,autocorrelation,ok,runtime,python_tracemalloc_peak_bytes,18793217,bytes,,"tracemalloc, not RSS"
+A1_scale_piano__snr00db,D,monophonic,yin,ok,monophonic_pitch,raw_pitch_accuracy,0.0,fraction,50.0 cents,mir_eval.melody
+A1_scale_piano__snr00db,D,monophonic,yin,ok,monophonic_pitch,raw_chroma_accuracy,0.0,fraction,50.0 cents,mir_eval.melody
+A1_scale_piano__snr00db,D,monophonic,yin,ok,monophonic_pitch,overall_accuracy,0.2727272727272727,fraction,50.0 cents,includes voicing
+A1_scale_piano__snr00db,D,monophonic,yin,ok,monophonic_pitch,voicing_recall,0.0,fraction,,mir_eval.melody.voicing_measures
+A1_scale_piano__snr00db,D,monophonic,yin,ok,monophonic_pitch,voicing_false_alarm,0.0,fraction,,0 if no unvoiced reference frames
+A1_scale_piano__snr00db,D,monophonic,yin,ok,monophonic_pitch,voicing_accuracy,0.2727272727272727,fraction,,"frame agreement, this repository"
+A1_scale_piano__snr00db,D,monophonic,yin,ok,monophonic_pitch,median_abs_cents_error_both_voiced,,cents,both voiced,not mir_eval
+A1_scale_piano__snr00db,D,monophonic,yin,ok,monophonic_pitch,mean_abs_cents_error_both_voiced,,cents,both voiced,not mir_eval
+A1_scale_piano__snr00db,D,monophonic,yin,ok,runtime,seconds_excluding_model_load,1.773272544000065,seconds,,time.perf_counter
+A1_scale_piano__snr00db,D,monophonic,yin,ok,runtime,python_tracemalloc_peak_bytes,26365364,bytes,,"tracemalloc, not RSS"
+A1_scale_piano__snr00db,D,monophonic,pyin,ok,monophonic_pitch,raw_pitch_accuracy,0.5611702127659575,fraction,50.0 cents,mir_eval.melody
+A1_scale_piano__snr00db,D,monophonic,pyin,ok,monophonic_pitch,raw_chroma_accuracy,0.5611702127659575,fraction,50.0 cents,mir_eval.melody
+A1_scale_piano__snr00db,D,monophonic,pyin,ok,monophonic_pitch,overall_accuracy,0.6576402321083172,fraction,50.0 cents,includes voicing
+A1_scale_piano__snr00db,D,monophonic,pyin,ok,monophonic_pitch,voicing_recall,0.601063829787234,fraction,,mir_eval.melody.voicing_measures
+A1_scale_piano__snr00db,D,monophonic,pyin,ok,monophonic_pitch,voicing_false_alarm,0.0851063829787234,fraction,,0 if no unvoiced reference frames
+A1_scale_piano__snr00db,D,monophonic,pyin,ok,monophonic_pitch,voicing_accuracy,0.6866537717601547,fraction,,"frame agreement, this repository"
+A1_scale_piano__snr00db,D,monophonic,pyin,ok,monophonic_pitch,median_abs_cents_error_both_voiced,29.209719404553653,cents,both voiced,not mir_eval
+A1_scale_piano__snr00db,D,monophonic,pyin,ok,monophonic_pitch,mean_abs_cents_error_both_voiced,31.60622924445584,cents,both voiced,not mir_eval
+A1_scale_piano__snr00db,D,monophonic,pyin,ok,runtime,seconds_excluding_model_load,2.3032863789999283,seconds,,time.perf_counter
+A1_scale_piano__snr00db,D,monophonic,pyin,ok,runtime,python_tracemalloc_peak_bytes,86567093,bytes,,"tracemalloc, not RSS"
+A1_scale_piano__snr00db,D,monophonic,spectral_flux,ok,onset_detection,precision,1.0,fraction,0.05 s,mir_eval.onset
+A1_scale_piano__snr00db,D,monophonic,spectral_flux,ok,onset_detection,recall,0.9333333333333333,fraction,0.05 s,mir_eval.onset
+A1_scale_piano__snr00db,D,monophonic,spectral_flux,ok,onset_detection,f1,0.9655172413793104,fraction,0.05 s,mir_eval.onset
+A1_scale_piano__snr00db,D,monophonic,spectral_flux,ok,onset_detection,mean_abs_timing_error_s,0.003466148364107457,seconds,0.05 s matches,matched onsets only
+A1_scale_piano__snr00db,D,monophonic,spectral_flux,ok,runtime,seconds_excluding_model_load,0.07376541999997244,seconds,,time.perf_counter
+A1_scale_piano__snr00db,D,monophonic,spectral_flux,ok,runtime,python_tracemalloc_peak_bytes,50866847,bytes,,"tracemalloc, not RSS"
+A1_scale_piano__snr00db,D,monophonic,nmf,ok,note_transcription,with_offsets_precision,0.5625,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+A1_scale_piano__snr00db,D,monophonic,nmf,ok,note_transcription,with_offsets_recall,0.6,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+A1_scale_piano__snr00db,D,monophonic,nmf,ok,note_transcription,with_offsets_f1,0.5806451612903225,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+A1_scale_piano__snr00db,D,monophonic,nmf,ok,note_transcription,without_offsets_precision,0.9375,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+A1_scale_piano__snr00db,D,monophonic,nmf,ok,note_transcription,without_offsets_recall,1.0,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+A1_scale_piano__snr00db,D,monophonic,nmf,ok,note_transcription,without_offsets_f1,0.967741935483871,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+A1_scale_piano__snr00db,D,monophonic,nmf,ok,note_transcription,mean_abs_onset_error_s,0.015343915343915378,seconds,matches ignoring offsets,Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+A1_scale_piano__snr00db,D,monophonic,nmf,ok,note_transcription,mean_abs_offset_error_s,0.11863945578231294,seconds,matches ignoring offsets,Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+A1_scale_piano__snr00db,D,monophonic,nmf,ok,spectrogram_factorization,relative_frobenius,0.35531999306605194,ratio,rank 8,||V-WH||_F / ||V||_F
+A1_scale_piano__snr00db,D,monophonic,nmf,ok,spectrogram_factorization,sklearn_reconstruction_err,2004.6079512894028,frobenius,rank 8,sklearn NMF
+A1_scale_piano__snr00db,D,monophonic,nmf,ok,runtime,seconds_excluding_model_load,0.12171607999994194,seconds,,time.perf_counter
+A1_scale_piano__snr00db,D,monophonic,nmf,ok,runtime,python_tracemalloc_peak_bytes,50866863,bytes,,"tracemalloc, not RSS"
+A1_scale_piano__snr00db,D,monophonic,basic_pitch,ok,monophonic_pitch,raw_pitch_accuracy,0.8218085106382979,fraction,50.0 cents,mir_eval.melody
+A1_scale_piano__snr00db,D,monophonic,basic_pitch,ok,monophonic_pitch,raw_chroma_accuracy,0.8218085106382979,fraction,50.0 cents,mir_eval.melody
+A1_scale_piano__snr00db,D,monophonic,basic_pitch,ok,monophonic_pitch,overall_accuracy,0.8433268858800773,fraction,50.0 cents,includes voicing
+A1_scale_piano__snr00db,D,monophonic,basic_pitch,ok,monophonic_pitch,voicing_recall,0.8284574468085106,fraction,,mir_eval.melody.voicing_measures
+A1_scale_piano__snr00db,D,monophonic,basic_pitch,ok,monophonic_pitch,voicing_false_alarm,0.09929078014184398,fraction,,0 if no unvoiced reference frames
+A1_scale_piano__snr00db,D,monophonic,basic_pitch,ok,monophonic_pitch,voicing_accuracy,0.8481624758220503,fraction,,"frame agreement, this repository"
+A1_scale_piano__snr00db,D,monophonic,basic_pitch,ok,monophonic_pitch,median_abs_cents_error_both_voiced,0.0,cents,both voiced,not mir_eval
+A1_scale_piano__snr00db,D,monophonic,basic_pitch,ok,monophonic_pitch,mean_abs_cents_error_both_voiced,1.6051364365971106,cents,both voiced,not mir_eval
+A1_scale_piano__snr00db,D,monophonic,basic_pitch,ok,note_transcription,with_offsets_precision,0.6875,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Basic Pitch note events
+A1_scale_piano__snr00db,D,monophonic,basic_pitch,ok,note_transcription,with_offsets_recall,0.7333333333333333,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Basic Pitch note events
+A1_scale_piano__snr00db,D,monophonic,basic_pitch,ok,note_transcription,with_offsets_f1,0.7096774193548386,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Basic Pitch note events
+A1_scale_piano__snr00db,D,monophonic,basic_pitch,ok,note_transcription,without_offsets_precision,0.9375,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Basic Pitch note events
+A1_scale_piano__snr00db,D,monophonic,basic_pitch,ok,note_transcription,without_offsets_recall,1.0,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Basic Pitch note events
+A1_scale_piano__snr00db,D,monophonic,basic_pitch,ok,note_transcription,without_offsets_f1,0.967741935483871,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Basic Pitch note events
+A1_scale_piano__snr00db,D,monophonic,basic_pitch,ok,note_transcription,mean_abs_onset_error_s,0.006711806500378036,seconds,matches ignoring offsets,Basic Pitch note events
+A1_scale_piano__snr00db,D,monophonic,basic_pitch,ok,note_transcription,mean_abs_offset_error_s,0.08988380952380964,seconds,matches ignoring offsets,Basic Pitch note events
+A1_scale_piano__snr00db,D,monophonic,basic_pitch,ok,runtime,seconds_excluding_model_load,0.13354442300010305,seconds,,time.perf_counter
+A1_scale_piano__snr00db,D,monophonic,basic_pitch,ok,runtime,python_tracemalloc_peak_bytes,6188123,bytes,,"tracemalloc, not RSS"
+B1_block_chords__snr20db,D,polyphonic_piano,autocorrelation,ok,runtime,seconds_excluding_model_load,0.10635242399985145,seconds,,time.perf_counter
+B1_block_chords__snr20db,D,polyphonic_piano,autocorrelation,ok,runtime,python_tracemalloc_peak_bytes,12039105,bytes,,"tracemalloc, not RSS"
+B1_block_chords__snr20db,D,polyphonic_piano,yin,ok,runtime,seconds_excluding_model_load,1.1554091340001378,seconds,,time.perf_counter
+B1_block_chords__snr20db,D,polyphonic_piano,yin,ok,runtime,python_tracemalloc_peak_bytes,20260556,bytes,,"tracemalloc, not RSS"
+B1_block_chords__snr20db,D,polyphonic_piano,pyin,ok,runtime,seconds_excluding_model_load,1.4863902129998223,seconds,,time.perf_counter
+B1_block_chords__snr20db,D,polyphonic_piano,pyin,ok,runtime,python_tracemalloc_peak_bytes,55430613,bytes,,"tracemalloc, not RSS"
+B1_block_chords__snr20db,D,polyphonic_piano,spectral_flux,ok,onset_detection,precision,1.0,fraction,0.05 s,mir_eval.onset
+B1_block_chords__snr20db,D,polyphonic_piano,spectral_flux,ok,onset_detection,recall,1.0,fraction,0.05 s,mir_eval.onset
+B1_block_chords__snr20db,D,polyphonic_piano,spectral_flux,ok,onset_detection,f1,1.0,fraction,0.05 s,mir_eval.onset
+B1_block_chords__snr20db,D,polyphonic_piano,spectral_flux,ok,onset_detection,mean_abs_timing_error_s,0.004988662131519301,seconds,0.05 s matches,matched onsets only
+B1_block_chords__snr20db,D,polyphonic_piano,spectral_flux,ok,runtime,seconds_excluding_model_load,0.042698356999835596,seconds,,time.perf_counter
+B1_block_chords__snr20db,D,polyphonic_piano,spectral_flux,ok,runtime,python_tracemalloc_peak_bytes,32573326,bytes,,"tracemalloc, not RSS"
+B1_block_chords__snr20db,D,polyphonic_piano,nmf,ok,note_transcription,with_offsets_precision,0.0,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+B1_block_chords__snr20db,D,polyphonic_piano,nmf,ok,note_transcription,with_offsets_recall,0.0,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+B1_block_chords__snr20db,D,polyphonic_piano,nmf,ok,note_transcription,with_offsets_f1,0.0,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+B1_block_chords__snr20db,D,polyphonic_piano,nmf,ok,note_transcription,without_offsets_precision,0.5,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+B1_block_chords__snr20db,D,polyphonic_piano,nmf,ok,note_transcription,without_offsets_recall,0.3333333333333333,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+B1_block_chords__snr20db,D,polyphonic_piano,nmf,ok,note_transcription,without_offsets_f1,0.4,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+B1_block_chords__snr20db,D,polyphonic_piano,nmf,ok,note_transcription,mean_abs_onset_error_s,0.016553287981859455,seconds,matches ignoring offsets,Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+B1_block_chords__snr20db,D,polyphonic_piano,nmf,ok,note_transcription,mean_abs_offset_error_s,0.7564625850340136,seconds,matches ignoring offsets,Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+B1_block_chords__snr20db,D,polyphonic_piano,nmf,ok,spectrogram_factorization,relative_frobenius,0.12285514057022799,ratio,rank 8,||V-WH||_F / ||V||_F
+B1_block_chords__snr20db,D,polyphonic_piano,nmf,ok,spectrogram_factorization,sklearn_reconstruction_err,309.05357213265194,frobenius,rank 8,sklearn NMF
+B1_block_chords__snr20db,D,polyphonic_piano,nmf,ok,runtime,seconds_excluding_model_load,0.31712964700000157,seconds,,time.perf_counter
+B1_block_chords__snr20db,D,polyphonic_piano,nmf,ok,runtime,python_tracemalloc_peak_bytes,32573391,bytes,,"tracemalloc, not RSS"
+B1_block_chords__snr20db,D,polyphonic_piano,basic_pitch,ok,note_transcription,with_offsets_precision,0.75,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Basic Pitch note events
+B1_block_chords__snr20db,D,polyphonic_piano,basic_pitch,ok,note_transcription,with_offsets_recall,1.0,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Basic Pitch note events
+B1_block_chords__snr20db,D,polyphonic_piano,basic_pitch,ok,note_transcription,with_offsets_f1,0.8571428571428571,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Basic Pitch note events
+B1_block_chords__snr20db,D,polyphonic_piano,basic_pitch,ok,note_transcription,without_offsets_precision,0.75,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Basic Pitch note events
+B1_block_chords__snr20db,D,polyphonic_piano,basic_pitch,ok,note_transcription,without_offsets_recall,1.0,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Basic Pitch note events
+B1_block_chords__snr20db,D,polyphonic_piano,basic_pitch,ok,note_transcription,without_offsets_f1,0.8571428571428571,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Basic Pitch note events
+B1_block_chords__snr20db,D,polyphonic_piano,basic_pitch,ok,note_transcription,mean_abs_onset_error_s,0.0077829931972790015,seconds,matches ignoring offsets,Basic Pitch note events
+B1_block_chords__snr20db,D,polyphonic_piano,basic_pitch,ok,note_transcription,mean_abs_offset_error_s,0.05501133786848075,seconds,matches ignoring offsets,Basic Pitch note events
+B1_block_chords__snr20db,D,polyphonic_piano,basic_pitch,ok,runtime,seconds_excluding_model_load,0.10821495400000458,seconds,,time.perf_counter
+B1_block_chords__snr20db,D,polyphonic_piano,basic_pitch,ok,runtime,python_tracemalloc_peak_bytes,4115747,bytes,,"tracemalloc, not RSS"
+B1_block_chords__snr10db,D,polyphonic_piano,autocorrelation,ok,runtime,seconds_excluding_model_load,0.10833515300009822,seconds,,time.perf_counter
+B1_block_chords__snr10db,D,polyphonic_piano,autocorrelation,ok,runtime,python_tracemalloc_peak_bytes,12039105,bytes,,"tracemalloc, not RSS"
+B1_block_chords__snr10db,D,polyphonic_piano,yin,ok,runtime,seconds_excluding_model_load,1.258177035000017,seconds,,time.perf_counter
+B1_block_chords__snr10db,D,polyphonic_piano,yin,ok,runtime,python_tracemalloc_peak_bytes,20265197,bytes,,"tracemalloc, not RSS"
+B1_block_chords__snr10db,D,polyphonic_piano,pyin,ok,runtime,seconds_excluding_model_load,1.496785927000019,seconds,,time.perf_counter
+B1_block_chords__snr10db,D,polyphonic_piano,pyin,ok,runtime,python_tracemalloc_peak_bytes,55430613,bytes,,"tracemalloc, not RSS"
+B1_block_chords__snr10db,D,polyphonic_piano,spectral_flux,ok,onset_detection,precision,1.0,fraction,0.05 s,mir_eval.onset
+B1_block_chords__snr10db,D,polyphonic_piano,spectral_flux,ok,onset_detection,recall,1.0,fraction,0.05 s,mir_eval.onset
+B1_block_chords__snr10db,D,polyphonic_piano,spectral_flux,ok,onset_detection,f1,1.0,fraction,0.05 s,mir_eval.onset
+B1_block_chords__snr10db,D,polyphonic_piano,spectral_flux,ok,onset_detection,mean_abs_timing_error_s,0.004988662131519301,seconds,0.05 s matches,matched onsets only
+B1_block_chords__snr10db,D,polyphonic_piano,spectral_flux,ok,runtime,seconds_excluding_model_load,0.04303195800002868,seconds,,time.perf_counter
+B1_block_chords__snr10db,D,polyphonic_piano,spectral_flux,ok,runtime,python_tracemalloc_peak_bytes,32573375,bytes,,"tracemalloc, not RSS"
+B1_block_chords__snr10db,D,polyphonic_piano,nmf,ok,note_transcription,with_offsets_precision,0.0,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+B1_block_chords__snr10db,D,polyphonic_piano,nmf,ok,note_transcription,with_offsets_recall,0.0,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+B1_block_chords__snr10db,D,polyphonic_piano,nmf,ok,note_transcription,with_offsets_f1,0.0,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+B1_block_chords__snr10db,D,polyphonic_piano,nmf,ok,note_transcription,without_offsets_precision,0.3076923076923077,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+B1_block_chords__snr10db,D,polyphonic_piano,nmf,ok,note_transcription,without_offsets_recall,0.3333333333333333,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+B1_block_chords__snr10db,D,polyphonic_piano,nmf,ok,note_transcription,without_offsets_f1,0.32,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+B1_block_chords__snr10db,D,polyphonic_piano,nmf,ok,note_transcription,mean_abs_onset_error_s,0.02653061224489806,seconds,matches ignoring offsets,Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+B1_block_chords__snr10db,D,polyphonic_piano,nmf,ok,note_transcription,mean_abs_offset_error_s,0.3648526077097506,seconds,matches ignoring offsets,Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+B1_block_chords__snr10db,D,polyphonic_piano,nmf,ok,spectrogram_factorization,relative_frobenius,0.1758275196935284,ratio,rank 8,||V-WH||_F / ||V||_F
+B1_block_chords__snr10db,D,polyphonic_piano,nmf,ok,spectrogram_factorization,sklearn_reconstruction_err,461.6951704356489,frobenius,rank 8,sklearn NMF
+B1_block_chords__snr10db,D,polyphonic_piano,nmf,ok,runtime,seconds_excluding_model_load,0.17985788399982994,seconds,,time.perf_counter
+B1_block_chords__snr10db,D,polyphonic_piano,nmf,ok,runtime,python_tracemalloc_peak_bytes,32573391,bytes,,"tracemalloc, not RSS"
+B1_block_chords__snr10db,D,polyphonic_piano,basic_pitch,ok,note_transcription,with_offsets_precision,0.4,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Basic Pitch note events
+B1_block_chords__snr10db,D,polyphonic_piano,basic_pitch,ok,note_transcription,with_offsets_recall,0.5,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Basic Pitch note events
+B1_block_chords__snr10db,D,polyphonic_piano,basic_pitch,ok,note_transcription,with_offsets_f1,0.4444444444444445,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Basic Pitch note events
+B1_block_chords__snr10db,D,polyphonic_piano,basic_pitch,ok,note_transcription,without_offsets_precision,0.8,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Basic Pitch note events
+B1_block_chords__snr10db,D,polyphonic_piano,basic_pitch,ok,note_transcription,without_offsets_recall,1.0,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Basic Pitch note events
+B1_block_chords__snr10db,D,polyphonic_piano,basic_pitch,ok,note_transcription,without_offsets_f1,0.888888888888889,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Basic Pitch note events
+B1_block_chords__snr10db,D,polyphonic_piano,basic_pitch,ok,note_transcription,mean_abs_onset_error_s,0.008193499622071106,seconds,matches ignoring offsets,Basic Pitch note events
+B1_block_chords__snr10db,D,polyphonic_piano,basic_pitch,ok,note_transcription,mean_abs_offset_error_s,0.2156590325018897,seconds,matches ignoring offsets,Basic Pitch note events
+B1_block_chords__snr10db,D,polyphonic_piano,basic_pitch,ok,runtime,seconds_excluding_model_load,0.1254467610001484,seconds,,time.perf_counter
+B1_block_chords__snr10db,D,polyphonic_piano,basic_pitch,ok,runtime,python_tracemalloc_peak_bytes,4115922,bytes,,"tracemalloc, not RSS"
+B1_block_chords__snr00db,D,polyphonic_piano,autocorrelation,ok,runtime,seconds_excluding_model_load,0.10567659100001947,seconds,,time.perf_counter
+B1_block_chords__snr00db,D,polyphonic_piano,autocorrelation,ok,runtime,python_tracemalloc_peak_bytes,12039105,bytes,,"tracemalloc, not RSS"
+B1_block_chords__snr00db,D,polyphonic_piano,yin,ok,runtime,seconds_excluding_model_load,1.1524385789998632,seconds,,time.perf_counter
+B1_block_chords__snr00db,D,polyphonic_piano,yin,ok,runtime,python_tracemalloc_peak_bytes,20265429,bytes,,"tracemalloc, not RSS"
+B1_block_chords__snr00db,D,polyphonic_piano,pyin,ok,runtime,seconds_excluding_model_load,1.5159940119999646,seconds,,time.perf_counter
+B1_block_chords__snr00db,D,polyphonic_piano,pyin,ok,runtime,python_tracemalloc_peak_bytes,55430613,bytes,,"tracemalloc, not RSS"
+B1_block_chords__snr00db,D,polyphonic_piano,spectral_flux,ok,onset_detection,precision,1.0,fraction,0.05 s,mir_eval.onset
+B1_block_chords__snr00db,D,polyphonic_piano,spectral_flux,ok,onset_detection,recall,1.0,fraction,0.05 s,mir_eval.onset
+B1_block_chords__snr00db,D,polyphonic_piano,spectral_flux,ok,onset_detection,f1,1.0,fraction,0.05 s,mir_eval.onset
+B1_block_chords__snr00db,D,polyphonic_piano,spectral_flux,ok,onset_detection,mean_abs_timing_error_s,0.005215419501133773,seconds,0.05 s matches,matched onsets only
+B1_block_chords__snr00db,D,polyphonic_piano,spectral_flux,ok,runtime,seconds_excluding_model_load,0.04332498300004772,seconds,,time.perf_counter
+B1_block_chords__snr00db,D,polyphonic_piano,spectral_flux,ok,runtime,python_tracemalloc_peak_bytes,32573375,bytes,,"tracemalloc, not RSS"
+B1_block_chords__snr00db,D,polyphonic_piano,nmf,ok,note_transcription,with_offsets_precision,0.0,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+B1_block_chords__snr00db,D,polyphonic_piano,nmf,ok,note_transcription,with_offsets_recall,0.0,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+B1_block_chords__snr00db,D,polyphonic_piano,nmf,ok,note_transcription,with_offsets_f1,0.0,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+B1_block_chords__snr00db,D,polyphonic_piano,nmf,ok,note_transcription,without_offsets_precision,0.2857142857142857,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+B1_block_chords__snr00db,D,polyphonic_piano,nmf,ok,note_transcription,without_offsets_recall,0.3333333333333333,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+B1_block_chords__snr00db,D,polyphonic_piano,nmf,ok,note_transcription,without_offsets_f1,0.30769230769230765,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+B1_block_chords__snr00db,D,polyphonic_piano,nmf,ok,note_transcription,mean_abs_onset_error_s,0.021541950113378727,seconds,matches ignoring offsets,Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+B1_block_chords__snr00db,D,polyphonic_piano,nmf,ok,note_transcription,mean_abs_offset_error_s,0.78140589569161,seconds,matches ignoring offsets,Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+B1_block_chords__snr00db,D,polyphonic_piano,nmf,ok,spectrogram_factorization,relative_frobenius,0.3309357173559439,ratio,rank 8,||V-WH||_F / ||V||_F
+B1_block_chords__snr00db,D,polyphonic_piano,nmf,ok,spectrogram_factorization,sklearn_reconstruction_err,1171.3685539877565,frobenius,rank 8,sklearn NMF
+B1_block_chords__snr00db,D,polyphonic_piano,nmf,ok,runtime,seconds_excluding_model_load,0.2092560069997944,seconds,,time.perf_counter
+B1_block_chords__snr00db,D,polyphonic_piano,nmf,ok,runtime,python_tracemalloc_peak_bytes,32573391,bytes,,"tracemalloc, not RSS"
+B1_block_chords__snr00db,D,polyphonic_piano,basic_pitch,ok,note_transcription,with_offsets_precision,0.26666666666666666,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Basic Pitch note events
+B1_block_chords__snr00db,D,polyphonic_piano,basic_pitch,ok,note_transcription,with_offsets_recall,0.3333333333333333,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Basic Pitch note events
+B1_block_chords__snr00db,D,polyphonic_piano,basic_pitch,ok,note_transcription,with_offsets_f1,0.2962962962962963,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Basic Pitch note events
+B1_block_chords__snr00db,D,polyphonic_piano,basic_pitch,ok,note_transcription,without_offsets_precision,0.8,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Basic Pitch note events
+B1_block_chords__snr00db,D,polyphonic_piano,basic_pitch,ok,note_transcription,without_offsets_recall,1.0,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Basic Pitch note events
+B1_block_chords__snr00db,D,polyphonic_piano,basic_pitch,ok,note_transcription,without_offsets_f1,0.888888888888889,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Basic Pitch note events
+B1_block_chords__snr00db,D,polyphonic_piano,basic_pitch,ok,note_transcription,mean_abs_onset_error_s,0.008039984882842093,seconds,matches ignoring offsets,Basic Pitch note events
+B1_block_chords__snr00db,D,polyphonic_piano,basic_pitch,ok,note_transcription,mean_abs_offset_error_s,0.41052962962962963,seconds,matches ignoring offsets,Basic Pitch note events
+B1_block_chords__snr00db,D,polyphonic_piano,basic_pitch,ok,runtime,seconds_excluding_model_load,0.10028323799997452,seconds,,time.perf_counter
+B1_block_chords__snr00db,D,polyphonic_piano,basic_pitch,ok,runtime,python_tracemalloc_peak_bytes,4115607,bytes,,"tracemalloc, not RSS"
+C1_piano_bass__snr20db,D,multi_instrument,autocorrelation,ok,runtime,seconds_excluding_model_load,0.11165945800007648,seconds,,time.perf_counter
+C1_piano_bass__snr20db,D,multi_instrument,autocorrelation,ok,runtime,python_tracemalloc_peak_bytes,12402433,bytes,,"tracemalloc, not RSS"
+C1_piano_bass__snr20db,D,multi_instrument,yin,ok,runtime,seconds_excluding_model_load,1.241979899000171,seconds,,time.perf_counter
+C1_piano_bass__snr20db,D,multi_instrument,yin,ok,runtime,python_tracemalloc_peak_bytes,20593825,bytes,,"tracemalloc, not RSS"
+C1_piano_bass__snr20db,D,multi_instrument,pyin,ok,runtime,seconds_excluding_model_load,1.5803864189999786,seconds,,time.perf_counter
+C1_piano_bass__snr20db,D,multi_instrument,pyin,ok,runtime,python_tracemalloc_peak_bytes,57104821,bytes,,"tracemalloc, not RSS"
+C1_piano_bass__snr20db,D,multi_instrument,spectral_flux,ok,onset_detection,precision,1.0,fraction,0.05 s,mir_eval.onset
+C1_piano_bass__snr20db,D,multi_instrument,spectral_flux,ok,onset_detection,recall,1.0,fraction,0.05 s,mir_eval.onset
+C1_piano_bass__snr20db,D,multi_instrument,spectral_flux,ok,onset_detection,f1,1.0,fraction,0.05 s,mir_eval.onset
+C1_piano_bass__snr20db,D,multi_instrument,spectral_flux,ok,onset_detection,mean_abs_timing_error_s,0.004138321995464815,seconds,0.05 s matches,matched onsets only
+C1_piano_bass__snr20db,D,multi_instrument,spectral_flux,ok,runtime,seconds_excluding_model_load,0.0450532300001214,seconds,,time.perf_counter
+C1_piano_bass__snr20db,D,multi_instrument,spectral_flux,ok,runtime,python_tracemalloc_peak_bytes,33556895,bytes,,"tracemalloc, not RSS"
+C1_piano_bass__snr20db,D,multi_instrument,nmf,ok,note_transcription,with_offsets_precision,0.3,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+C1_piano_bass__snr20db,D,multi_instrument,nmf,ok,note_transcription,with_offsets_recall,0.25,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+C1_piano_bass__snr20db,D,multi_instrument,nmf,ok,note_transcription,with_offsets_f1,0.2727272727272727,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+C1_piano_bass__snr20db,D,multi_instrument,nmf,ok,note_transcription,without_offsets_precision,0.7,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+C1_piano_bass__snr20db,D,multi_instrument,nmf,ok,note_transcription,without_offsets_recall,0.5833333333333334,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+C1_piano_bass__snr20db,D,multi_instrument,nmf,ok,note_transcription,without_offsets_f1,0.6363636363636365,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+C1_piano_bass__snr20db,D,multi_instrument,nmf,ok,note_transcription,mean_abs_onset_error_s,0.017654680919987058,seconds,matches ignoring offsets,Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+C1_piano_bass__snr20db,D,multi_instrument,nmf,ok,note_transcription,mean_abs_offset_error_s,0.30207321023647565,seconds,matches ignoring offsets,Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+C1_piano_bass__snr20db,D,multi_instrument,nmf,ok,spectrogram_factorization,relative_frobenius,0.15358401070679867,ratio,rank 8,||V-WH||_F / ||V||_F
+C1_piano_bass__snr20db,D,multi_instrument,nmf,ok,spectrogram_factorization,sklearn_reconstruction_err,462.40505635345863,frobenius,rank 8,sklearn NMF
+C1_piano_bass__snr20db,D,multi_instrument,nmf,ok,runtime,seconds_excluding_model_load,0.20163302099990688,seconds,,time.perf_counter
+C1_piano_bass__snr20db,D,multi_instrument,nmf,ok,runtime,python_tracemalloc_peak_bytes,33556911,bytes,,"tracemalloc, not RSS"
+C1_piano_bass__snr20db,D,multi_instrument,basic_pitch,ok,note_transcription,with_offsets_precision,0.8571428571428571,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Basic Pitch note events
+C1_piano_bass__snr20db,D,multi_instrument,basic_pitch,ok,note_transcription,with_offsets_recall,1.0,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Basic Pitch note events
+C1_piano_bass__snr20db,D,multi_instrument,basic_pitch,ok,note_transcription,with_offsets_f1,0.923076923076923,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Basic Pitch note events
+C1_piano_bass__snr20db,D,multi_instrument,basic_pitch,ok,note_transcription,without_offsets_precision,0.8571428571428571,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Basic Pitch note events
+C1_piano_bass__snr20db,D,multi_instrument,basic_pitch,ok,note_transcription,without_offsets_recall,1.0,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Basic Pitch note events
+C1_piano_bass__snr20db,D,multi_instrument,basic_pitch,ok,note_transcription,without_offsets_f1,0.923076923076923,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Basic Pitch note events
+C1_piano_bass__snr20db,D,multi_instrument,basic_pitch,ok,note_transcription,mean_abs_onset_error_s,0.007439984882842067,seconds,matches ignoring offsets,Basic Pitch note events
+C1_piano_bass__snr20db,D,multi_instrument,basic_pitch,ok,note_transcription,mean_abs_offset_error_s,0.03687191987906274,seconds,matches ignoring offsets,Basic Pitch note events
+C1_piano_bass__snr20db,D,multi_instrument,basic_pitch,ok,runtime,seconds_excluding_model_load,0.10383653799999593,seconds,,time.perf_counter
+C1_piano_bass__snr20db,D,multi_instrument,basic_pitch,ok,runtime,python_tracemalloc_peak_bytes,4204326,bytes,,"tracemalloc, not RSS"
+C1_piano_bass__snr10db,D,multi_instrument,autocorrelation,ok,runtime,seconds_excluding_model_load,0.11290279199988618,seconds,,time.perf_counter
+C1_piano_bass__snr10db,D,multi_instrument,autocorrelation,ok,runtime,python_tracemalloc_peak_bytes,12402433,bytes,,"tracemalloc, not RSS"
+C1_piano_bass__snr10db,D,multi_instrument,yin,ok,runtime,seconds_excluding_model_load,1.1649463319999995,seconds,,time.perf_counter
+C1_piano_bass__snr10db,D,multi_instrument,yin,ok,runtime,python_tracemalloc_peak_bytes,20591662,bytes,,"tracemalloc, not RSS"
+C1_piano_bass__snr10db,D,multi_instrument,pyin,ok,runtime,seconds_excluding_model_load,1.5481033399998978,seconds,,time.perf_counter
+C1_piano_bass__snr10db,D,multi_instrument,pyin,ok,runtime,python_tracemalloc_peak_bytes,57104821,bytes,,"tracemalloc, not RSS"
+C1_piano_bass__snr10db,D,multi_instrument,spectral_flux,ok,onset_detection,precision,1.0,fraction,0.05 s,mir_eval.onset
+C1_piano_bass__snr10db,D,multi_instrument,spectral_flux,ok,onset_detection,recall,0.75,fraction,0.05 s,mir_eval.onset
+C1_piano_bass__snr10db,D,multi_instrument,spectral_flux,ok,onset_detection,f1,0.8571428571428571,fraction,0.05 s,mir_eval.onset
+C1_piano_bass__snr10db,D,multi_instrument,spectral_flux,ok,onset_detection,mean_abs_timing_error_s,0.004232804232804209,seconds,0.05 s matches,matched onsets only
+C1_piano_bass__snr10db,D,multi_instrument,spectral_flux,ok,runtime,seconds_excluding_model_load,0.044737673000099676,seconds,,time.perf_counter
+C1_piano_bass__snr10db,D,multi_instrument,spectral_flux,ok,runtime,python_tracemalloc_peak_bytes,33556895,bytes,,"tracemalloc, not RSS"
+C1_piano_bass__snr10db,D,multi_instrument,nmf,ok,note_transcription,with_offsets_precision,0.3,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+C1_piano_bass__snr10db,D,multi_instrument,nmf,ok,note_transcription,with_offsets_recall,0.25,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+C1_piano_bass__snr10db,D,multi_instrument,nmf,ok,note_transcription,with_offsets_f1,0.2727272727272727,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+C1_piano_bass__snr10db,D,multi_instrument,nmf,ok,note_transcription,without_offsets_precision,0.8,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+C1_piano_bass__snr10db,D,multi_instrument,nmf,ok,note_transcription,without_offsets_recall,0.6666666666666666,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+C1_piano_bass__snr10db,D,multi_instrument,nmf,ok,note_transcription,without_offsets_f1,0.7272727272727272,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+C1_piano_bass__snr10db,D,multi_instrument,nmf,ok,note_transcription,mean_abs_onset_error_s,0.01598639455782319,seconds,matches ignoring offsets,Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+C1_piano_bass__snr10db,D,multi_instrument,nmf,ok,note_transcription,mean_abs_offset_error_s,0.3264172335600907,seconds,matches ignoring offsets,Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+C1_piano_bass__snr10db,D,multi_instrument,nmf,ok,spectrogram_factorization,relative_frobenius,0.1995609930009247,ratio,rank 8,||V-WH||_F / ||V||_F
+C1_piano_bass__snr10db,D,multi_instrument,nmf,ok,spectrogram_factorization,sklearn_reconstruction_err,627.3792631143032,frobenius,rank 8,sklearn NMF
+C1_piano_bass__snr10db,D,multi_instrument,nmf,ok,runtime,seconds_excluding_model_load,0.24294746500004294,seconds,,time.perf_counter
+C1_piano_bass__snr10db,D,multi_instrument,nmf,ok,runtime,python_tracemalloc_peak_bytes,33556911,bytes,,"tracemalloc, not RSS"
+C1_piano_bass__snr10db,D,multi_instrument,basic_pitch,ok,note_transcription,with_offsets_precision,0.6428571428571429,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Basic Pitch note events
+C1_piano_bass__snr10db,D,multi_instrument,basic_pitch,ok,note_transcription,with_offsets_recall,0.75,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Basic Pitch note events
+C1_piano_bass__snr10db,D,multi_instrument,basic_pitch,ok,note_transcription,with_offsets_f1,0.6923076923076924,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Basic Pitch note events
+C1_piano_bass__snr10db,D,multi_instrument,basic_pitch,ok,note_transcription,without_offsets_precision,0.8571428571428571,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Basic Pitch note events
+C1_piano_bass__snr10db,D,multi_instrument,basic_pitch,ok,note_transcription,without_offsets_recall,1.0,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Basic Pitch note events
+C1_piano_bass__snr10db,D,multi_instrument,basic_pitch,ok,note_transcription,without_offsets_f1,0.923076923076923,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Basic Pitch note events
+C1_piano_bass__snr10db,D,multi_instrument,basic_pitch,ok,note_transcription,mean_abs_onset_error_s,0.005761980347694667,seconds,matches ignoring offsets,Basic Pitch note events
+C1_piano_bass__snr10db,D,multi_instrument,basic_pitch,ok,note_transcription,mean_abs_offset_error_s,0.08502879818594102,seconds,matches ignoring offsets,Basic Pitch note events
+C1_piano_bass__snr10db,D,multi_instrument,basic_pitch,ok,runtime,seconds_excluding_model_load,0.10715752999999495,seconds,,time.perf_counter
+C1_piano_bass__snr10db,D,multi_instrument,basic_pitch,ok,runtime,python_tracemalloc_peak_bytes,4204558,bytes,,"tracemalloc, not RSS"
+C1_piano_bass__snr00db,D,multi_instrument,autocorrelation,ok,runtime,seconds_excluding_model_load,0.10840177599993694,seconds,,time.perf_counter
+C1_piano_bass__snr00db,D,multi_instrument,autocorrelation,ok,runtime,python_tracemalloc_peak_bytes,12402433,bytes,,"tracemalloc, not RSS"
+C1_piano_bass__snr00db,D,multi_instrument,yin,ok,runtime,seconds_excluding_model_load,1.1884994299998652,seconds,,time.perf_counter
+C1_piano_bass__snr00db,D,multi_instrument,yin,ok,runtime,python_tracemalloc_peak_bytes,20592011,bytes,,"tracemalloc, not RSS"
+C1_piano_bass__snr00db,D,multi_instrument,pyin,ok,runtime,seconds_excluding_model_load,1.5639846340000076,seconds,,time.perf_counter
+C1_piano_bass__snr00db,D,multi_instrument,pyin,ok,runtime,python_tracemalloc_peak_bytes,57104821,bytes,,"tracemalloc, not RSS"
+C1_piano_bass__snr00db,D,multi_instrument,spectral_flux,ok,onset_detection,precision,1.0,fraction,0.05 s,mir_eval.onset
+C1_piano_bass__snr00db,D,multi_instrument,spectral_flux,ok,onset_detection,recall,0.375,fraction,0.05 s,mir_eval.onset
+C1_piano_bass__snr00db,D,multi_instrument,spectral_flux,ok,onset_detection,f1,0.5454545454545454,fraction,0.05 s,mir_eval.onset
+C1_piano_bass__snr00db,D,multi_instrument,spectral_flux,ok,onset_detection,mean_abs_timing_error_s,0.006953892668178401,seconds,0.05 s matches,matched onsets only
+C1_piano_bass__snr00db,D,multi_instrument,spectral_flux,ok,runtime,seconds_excluding_model_load,0.048463526999967144,seconds,,time.perf_counter
+C1_piano_bass__snr00db,D,multi_instrument,spectral_flux,ok,runtime,python_tracemalloc_peak_bytes,33556895,bytes,,"tracemalloc, not RSS"
+C1_piano_bass__snr00db,D,multi_instrument,nmf,ok,note_transcription,with_offsets_precision,0.058823529411764705,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+C1_piano_bass__snr00db,D,multi_instrument,nmf,ok,note_transcription,with_offsets_recall,0.08333333333333333,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+C1_piano_bass__snr00db,D,multi_instrument,nmf,ok,note_transcription,with_offsets_f1,0.06896551724137931,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+C1_piano_bass__snr00db,D,multi_instrument,nmf,ok,note_transcription,without_offsets_precision,0.35294117647058826,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+C1_piano_bass__snr00db,D,multi_instrument,nmf,ok,note_transcription,without_offsets_recall,0.5,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+C1_piano_bass__snr00db,D,multi_instrument,nmf,ok,note_transcription,without_offsets_f1,0.41379310344827586,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+C1_piano_bass__snr00db,D,multi_instrument,nmf,ok,note_transcription,mean_abs_onset_error_s,0.027059712773998473,seconds,matches ignoring offsets,Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+C1_piano_bass__snr00db,D,multi_instrument,nmf,ok,note_transcription,mean_abs_offset_error_s,0.4806500377928949,seconds,matches ignoring offsets,Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error.
+C1_piano_bass__snr00db,D,multi_instrument,nmf,ok,spectrogram_factorization,relative_frobenius,0.3383787793507104,ratio,rank 8,||V-WH||_F / ||V||_F
+C1_piano_bass__snr00db,D,multi_instrument,nmf,ok,spectrogram_factorization,sklearn_reconstruction_err,1437.4204963025395,frobenius,rank 8,sklearn NMF
+C1_piano_bass__snr00db,D,multi_instrument,nmf,ok,runtime,seconds_excluding_model_load,0.21495285399987552,seconds,,time.perf_counter
+C1_piano_bass__snr00db,D,multi_instrument,nmf,ok,runtime,python_tracemalloc_peak_bytes,33556911,bytes,,"tracemalloc, not RSS"
+C1_piano_bass__snr00db,D,multi_instrument,basic_pitch,ok,note_transcription,with_offsets_precision,0.25,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Basic Pitch note events
+C1_piano_bass__snr00db,D,multi_instrument,basic_pitch,ok,note_transcription,with_offsets_recall,0.25,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Basic Pitch note events
+C1_piano_bass__snr00db,D,multi_instrument,basic_pitch,ok,note_transcription,with_offsets_f1,0.25,fraction,"onset 0.05 s, pitch 50.0 cents, offset max(0.2 * duration, 0.05 s)",Basic Pitch note events
+C1_piano_bass__snr00db,D,multi_instrument,basic_pitch,ok,note_transcription,without_offsets_precision,0.75,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Basic Pitch note events
+C1_piano_bass__snr00db,D,multi_instrument,basic_pitch,ok,note_transcription,without_offsets_recall,0.75,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Basic Pitch note events
+C1_piano_bass__snr00db,D,multi_instrument,basic_pitch,ok,note_transcription,without_offsets_f1,0.75,fraction,"onset 0.05 s, pitch 50.0 cents, offsets ignored",Basic Pitch note events
+C1_piano_bass__snr00db,D,multi_instrument,basic_pitch,ok,note_transcription,mean_abs_onset_error_s,0.009834315948601647,seconds,matches ignoring offsets,Basic Pitch note events
+C1_piano_bass__snr00db,D,multi_instrument,basic_pitch,ok,note_transcription,mean_abs_offset_error_s,0.3113653313177123,seconds,matches ignoring offsets,Basic Pitch note events
+C1_piano_bass__snr00db,D,multi_instrument,basic_pitch,ok,runtime,seconds_excluding_model_load,0.12953605600000628,seconds,,time.perf_counter
+C1_piano_bass__snr00db,D,multi_instrument,basic_pitch,ok,runtime,python_tracemalloc_peak_bytes,4204510,bytes,,"tracemalloc, not RSS"

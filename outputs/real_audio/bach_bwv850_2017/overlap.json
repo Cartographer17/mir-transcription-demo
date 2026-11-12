@@ -1,0 +1,20 @@
+{
+  "excerpt_id": "bach_bwv850_2017",
+  "recording": "2017 performance, MIDI-Unprocessed_053, in the test split of MAESTRO v1.0.0, v2.0.0, and v3.0.0",
+  "composition": "Johann Sebastian Bach, Prelude and Fugue in D Major, WTC I, BWV 850. Every row with that exact title is in the test split in v1, v2, and v3. WTC II BWV 874, a different composition, is in the train split.",
+  "v3_guarantee": "Hawthorne et al., ICLR 2019, design the split so that the same composition does not appear in more than one subset. Gardner et al., ICLR 2022, Appendix B.1, restate the MAESTRO v3 counts: 962 train, 137 validation, 177 test. Comparing the csv files, v2 and v3 assign the same split to every shared file (0 disagreements). v1 and v3 disagree on 312 files, and 46 exact titles that are test in v3 also have a train performance in v1. This Bach recording is not one of those 46.",
+  "pairs": {
+    "basic_pitch": {
+      "class": "unseen recording + unseen composition",
+      "because": "Bittner et al., ICASSP 2022, Table 2 reports note metrics on test datasets, including MAESTRO. The basic-pitch 0.4.0 training pipeline (data/datasets/maestro.py) reads mirdata's maestro-v2.0.0 metadata and writes the dataset's own train, validation, and test labels to separate TFRecords. This file is in the v2 test split, and the composition's only rows are test. The paper's Table 1 lists 1154 MAESTRO performances, which is not the 1282-row v2 csv, so the published subset is not established as identical to the full csv. The paper's sentence that a random 5% of the training set is used for validation takes that 5% from the training set."
+    },
+    "onsets_and_frames": {
+      "class": "cannot establish",
+      "because": "Magenta's README says the downloaded maestro_checkpoint.zip is trained on the MAESTRO dataset and does not name the version or the split. The same README's training recipe uses the v1.0.0 TFRecords, and configs.py sets process_for_training only on the v1 train split. This recording is in the v1 test split, not the v1 train split. The zip itself does not record which partition it saw, so the result is performance on real recorded music, not a demonstration that the checkpoint was held out from this recording."
+    },
+    "mt3": {
+      "class": "unseen recording + unseen composition",
+      "because": "Gardner et al., ICLR 2022, Appendix B.1, use MAESTRO v3 and its standard train/validation/test split. The mt3 checkpoint config (mt3/gin/mt3.gin, task prefix mega_notes_ties) trains on the mixture in tasks.py, which includes maestrov3_notes_ties train and marks the test split include_in_mixture=False. This recording is in that test split, and the composition is not in the v3 train split."
+    }
+  }
+}

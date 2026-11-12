@@ -1,0 +1,14 @@
+{
+  "label": "Synthesized from MIDI. Not the original MAESTRO recording.",
+  "tool": "FluidSynth 2.3.4",
+  "command": "fluidsynth -ni -q -g 0.5 -R 0 -C 0 -r 22050 -F OUT.wav /usr/share/sounds/sf2/FluidR3_GM.sf2 IN.mid",
+  "soundfont": "/usr/share/sounds/sf2/FluidR3_GM.sf2",
+  "soundfont_sha256": "74594e8f4250680adf590507a306655a299935343583256f3b722c48a1bc1cb0",
+  "soundfont_matches_the_synthetic_corpus": true,
+  "gain": 0.5,
+  "reverb": "off (-R 0)",
+  "chorus": "off (-C 0)",
+  "sample_rate_hz": 22050,
+  "source_midi": "outputs/real_audio/<excerpt>/reference.mid and predictions/*.mid",
+  "padding": "Silence was appended so each file is at least 25 s, matching the excerpt length. The MIDI itself was not changed."
+}

@@ -1,0 +1,1671 @@
+{
+  "label": "NEW / not yet independently reviewed",
+  "cached_genuine": true,
+  "not_the_reviewed_baseline": true,
+  "hardware": {
+    "hostname": "cursor",
+    "platform": "Linux-6.12.113+-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "python_implementation": "CPython",
+    "cpu_model": "Intel(R) Xeon(R) Processor",
+    "cpu_count": 4,
+    "machine": "x86_64",
+    "memtotal_kb": 16387328,
+    "gpu": "none detected (nvidia-smi is not used; this record assumes CPU execution)",
+    "timing_scope": "Wall times in this file were measured on this machine with time.perf_counter. They are not System76 Pop!_OS laptop timings unless hostname and platform say so."
+  },
+  "packages": {
+    "numpy": "2.2.6",
+    "scipy": "1.18.1",
+    "librosa": "0.11.0",
+    "scikit-learn": "1.9.1",
+    "pretty_midi": "0.2.11.post0",
+    "mir_eval": "0.8.2",
+    "matplotlib": "3.11.2",
+    "soundfile": "0.14.0",
+    "streamlit": "1.67.0",
+    "pandas": "3.1.1",
+    "onnxruntime": "1.31.1",
+    "basic-pitch": "0.4.0",
+    "resampy": "0.4.2",
+    "setuptools": "70.3.0",
+    "mido": "1.3.3"
+  },
+  "basic_pitch_model_load_s": 0.28786415299964574,
+  "basic_pitch_sha256": "2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec",
+  "basic_pitch_backend": "ONNX",
+  "onset_merge_window_s": 0.03,
+  "onset_tolerance_s": 0.05,
+  "merge_rule": "Sort onset times. A time joins the current cluster only when it is within 30 ms of that cluster's first time. The reported onset is the median. The same rule is applied to reference note starts, spectral-flux peaks, and Basic Pitch note starts. Basic Pitch onsets ignore pitch. Evaluation then uses mir_eval onset F-measure with a 50 ms window.",
+  "pipeline_rule": "pYIN was chosen over YIN because its voicing track remains defined when YIN's fixed 0.1 threshold marks every frame unvoiced, which happened on A1 at 0 dB in the baseline. Each merged spectral-flux onset starts a note. MIDI pitch is the nearest note to the median voiced F0 in the first 50 ms of voicing. The note ends at the next onset, the first unvoiced frame after voicing begins, or the first frame with a different rounded MIDI pitch, whichever is earliest. Notes shorter than 50 ms are dropped. A pitch change does not create an onset. Reference notes are not an input.",
+  "baseline_results_csv_sha256": "c5c20eaa938d6fa84ad579e5a008f99c07ee236dd3c81e0af4252d7ec8738d44",
+  "baseline_results_json_sha256": "14ec5eb43468770aefe083553961df8a174ce9cac7feeda093dcfe6c0b1cbef1",
+  "rows": [
+    {
+      "example_id": "A1_scale_piano",
+      "condition": "A",
+      "polyphony": "monophonic",
+      "snr": "clean",
+      "noise_snr_db_target": null,
+      "pipeline_notes": [
+        {
+          "start": 0.009977324263038548,
+          "end": 0.4988662131519274,
+          "pitch": 60,
+          "decoder": "pyin_plus_spectral_flux"
+        },
+        {
+          "start": 0.4988662131519274,
+          "end": 0.9977324263038548,
+          "pitch": 62,
+          "decoder": "pyin_plus_spectral_flux"
+        },
+        {
+          "start": 0.9977324263038548,
+          "end": 1.476643990929705,
+          "pitch": 64,
+          "decoder": "pyin_plus_spectral_flux"
+        },
+        {
+          "start": 1.4965986394557824,
+          "end": 1.965532879818594,
+          "pitch": 65,
+          "decoder": "pyin_plus_spectral_flux"
+        },
+        {
+          "start": 1.9954648526077097,
+          "end": 2.47437641723356,
+          "pitch": 67,
+          "decoder": "pyin_plus_spectral_flux"
+        },
+        {
+          "start": 2.494331065759637,
+          "end": 2.9732426303854878,
+          "pitch": 69,
+          "decoder": "pyin_plus_spectral_flux"
+        },
+        {
+          "start": 3.003174603174603,
+          "end": 3.472108843537415,
+          "pitch": 71,
+          "decoder": "pyin_plus_spectral_flux"
+        },
+        {
+          "start": 3.5020408163265304,
+          "end": 3.9709750566893423,
+          "pitch": 72,
+          "decoder": "pyin_plus_spectral_flux"
+        },
+        {
+          "start": 4.000907029478458,
+          "end": 4.46984126984127,
+          "pitch": 71,
+          "decoder": "pyin_plus_spectral_flux"
+        },
+        {
+          "start": 4.499773242630385,
+          "end": 4.9786848072562355,
+          "pitch": 69,
+          "decoder": "pyin_plus_spectral_flux"
+        },
+        {
+          "start": 4.998639455782313,
+          "end": 5.497505668934241,
+          "pitch": 67,
+          "decoder": "pyin_plus_spectral_flux"
+        },
+        {
+          "start": 5.497505668934241,
+          "end": 5.976417233560091,
+          "pitch": 65,
+          "decoder": "pyin_plus_spectral_flux"
+        },
+        {
+          "start": 5.996371882086168,
+          "end": 6.475283446712018,
+          "pitch": 64,
+          "decoder": "pyin_plus_spectral_flux"
+        },
+        {
+          "start": 6.495238095238095,
+          "end": 6.994104308390023,
+          "pitch": 62,
+          "decoder": "pyin_plus_spectral_flux"
+        }
+      ],
+      "basic_pitch_notes": [
+        {
+          "start": 8.201779591836734,
+          "end": 8.34109931972789,
+          "pitch": 60,
+          "amplitude": 0.7003141045570374
+        },
+        {
+          "start": 7.004668027210885,
+          "end": 7.933466213151927,
+          "pitch": 60,
+          "amplitude": 0.7388839721679688
+        },
+        {
+          "start": 6.49382902494331,
+          "end": 7.097547845804989,
+          "pitch": 62,
+          "amplitude": 0.7392634153366089
+        },
+        {
+          "start": 6.006209977324263,
+          "end": 6.517048979591837,
+          "pitch": 64,
+          "amplitude": 0.7111146450042725
+        },
+        {
+          "start": 5.517307029478458,
+          "end": 6.006209977324263,
+          "pitch": 65,
+          "amplitude": 0.7075940370559692
+        },
+        {
+          "start": 5.006468027210884,
+          "end": 5.586966893424036,
+          "pitch": 67,
+          "amplitude": 0.760593593120575
+        },
+        {
+          "start": 4.495629024943311,
+          "end": 5.052907936507936,
+          "pitch": 69,
+          "amplitude": 0.7771778106689453
+        },
+        {
+          "start": 3.9963999999999995,
+          "end": 4.518848979591836,
+          "pitch": 71,
+          "amplitude": 0.757227897644043
+        },
+        {
+          "start": 3.507497052154195,
+          "end": 3.9963999999999995,
+          "pitch": 72,
+          "amplitude": 0.7586299180984497
+        },
+        {
+          "start": 3.0082680272108844,
+          "end": 3.507497052154195,
+          "pitch": 71,
+          "amplitude": 0.7582001090049744
+        },
+        {
+          "start": 2.4974290249433104,
+          "end": 3.0663179138321994,
+          "pitch": 69,
+          "amplitude": 0.772357165813446
+        },
+        {
+          "start": 1.9981999999999998,
+          "end": 2.613528798185941,
+          "pitch": 67,
+          "amplitude": 0.7332018613815308
+        },
+        {
+          "start": 1.509297052154195,
+          "end": 2.021419954648526,
+          "pitch": 65,
+          "amplitude": 0.7133330702781677
+        },
+        {
+          "start": 1.0100680272108844,
+          "end": 1.509297052154195,
+          "pitch": 64,
+          "amplitude": 0.7231517434120178
+        },
+        {
+          "start": 0.4992290249433107,
+          "end": 1.1029478458049886,
+          "pitch": 62,
+          "amplitude": 0.7365725040435791
+        },
+        {
+          "start": 0.011609977324263039,
+          "end": 0.5804988662131519,
+          "pitch": 60,
+          "amplitude": 0.738038182258606
+        }
+      ],
+      "pipeline": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 15,
+        "n_estimated": 14,
+        "with_offsets": {
+          "precision": 1.0,
+          "recall": 0.9333333333333333,
+          "f1": 0.9655172413793104,
+          "average_overlap_ratio": 0.9538864611237646
+        },
+        "without_offsets": {
+          "precision": 1.0,
+          "recall": 0.9333333333333333,
+          "f1": 0.9655172413793104,
+          "average_overlap_ratio": 0.9538864611237646
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 14,
+          "mean_abs_onset_error_s": 0.003255587949465451,
+          "median_abs_onset_error_s": 0.0028344671201812055,
+          "mean_abs_offset_error_s": 0.019906057661159694,
+          "median_abs_offset_error_s": 0.024149659863945683
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable"
+      },
+      "basic_pitch": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 15,
+        "n_estimated": 16,
+        "with_offsets": {
+          "precision": 0.75,
+          "recall": 0.8,
+          "f1": 0.7741935483870969,
+          "average_overlap_ratio": 0.9168222442509851
+        },
+        "without_offsets": {
+          "precision": 0.9375,
+          "recall": 1.0,
+          "f1": 0.967741935483871,
+          "average_overlap_ratio": 0.8782185356358742
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 15,
+          "mean_abs_onset_error_s": 0.006711806500378036,
+          "median_abs_onset_error_s": 0.006209977324263427,
+          "mean_abs_offset_error_s": 0.07454028722600156,
+          "median_abs_offset_error_s": 0.05290793650793635
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable"
+      },
+      "pipeline_runtime_s": 2.159539642000709,
+      "basic_pitch_predict_runtime_s": 0.638344459000109,
+      "pipeline_errors": {
+        "n_missed": 1,
+        "n_extra": 0,
+        "n_shifted": 0,
+        "missed": [
+          {
+            "start": 7.0,
+            "pitch": 60
+          }
+        ],
+        "extra": [],
+        "shifted": []
+      },
+      "basic_pitch_errors": {
+        "n_missed": 0,
+        "n_extra": 1,
+        "n_shifted": 3,
+        "missed": [],
+        "extra": [
+          {
+            "start": 8.201779591836734,
+            "pitch": 60
+          }
+        ],
+        "shifted": [
+          {
+            "reference_start": 0.0,
+            "estimate_start": 0.011609977324263039,
+            "reference_pitch": 60,
+            "estimate_pitch": 60,
+            "onset_error_s": 0.011609977324263039
+          },
+          {
+            "reference_start": 1.0,
+            "estimate_start": 1.0100680272108844,
+            "reference_pitch": 64,
+            "estimate_pitch": 64,
+            "onset_error_s": 0.0100680272108844
+          },
+          {
+            "reference_start": 5.5,
+            "estimate_start": 5.517307029478458,
+            "reference_pitch": 65,
+            "estimate_pitch": 65,
+            "onset_error_s": 0.017307029478457636
+          }
+        ]
+      }
+    },
+    {
+      "example_id": "A2_melody_rests",
+      "condition": "A",
+      "polyphony": "monophonic",
+      "snr": "clean",
+      "noise_snr_db_target": null,
+      "pipeline_notes": [
+        {
+          "start": 0.009977324263038548,
+          "end": 0.9578231292517007,
+          "pitch": 64,
+          "decoder": "pyin_plus_spectral_flux"
+        },
+        {
+          "start": 0.9977324263038548,
+          "end": 1.9755102040816326,
+          "pitch": 67,
+          "decoder": "pyin_plus_spectral_flux"
+        },
+        {
+          "start": 1.9954648526077097,
+          "end": 2.224943310657596,
+          "pitch": 65,
+          "decoder": "pyin_plus_spectral_flux"
+        },
+        {
+          "start": 2.2448979591836733,
+          "end": 2.484353741496599,
+          "pitch": 64,
+          "decoder": "pyin_plus_spectral_flux"
+        },
+        {
+          "start": 2.494331065759637,
+          "end": 3.960997732426304,
+          "pitch": 62,
+          "decoder": "pyin_plus_spectral_flux"
+        },
+        {
+          "start": 3.9909297052154193,
+          "end": 5.836734693877551,
+          "pitch": 60,
+          "decoder": "pyin_plus_spectral_flux"
+        }
+      ],
+      "basic_pitch_notes": [
+        {
+          "start": 3.984790022675737,
+          "end": 5.726286621315192,
+          "pitch": 60,
+          "amplitude": 0.6975993514060974
+        },
+        {
+          "start": 2.4974290249433104,
+          "end": 3.844186394557823,
+          "pitch": 62,
+          "amplitude": 0.7674273252487183
+        },
+        {
+          "start": 2.253619501133787,
+          "end": 2.555478911564626,
+          "pitch": 64,
+          "amplitude": 0.6516963243484497
+        },
+        {
+          "start": 2.009809977324263,
+          "end": 2.253619501133787,
+          "pitch": 65,
+          "amplitude": 0.709270715713501
+        },
+        {
+          "start": 0.9984580498866213,
+          "end": 2.033029931972789,
+          "pitch": 67,
+          "amplitude": 0.7960281372070312
+        },
+        {
+          "start": 0.011609977324263039,
+          "end": 0.8475283446712019,
+          "pitch": 64,
+          "amplitude": 0.6909433007240295
+        }
+      ],
+      "pipeline": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 6,
+        "n_estimated": 6,
+        "with_offsets": {
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5,
+          "average_overlap_ratio": 0.9252371607314614
+        },
+        "without_offsets": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "average_overlap_ratio": 0.7518165140949145
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 6,
+          "mean_abs_onset_error_s": 0.006103552532124042,
+          "median_abs_onset_error_s": 0.005385487528344779,
+          "mean_abs_offset_error_s": 0.3034580498866213,
+          "median_abs_offset_error_s": 0.24143990929705222
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable"
+      },
+      "basic_pitch": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 6,
+        "n_estimated": 6,
+        "with_offsets": {
+          "precision": 0.3333333333333333,
+          "recall": 0.3333333333333333,
+          "f1": 0.3333333333333333,
+          "average_overlap_ratio": 0.9568160540121546
+        },
+        "without_offsets": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "average_overlap_ratio": 0.7688609550360708
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 6,
+          "mean_abs_onset_error_s": 0.007393726379440688,
+          "median_abs_onset_error_s": 0.006714739229024991,
+          "mean_abs_offset_error_s": 0.25168828420256983,
+          "median_abs_offset_error_s": 0.19983265306122444
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable"
+      },
+      "pipeline_runtime_s": 1.6066284939997786,
+      "basic_pitch_predict_runtime_s": 0.05459492099998897,
+      "pipeline_errors": {
+        "n_missed": 0,
+        "n_extra": 0,
+        "n_shifted": 0,
+        "missed": [],
+        "extra": [],
+        "shifted": []
+      },
+      "basic_pitch_errors": {
+        "n_missed": 0,
+        "n_extra": 0,
+        "n_shifted": 2,
+        "missed": [],
+        "extra": [],
+        "shifted": [
+          {
+            "reference_start": 0.0,
+            "estimate_start": 0.011609977324263039,
+            "reference_pitch": 64,
+            "estimate_pitch": 64,
+            "onset_error_s": 0.011609977324263039
+          },
+          {
+            "reference_start": 4.0,
+            "estimate_start": 3.984790022675737,
+            "reference_pitch": 60,
+            "estimate_pitch": 60,
+            "onset_error_s": -0.01520997732426288
+          }
+        ]
+      }
+    },
+    {
+      "example_id": "A3_leaps",
+      "condition": "A",
+      "polyphony": "monophonic",
+      "snr": "clean",
+      "noise_snr_db_target": null,
+      "pipeline_notes": [
+        {
+          "start": 0.009977324263038548,
+          "end": 0.47891156462585033,
+          "pitch": 57,
+          "decoder": "pyin_plus_spectral_flux"
+        },
+        {
+          "start": 0.4988662131519274,
+          "end": 0.9678004535147392,
+          "pitch": 76,
+          "decoder": "pyin_plus_spectral_flux"
+        },
+        {
+          "start": 0.9977324263038548,
+          "end": 1.476643990929705,
+          "pitch": 60,
+          "decoder": "pyin_plus_spectral_flux"
+        },
+        {
+          "start": 1.4965986394557824,
+          "end": 1.9755102040816326,
+          "pitch": 69,
+          "decoder": "pyin_plus_spectral_flux"
+        },
+        {
+          "start": 1.9954648526077097,
+          "end": 2.494331065759637,
+          "pitch": 53,
+          "decoder": "pyin_plus_spectral_flux"
+        },
+        {
+          "start": 2.494331065759637,
+          "end": 2.963265306122449,
+          "pitch": 74,
+          "decoder": "pyin_plus_spectral_flux"
+        },
+        {
+          "start": 2.993197278911565,
+          "end": 3.472108843537415,
+          "pitch": 59,
+          "decoder": "pyin_plus_spectral_flux"
+        },
+        {
+          "start": 3.5020408163265304,
+          "end": 4.848979591836735,
+          "pitch": 67,
+          "decoder": "pyin_plus_spectral_flux"
+        }
+      ],
+      "basic_pitch_notes": [
+        {
+          "start": 3.507497052154195,
+          "end": 4.356309297052154,
+          "pitch": 67,
+          "amplitude": 0.7623392343521118
+        },
+        {
+          "start": 2.996658049886621,
+          "end": 3.7048666666666668,
+          "pitch": 59,
+          "amplitude": 0.7156674265861511
+        },
+        {
+          "start": 2.5090390022675737,
+          "end": 2.7760684807256233,
+          "pitch": 53,
+          "amplitude": 0.558143675327301
+        },
+        {
+          "start": 2.4858190476190476,
+          "end": 3.019878004535147,
+          "pitch": 74,
+          "amplitude": 0.7373175621032715
+        },
+        {
+          "start": 1.9981999999999998,
+          "end": 2.5090390022675737,
+          "pitch": 53,
+          "amplitude": 0.8174296021461487
+        },
+        {
+          "start": 1.509297052154195,
+          "end": 2.1142997732426303,
+          "pitch": 69,
+          "amplitude": 0.7553500533103943
+        },
+        {
+          "start": 0.9984580498866213,
+          "end": 1.6950566893424037,
+          "pitch": 60,
+          "amplitude": 0.7083924412727356
+        },
+        {
+          "start": 0.5108390022675737,
+          "end": 0.8243083900226758,
+          "pitch": 57,
+          "amplitude": 0.5692993402481079
+        },
+        {
+          "start": 0.4992290249433107,
+          "end": 0.9868480725623583,
+          "pitch": 76,
+          "amplitude": 0.7120674848556519
+        },
+        {
+          "start": 0.011609977324263039,
+          "end": 0.4992290249433107,
+          "pitch": 57,
+          "amplitude": 0.7972913384437561
+        },
+        {
+          "start": 4.553678911564625,
+          "end": 4.692998639455782,
+          "pitch": 67,
+          "amplitude": 0.37377917766571045
+        }
+      ],
+      "pipeline": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 8,
+        "n_estimated": 8,
+        "with_offsets": {
+          "precision": 0.875,
+          "recall": 0.875,
+          "f1": 0.875,
+          "average_overlap_ratio": 0.9417705485256488
+        },
+        "without_offsets": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "average_overlap_ratio": 0.8701914387345266
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 8,
+          "mean_abs_onset_error_s": 0.004478458049886579,
+          "median_abs_onset_error_s": 0.003968253968253954,
+          "mean_abs_offset_error_s": 0.12755102040816335,
+          "median_abs_offset_error_s": 0.02619047619047621
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable"
+      },
+      "basic_pitch": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 8,
+        "n_estimated": 11,
+        "with_offsets": {
+          "precision": 0.36363636363636365,
+          "recall": 0.5,
+          "f1": 0.4210526315789474,
+          "average_overlap_ratio": 0.9656108360101033
+        },
+        "without_offsets": {
+          "precision": 0.7272727272727273,
+          "recall": 1.0,
+          "f1": 0.8421052631578948,
+          "average_overlap_ratio": 0.8325212507816855
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 8,
+          "mean_abs_onset_error_s": 0.006254988662131587,
+          "median_abs_onset_error_s": 0.005419501133786975,
+          "mean_abs_offset_error_s": 0.11417154195011334,
+          "median_abs_offset_error_s": 0.06708888888888875
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable"
+      },
+      "pipeline_runtime_s": 1.391085980999378,
+      "basic_pitch_predict_runtime_s": 0.0524154089998774,
+      "pipeline_errors": {
+        "n_missed": 0,
+        "n_extra": 0,
+        "n_shifted": 0,
+        "missed": [],
+        "extra": [],
+        "shifted": []
+      },
+      "basic_pitch_errors": {
+        "n_missed": 0,
+        "n_extra": 3,
+        "n_shifted": 2,
+        "missed": [],
+        "extra": [
+          {
+            "start": 0.5108390022675737,
+            "pitch": 57
+          },
+          {
+            "start": 2.5090390022675737,
+            "pitch": 53
+          },
+          {
+            "start": 4.553678911564625,
+            "pitch": 67
+          }
+        ],
+        "shifted": [
+          {
+            "reference_start": 0.0,
+            "estimate_start": 0.011609977324263039,
+            "reference_pitch": 57,
+            "estimate_pitch": 57,
+            "onset_error_s": 0.011609977324263039
+          },
+          {
+            "reference_start": 2.5,
+            "estimate_start": 2.4858190476190476,
+            "reference_pitch": 74,
+            "estimate_pitch": 74,
+            "onset_error_s": -0.014180952380952405
+          }
+        ]
+      }
+    },
+    {
+      "example_id": "A1_scale_piano__snr20db",
+      "condition": "D",
+      "polyphony": "monophonic",
+      "snr": "20 dB",
+      "noise_snr_db_target": 20.0,
+      "pipeline_notes": [
+        {
+          "start": 0.009977324263038548,
+          "end": 0.4988662131519274,
+          "pitch": 60,
+          "decoder": "pyin_plus_spectral_flux"
+        },
+        {
+          "start": 0.4988662131519274,
+          "end": 0.9977324263038548,
+          "pitch": 62,
+          "decoder": "pyin_plus_spectral_flux"
+        },
+        {
+          "start": 0.9977324263038548,
+          "end": 1.476643990929705,
+          "pitch": 64,
+          "decoder": "pyin_plus_spectral_flux"
+        },
+        {
+          "start": 1.4965986394557824,
+          "end": 1.965532879818594,
+          "pitch": 65,
+          "decoder": "pyin_plus_spectral_flux"
+        },
+        {
+          "start": 1.9954648526077097,
+          "end": 2.47437641723356,
+          "pitch": 67,
+          "decoder": "pyin_plus_spectral_flux"
+        },
+        {
+          "start": 2.494331065759637,
+          "end": 2.9732426303854878,
+          "pitch": 69,
+          "decoder": "pyin_plus_spectral_flux"
+        },
+        {
+          "start": 3.003174603174603,
+          "end": 3.472108843537415,
+          "pitch": 71,
+          "decoder": "pyin_plus_spectral_flux"
+        },
+        {
+          "start": 3.5020408163265304,
+          "end": 3.9709750566893423,
+          "pitch": 72,
+          "decoder": "pyin_plus_spectral_flux"
+        },
+        {
+          "start": 4.000907029478458,
+          "end": 4.46984126984127,
+          "pitch": 71,
+          "decoder": "pyin_plus_spectral_flux"
+        },
+        {
+          "start": 4.499773242630385,
+          "end": 4.9786848072562355,
+          "pitch": 69,
+          "decoder": "pyin_plus_spectral_flux"
+        },
+        {
+          "start": 4.998639455782313,
+          "end": 5.497505668934241,
+          "pitch": 67,
+          "decoder": "pyin_plus_spectral_flux"
+        },
+        {
+          "start": 5.996371882086168,
+          "end": 6.475283446712018,
+          "pitch": 64,
+          "decoder": "pyin_plus_spectral_flux"
+        },
+        {
+          "start": 6.495238095238095,
+          "end": 6.994104308390023,
+          "pitch": 62,
+          "decoder": "pyin_plus_spectral_flux"
+        }
+      ],
+      "basic_pitch_notes": [
+        {
+          "start": 9.478877097505668,
+          "end": 9.618196825396826,
+          "pitch": 48,
+          "amplitude": 0.2489718198776245
+        },
+        {
+          "start": 7.004668027210885,
+          "end": 7.666436734693877,
+          "pitch": 60,
+          "amplitude": 0.7486069798469543
+        },
+        {
+          "start": 6.49382902494331,
+          "end": 7.085937868480726,
+          "pitch": 62,
+          "amplitude": 0.7302771210670471
+        },
+        {
+          "start": 6.006209977324263,
+          "end": 6.505439002267574,
+          "pitch": 64,
+          "amplitude": 0.6711410284042358
+        },
+        {
+          "start": 5.517307029478458,
+          "end": 6.006209977324263,
+          "pitch": 65,
+          "amplitude": 0.6493234634399414
+        },
+        {
+          "start": 5.006468027210884,
+          "end": 5.56374693877551,
+          "pitch": 67,
+          "amplitude": 0.7358183264732361
+        },
+        {
+          "start": 4.484019047619047,
+          "end": 5.041297959183673,
+          "pitch": 69,
+          "amplitude": 0.7417380213737488
+        },
+        {
+          "start": 3.984790022675737,
+          "end": 4.495629024943311,
+          "pitch": 71,
+          "amplitude": 0.714291512966156
+        },
+        {
+          "start": 3.507497052154195,
+          "end": 3.984790022675737,
+          "pitch": 72,
+          "amplitude": 0.7003756761550903
+        },
+        {
+          "start": 3.0082680272108844,
+          "end": 3.4958870748299318,
+          "pitch": 71,
+          "amplitude": 0.7111588716506958
+        },
+        {
+          "start": 2.4858190476190476,
+          "end": 3.0430979591836733,
+          "pitch": 69,
+          "amplitude": 0.7429172992706299
+        },
+        {
+          "start": 1.9981999999999998,
+          "end": 2.5670888888888888,
+          "pitch": 67,
+          "amplitude": 0.7330349683761597
+        },
+        {
+          "start": 1.509297052154195,
+          "end": 2.009809977324263,
+          "pitch": 65,
+          "amplitude": 0.6622337698936462
+        },
+        {
+          "start": 1.0100680272108844,
+          "end": 1.509297052154195,
+          "pitch": 64,
+          "amplitude": 0.6840949654579163
+        },
+        {
+          "start": 0.4992290249433107,
+          "end": 1.0681179138321995,
+          "pitch": 62,
+          "amplitude": 0.7312607765197754
+        },
+        {
+          "start": 0.011609977324263039,
+          "end": 0.5572789115646258,
+          "pitch": 60,
+          "amplitude": 0.7370582818984985
+        }
+      ],
+      "pipeline": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 15,
+        "n_estimated": 13,
+        "with_offsets": {
+          "precision": 1.0,
+          "recall": 0.8666666666666667,
+          "f1": 0.9285714285714286,
+          "average_overlap_ratio": 0.95433121250707
+        },
+        "without_offsets": {
+          "precision": 1.0,
+          "recall": 0.8666666666666667,
+          "f1": 0.9285714285714286,
+          "average_overlap_ratio": 0.95433121250707
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 13,
+          "mean_abs_onset_error_s": 0.003314146171289005,
+          "median_abs_onset_error_s": 0.0031746031746031633,
+          "mean_abs_offset_error_s": 0.019623233908948205,
+          "median_abs_offset_error_s": 0.02471655328798228
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable"
+      },
+      "basic_pitch": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 15,
+        "n_estimated": 16,
+        "with_offsets": {
+          "precision": 0.875,
+          "recall": 0.9333333333333333,
+          "f1": 0.9032258064516129,
+          "average_overlap_ratio": 0.9210950360611003
+        },
+        "without_offsets": {
+          "precision": 0.9375,
+          "recall": 1.0,
+          "f1": 0.967741935483871,
+          "average_overlap_ratio": 0.9092389873954932
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 15,
+          "mean_abs_onset_error_s": 0.009033801965230603,
+          "median_abs_onset_error_s": 0.008268027210884377,
+          "mean_abs_offset_error_s": 0.043163537414965945,
+          "median_abs_offset_error_s": 0.04129795918367307
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable"
+      },
+      "pipeline_runtime_s": 2.191916960000526,
+      "basic_pitch_predict_runtime_s": 0.08672802700039028,
+      "pipeline_errors": {
+        "n_missed": 2,
+        "n_extra": 0,
+        "n_shifted": 0,
+        "missed": [
+          {
+            "start": 5.5,
+            "pitch": 65
+          },
+          {
+            "start": 7.0,
+            "pitch": 60
+          }
+        ],
+        "extra": [],
+        "shifted": []
+      },
+      "basic_pitch_errors": {
+        "n_missed": 0,
+        "n_extra": 1,
+        "n_shifted": 6,
+        "missed": [],
+        "extra": [
+          {
+            "start": 9.478877097505668,
+            "pitch": 48
+          }
+        ],
+        "shifted": [
+          {
+            "reference_start": 0.0,
+            "estimate_start": 0.011609977324263039,
+            "reference_pitch": 60,
+            "estimate_pitch": 60,
+            "onset_error_s": 0.011609977324263039
+          },
+          {
+            "reference_start": 1.0,
+            "estimate_start": 1.0100680272108844,
+            "reference_pitch": 64,
+            "estimate_pitch": 64,
+            "onset_error_s": 0.0100680272108844
+          },
+          {
+            "reference_start": 2.5,
+            "estimate_start": 2.4858190476190476,
+            "reference_pitch": 69,
+            "estimate_pitch": 69,
+            "onset_error_s": -0.014180952380952405
+          },
+          {
+            "reference_start": 4.0,
+            "estimate_start": 3.984790022675737,
+            "reference_pitch": 71,
+            "estimate_pitch": 71,
+            "onset_error_s": -0.01520997732426288
+          },
+          {
+            "reference_start": 4.5,
+            "estimate_start": 4.484019047619047,
+            "reference_pitch": 69,
+            "estimate_pitch": 69,
+            "onset_error_s": -0.01598095238095265
+          },
+          {
+            "reference_start": 5.5,
+            "estimate_start": 5.517307029478458,
+            "reference_pitch": 65,
+            "estimate_pitch": 65,
+            "onset_error_s": 0.017307029478457636
+          }
+        ]
+      }
+    },
+    {
+      "example_id": "A1_scale_piano__snr10db",
+      "condition": "D",
+      "polyphony": "monophonic",
+      "snr": "10 dB",
+      "noise_snr_db_target": 10.0,
+      "pipeline_notes": [
+        {
+          "start": 0.009977324263038548,
+          "end": 0.4988662131519274,
+          "pitch": 60,
+          "decoder": "pyin_plus_spectral_flux"
+        },
+        {
+          "start": 0.4988662131519274,
+          "end": 0.9977324263038548,
+          "pitch": 62,
+          "decoder": "pyin_plus_spectral_flux"
+        },
+        {
+          "start": 0.9977324263038548,
+          "end": 1.476643990929705,
+          "pitch": 64,
+          "decoder": "pyin_plus_spectral_flux"
+        },
+        {
+          "start": 1.4965986394557824,
+          "end": 1.965532879818594,
+          "pitch": 65,
+          "decoder": "pyin_plus_spectral_flux"
+        },
+        {
+          "start": 1.9954648526077097,
+          "end": 2.47437641723356,
+          "pitch": 67,
+          "decoder": "pyin_plus_spectral_flux"
+        },
+        {
+          "start": 2.504308390022676,
+          "end": 2.9732426303854878,
+          "pitch": 69,
+          "decoder": "pyin_plus_spectral_flux"
+        },
+        {
+          "start": 3.003174603174603,
+          "end": 3.432199546485261,
+          "pitch": 71,
+          "decoder": "pyin_plus_spectral_flux"
+        },
+        {
+          "start": 3.5020408163265304,
+          "end": 3.931065759637188,
+          "pitch": 72,
+          "decoder": "pyin_plus_spectral_flux"
+        },
+        {
+          "start": 4.000907029478458,
+          "end": 4.409977324263038,
+          "pitch": 71,
+          "decoder": "pyin_plus_spectral_flux"
+        },
+        {
+          "start": 4.499773242630385,
+          "end": 4.9786848072562355,
+          "pitch": 69,
+          "decoder": "pyin_plus_spectral_flux"
+        },
+        {
+          "start": 4.998639455782313,
+          "end": 5.497505668934241,
+          "pitch": 67,
+          "decoder": "pyin_plus_spectral_flux"
+        },
+        {
+          "start": 5.497505668934241,
+          "end": 5.966439909297052,
+          "pitch": 65,
+          "decoder": "pyin_plus_spectral_flux"
+        },
+        {
+          "start": 5.996371882086168,
+          "end": 6.475283446712018,
+          "pitch": 64,
+          "decoder": "pyin_plus_spectral_flux"
+        },
+        {
+          "start": 6.495238095238095,
+          "end": 7.004081632653061,
+          "pitch": 62,
+          "decoder": "pyin_plus_spectral_flux"
+        },
+        {
+          "start": 7.004081632653061,
+          "end": 7.592743764172336,
+          "pitch": 60,
+          "decoder": "pyin_plus_spectral_flux"
+        }
+      ],
+      "basic_pitch_notes": [
+        {
+          "start": 7.004668027210885,
+          "end": 7.619996825396825,
+          "pitch": 60,
+          "amplitude": 0.7179828882217407
+        },
+        {
+          "start": 6.482219047619048,
+          "end": 7.062717913832199,
+          "pitch": 62,
+          "amplitude": 0.7074023485183716
+        },
+        {
+          "start": 6.006209977324263,
+          "end": 6.482219047619048,
+          "pitch": 64,
+          "amplitude": 0.6142611503601074
+        },
+        {
+          "start": 5.505697052154195,
+          "end": 5.9946,
+          "pitch": 65,
+          "amplitude": 0.5806518197059631
+        },
+        {
+          "start": 5.006468027210884,
+          "end": 5.540526984126984,
+          "pitch": 67,
+          "amplitude": 0.7078083157539368
+        },
+        {
+          "start": 4.495629024943311,
+          "end": 5.018078004535147,
+          "pitch": 69,
+          "amplitude": 0.6675270795822144
+        },
+        {
+          "start": 3.9963999999999995,
+          "end": 4.472409070294784,
+          "pitch": 71,
+          "amplitude": 0.5955731272697449
+        },
+        {
+          "start": 3.507497052154195,
+          "end": 3.9486761904761902,
+          "pitch": 72,
+          "amplitude": 0.5943669080734253
+        },
+        {
+          "start": 2.996658049886621,
+          "end": 3.461057142857143,
+          "pitch": 71,
+          "amplitude": 0.5987558364868164
+        },
+        {
+          "start": 2.4974290249433104,
+          "end": 3.0314879818594105,
+          "pitch": 69,
+          "amplitude": 0.67499840259552
+        },
+        {
+          "start": 1.9981999999999998,
+          "end": 2.5322589569161,
+          "pitch": 67,
+          "amplitude": 0.6859757304191589
+        },
+        {
+          "start": 1.509297052154195,
+          "end": 1.986590022675737,
+          "pitch": 65,
+          "amplitude": 0.5853089094161987
+        },
+        {
+          "start": 0.9984580498866213,
+          "end": 1.486077097505669,
+          "pitch": 64,
+          "amplitude": 0.5843033790588379
+        },
+        {
+          "start": 0.4992290249433107,
+          "end": 1.0448979591836736,
+          "pitch": 62,
+          "amplitude": 0.6689153909683228
+        },
+        {
+          "start": 0.011609977324263039,
+          "end": 0.5456689342403628,
+          "pitch": 60,
+          "amplitude": 0.6914634108543396
+        }
+      ],
+      "pipeline": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 15,
+        "n_estimated": 15,
+        "with_offsets": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "average_overlap_ratio": 0.9265044708611279
+        },
+        "without_offsets": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "average_overlap_ratio": 0.9265044708611279
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 15,
+          "mean_abs_onset_error_s": 0.0032199546485260134,
+          "median_abs_onset_error_s": 0.0031746031746031633,
+          "mean_abs_offset_error_s": 0.03461829176114894,
+          "median_abs_offset_error_s": 0.025623582766439945
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable"
+      },
+      "basic_pitch": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 15,
+        "n_estimated": 15,
+        "with_offsets": {
+          "precision": 0.9333333333333333,
+          "recall": 0.9333333333333333,
+          "f1": 0.9333333333333333,
+          "average_overlap_ratio": 0.928942493682167
+        },
+        "without_offsets": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "average_overlap_ratio": 0.9202747692715412
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 15,
+          "mean_abs_onset_error_s": 0.005814996220710621,
+          "median_abs_onset_error_s": 0.004668027210884773,
+          "mean_abs_offset_error_s": 0.037600332577475436,
+          "median_abs_offset_error_s": 0.03225895691609981
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable"
+      },
+      "pipeline_runtime_s": 2.124914964999334,
+      "basic_pitch_predict_runtime_s": 0.08677441700001509,
+      "pipeline_errors": {
+        "n_missed": 0,
+        "n_extra": 0,
+        "n_shifted": 0,
+        "missed": [],
+        "extra": [],
+        "shifted": []
+      },
+      "basic_pitch_errors": {
+        "n_missed": 0,
+        "n_extra": 0,
+        "n_shifted": 2,
+        "missed": [],
+        "extra": [],
+        "shifted": [
+          {
+            "reference_start": 0.0,
+            "estimate_start": 0.011609977324263039,
+            "reference_pitch": 60,
+            "estimate_pitch": 60,
+            "onset_error_s": 0.011609977324263039
+          },
+          {
+            "reference_start": 6.5,
+            "estimate_start": 6.482219047619048,
+            "reference_pitch": 62,
+            "estimate_pitch": 62,
+            "onset_error_s": -0.01778095238095201
+          }
+        ]
+      }
+    },
+    {
+      "example_id": "A1_scale_piano__snr00db",
+      "condition": "D",
+      "polyphony": "monophonic",
+      "snr": "0 dB",
+      "noise_snr_db_target": 0.0,
+      "pipeline_notes": [
+        {
+          "start": 0.009977324263038548,
+          "end": 0.4988662131519274,
+          "pitch": 60,
+          "decoder": "pyin_plus_spectral_flux"
+        },
+        {
+          "start": 0.4988662131519274,
+          "end": 0.9777777777777777,
+          "pitch": 62,
+          "decoder": "pyin_plus_spectral_flux"
+        },
+        {
+          "start": 0.9977324263038548,
+          "end": 1.1773242630385488,
+          "pitch": 64,
+          "decoder": "pyin_plus_spectral_flux"
+        },
+        {
+          "start": 2.005442176870748,
+          "end": 2.3546485260770975,
+          "pitch": 67,
+          "decoder": "pyin_plus_spectral_flux"
+        },
+        {
+          "start": 2.504308390022676,
+          "end": 2.873469387755102,
+          "pitch": 69,
+          "decoder": "pyin_plus_spectral_flux"
+        },
+        {
+          "start": 4.000907029478458,
+          "end": 4.499773242630385,
+          "pitch": 69,
+          "decoder": "pyin_plus_spectral_flux"
+        },
+        {
+          "start": 4.499773242630385,
+          "end": 4.888888888888889,
+          "pitch": 69,
+          "decoder": "pyin_plus_spectral_flux"
+        },
+        {
+          "start": 4.998639455782313,
+          "end": 5.477551020408163,
+          "pitch": 67,
+          "decoder": "pyin_plus_spectral_flux"
+        },
+        {
+          "start": 6.006349206349206,
+          "end": 6.215873015873016,
+          "pitch": 64,
+          "decoder": "pyin_plus_spectral_flux"
+        },
+        {
+          "start": 6.495238095238095,
+          "end": 6.904308390022676,
+          "pitch": 62,
+          "decoder": "pyin_plus_spectral_flux"
+        }
+      ],
+      "basic_pitch_notes": [
+        {
+          "start": 7.004668027210885,
+          "end": 7.573556916099774,
+          "pitch": 60,
+          "amplitude": 0.6264796257019043
+        },
+        {
+          "start": 6.49382902494331,
+          "end": 7.039497959183674,
+          "pitch": 62,
+          "amplitude": 0.6269863843917847
+        },
+        {
+          "start": 6.017819954648526,
+          "end": 6.4241691609977325,
+          "pitch": 64,
+          "amplitude": 0.4761035442352295
+        },
+        {
+          "start": 5.505697052154195,
+          "end": 5.935266213151928,
+          "pitch": 65,
+          "amplitude": 0.44171997904777527
+        },
+        {
+          "start": 5.006468027210884,
+          "end": 5.517307029478458,
+          "pitch": 67,
+          "amplitude": 0.5665459036827087
+        },
+        {
+          "start": 4.495629024943311,
+          "end": 4.994858049886621,
+          "pitch": 69,
+          "amplitude": 0.548082709312439
+        },
+        {
+          "start": 3.9963999999999995,
+          "end": 4.251819501133786,
+          "pitch": 71,
+          "amplitude": 0.5243945121765137
+        },
+        {
+          "start": 3.507497052154195,
+          "end": 3.7164766439909296,
+          "pitch": 72,
+          "amplitude": 0.5583018660545349
+        },
+        {
+          "start": 3.0082680272108844,
+          "end": 3.29851746031746,
+          "pitch": 71,
+          "amplitude": 0.5414034724235535
+        },
+        {
+          "start": 2.4974290249433104,
+          "end": 3.0082680272108844,
+          "pitch": 69,
+          "amplitude": 0.5706429481506348
+        },
+        {
+          "start": 1.9981999999999998,
+          "end": 2.4858190476190476,
+          "pitch": 67,
+          "amplitude": 0.5954642295837402
+        },
+        {
+          "start": 1.509297052154195,
+          "end": 1.9504761904761905,
+          "pitch": 65,
+          "amplitude": 0.41054174304008484
+        },
+        {
+          "start": 1.0100680272108844,
+          "end": 1.2654875283446712,
+          "pitch": 64,
+          "amplitude": 0.4790273904800415
+        },
+        {
+          "start": 0.4992290249433107,
+          "end": 1.0216780045351475,
+          "pitch": 62,
+          "amplitude": 0.6001570820808411
+        },
+        {
+          "start": 0.011609977324263039,
+          "end": 0.5108390022675737,
+          "pitch": 60,
+          "amplitude": 0.5843413472175598
+        },
+        {
+          "start": 9.502097052154195,
+          "end": 9.699466666666666,
+          "pitch": 30,
+          "amplitude": 0.3904089033603668
+        }
+      ],
+      "pipeline": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 15,
+        "n_estimated": 10,
+        "with_offsets": {
+          "precision": 0.4,
+          "recall": 0.26666666666666666,
+          "f1": 0.32,
+          "average_overlap_ratio": 0.9211674847957918
+        },
+        "without_offsets": {
+          "precision": 0.9,
+          "recall": 0.6,
+          "f1": 0.7200000000000001,
+          "average_overlap_ratio": 0.7412138733511848
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 9,
+          "mean_abs_onset_error_s": 0.003980851599899231,
+          "median_abs_onset_error_s": 0.004308390022675912,
+          "mean_abs_offset_error_s": 0.12569916855631139,
+          "median_abs_offset_error_s": 0.11111111111111072
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable"
+      },
+      "basic_pitch": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 15,
+        "n_estimated": 16,
+        "with_offsets": {
+          "precision": 0.6875,
+          "recall": 0.7333333333333333,
+          "f1": 0.7096774193548386,
+          "average_overlap_ratio": 0.9208469324640205
+        },
+        "without_offsets": {
+          "precision": 0.9375,
+          "recall": 1.0,
+          "f1": 0.967741935483871,
+          "average_overlap_ratio": 0.809243468847806
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 15,
+          "mean_abs_onset_error_s": 0.006711806500378036,
+          "median_abs_onset_error_s": 0.00617097505668962,
+          "mean_abs_offset_error_s": 0.08988380952380964,
+          "median_abs_offset_error_s": 0.049523809523809526
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable"
+      },
+      "pipeline_runtime_s": 2.1487010179998833,
+      "basic_pitch_predict_runtime_s": 0.09457131799990748,
+      "pipeline_errors": {
+        "n_missed": 6,
+        "n_extra": 1,
+        "n_shifted": 0,
+        "missed": [
+          {
+            "start": 1.5,
+            "pitch": 65
+          },
+          {
+            "start": 3.0,
+            "pitch": 71
+          },
+          {
+            "start": 3.5,
+            "pitch": 72
+          },
+          {
+            "start": 4.0,
+            "pitch": 71
+          },
+          {
+            "start": 5.5,
+            "pitch": 65
+          },
+          {
+            "start": 7.0,
+            "pitch": 60
+          }
+        ],
+        "extra": [
+          {
+            "start": 4.000907029478458,
+            "pitch": 69
+          }
+        ],
+        "shifted": []
+      },
+      "basic_pitch_errors": {
+        "n_missed": 0,
+        "n_extra": 1,
+        "n_shifted": 3,
+        "missed": [],
+        "extra": [
+          {
+            "start": 9.502097052154195,
+            "pitch": 30
+          }
+        ],
+        "shifted": [
+          {
+            "reference_start": 0.0,
+            "estimate_start": 0.011609977324263039,
+            "reference_pitch": 60,
+            "estimate_pitch": 60,
+            "onset_error_s": 0.011609977324263039
+          },
+          {
+            "reference_start": 1.0,
+            "estimate_start": 1.0100680272108844,
+            "reference_pitch": 64,
+            "estimate_pitch": 64,
+            "onset_error_s": 0.0100680272108844
+          },
+          {
+            "reference_start": 6.0,
+            "estimate_start": 6.017819954648526,
+            "reference_pitch": 64,
+            "estimate_pitch": 64,
+            "onset_error_s": 0.017819954648525815
+          }
+        ]
+      }
+    }
+  ]
+}

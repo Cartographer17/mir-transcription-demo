@@ -1,0 +1,20 @@
+{
+  "excerpt_id": "chopin_op15_no1_2015",
+  "recording": "2015 performance of Chopin, Nocturne Op. 15 No. 1 in F Major. Validation in MAESTRO v1.0.0. Test in v2.0.0 and v3.0.0. It is the only row with that exact title in each csv.",
+  "composition": "No second performance of this exact title is in any train split. Other Chopin pieces are in the train splits.",
+  "v3_guarantee": "v2 and v3 agree on the split of every shared file. v1 does not: this recording is validation in v1 and test in v3. A checkpoint trained on the v1 train split did not use this file as training audio, but the ICLR 2019 Onsets and Frames experiment uses the validation split for hyperparameter search.",
+  "pairs": {
+    "basic_pitch": {
+      "class": "unseen recording + unseen composition",
+      "because": "The basic-pitch 0.4.0 pipeline keeps the official v2 split, and this file is v2 test. Bittner et al., ICASSP 2022, Table 2 reports MAESTRO test-set metrics. The paper's Table 1 count (1154) is not the full v2 csv (1282), so the subset is not established as identical to every v2 row. This 240 s file is not excluded by the code's 15-minute duration filter."
+    },
+    "onsets_and_frames": {
+      "class": "possibly seen recording",
+      "because": "The file is in the v1 validation split. Hawthorne et al., ICLR 2019, choose Onsets and Frames hyperparameters on the validation split. Magenta's README does not say the maestro_checkpoint.zip excluded validation. If that zip followed the v1 recipe, this recording was not training audio, but it may have been used to select the checkpoint. Do not describe the score as generalization to an unseen recording."
+    },
+    "mt3": {
+      "class": "unseen recording + unseen composition",
+      "because": "The mt3 mixture trains on the MAESTRO v3 train split only (Gardner et al., ICLR 2022, Appendix B.1; mt3/tasks.py). This file is v3 test, and the composition is not in the v3 train split."
+    }
+  }
+}

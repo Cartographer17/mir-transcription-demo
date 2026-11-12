@@ -1,0 +1,2 @@
+Excerpt from the MAESTRO v3.0.0 dataset, made available by Google LLC under CC BY-NC-SA 4.0. Cite Hawthorne, Stasyuk, Roberts, Simon, Huang, Dieleman, Elsen, Engel, and Eck, "Enabling Factorized Piano Music Modeling and Generation with the MAESTRO Dataset," ICLR 2019. Classroom demonstration, non-commercial. https://magenta.tensorflow.org/datasets/maestro
+The dataset is made available by Google LLC under a Creative Commons Attribution Non-Commercial Share-Alike 4.0 (CC BY-NC-SA 4.0) license.

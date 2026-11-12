@@ -1,0 +1,4888 @@
+{
+  "label": "CACHED GENUINE RESULT",
+  "warning": "These numbers were computed by scripts/run_benchmarks.py on the machine in hardware. They are not live inference, and they are not a real-world transcription benchmark. The audio is FluidSynth output from reference MIDI.",
+  "hardware": {
+    "hostname": "cursor",
+    "platform": "Linux-6.12.113+-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "python_implementation": "CPython",
+    "cpu_model": "Intel(R) Xeon(R) Processor",
+    "cpu_count": 4,
+    "machine": "x86_64",
+    "memtotal_kb": 16387328,
+    "gpu": "none detected (nvidia-smi is not used; this record assumes CPU execution)",
+    "timing_scope": "Wall times in this file were measured on this machine with time.perf_counter. They are not System76 Pop!_OS laptop timings unless hostname and platform say so."
+  },
+  "packages": {
+    "numpy": "2.2.6",
+    "scipy": "1.18.1",
+    "librosa": "0.11.0",
+    "scikit-learn": "1.9.1",
+    "pretty_midi": "0.2.11.post0",
+    "mir_eval": "0.8.2",
+    "matplotlib": "3.11.2",
+    "soundfile": "0.14.0",
+    "streamlit": "1.67.0",
+    "pandas": "3.1.1",
+    "onnxruntime": "1.31.1",
+    "basic-pitch": "0.4.0",
+    "resampy": "0.4.2",
+    "setuptools": "70.3.0",
+    "mido": "1.3.3"
+  },
+  "basic_pitch": {
+    "package": "basic-pitch",
+    "implemented": true,
+    "onnx": "models/basic_pitch/nmp.onnx",
+    "sha256": "2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec",
+    "backend": "ONNX",
+    "model_load_s": 0.24848043399993003,
+    "load_error": null,
+    "onset_threshold": 0.5,
+    "frame_threshold": 0.3,
+    "minimum_note_length_ms": 127.7,
+    "melodia_trick": true,
+    "runtime_note": "Per-example basic_pitch runtime_s_excluding_model_load is predict() only. model_load_s is paid once per process. Adding it to every example would count the load more than once."
+  },
+  "tolerances": {
+    "pitch_cents": 50.0,
+    "onset_s": 0.05,
+    "note_onset_s": 0.05,
+    "note_pitch_cents": 50.0,
+    "note_offset_ratio": 0.2,
+    "note_offset_min_tolerance_s": 0.05,
+    "nmf_rank": 8
+  },
+  "alignment": {
+    "procedure": "Render three isolated Acoustic Grand Piano C4 notes at MIDI times 0.0, 0.5, and 1.0 s with the corpus FluidSynth settings. Acoustic onset is the first sample above 0.0001 of the peak absolute value. trim_samples is the minimum delay, rounded to an integer sample. That many samples are dropped from the start of every corpus render before peak normalization. MIDI reference times are unchanged. Residual delay after the trim is the note-to-note spread, not a second per-file edit. Instrument attack after the first audible sample (for example the flute's slower rise) is not removed.",
+    "peak_fraction": 0.0001,
+    "calibration": [
+      {
+        "pitch": 60,
+        "midi_onset_s": 0.0,
+        "acoustic_onset_s": 0.0029478458049886623,
+        "delay_s": 0.0029478458049886623,
+        "peak_fraction": 0.0001
+      },
+      {
+        "pitch": 60,
+        "midi_onset_s": 0.5,
+        "acoustic_onset_s": 0.5021768707482993,
+        "delay_s": 0.002176870748299309,
+        "peak_fraction": 0.0001
+      },
+      {
+        "pitch": 60,
+        "midi_onset_s": 1.0,
+        "acoustic_onset_s": 1.0043083900226757,
+        "delay_s": 0.00430839002267569,
+        "peak_fraction": 0.0001
+      }
+    ],
+    "min_delay_s": 0.002176870748299309,
+    "trim_samples": 48,
+    "trim_s": 0.0021768707482993197
+  },
+  "wall_time_s": 61.84428999800002,
+  "results": [
+    {
+      "example_id": "A1_scale_piano",
+      "method": "autocorrelation",
+      "status": "ok",
+      "condition": "A",
+      "polyphony": "monophonic",
+      "pitch": {
+        "task": "monophonic_pitch",
+        "cent_tolerance": 50.0,
+        "raw_pitch_accuracy": 0.9787234042553191,
+        "raw_chroma_accuracy": 0.9813829787234043,
+        "overall_accuracy": 0.9516441005802708,
+        "voicing_recall": 1.0,
+        "voicing_false_alarm": 0.12056737588652482,
+        "voicing_accuracy": 0.9671179883945842,
+        "median_abs_cents_error_both_voiced": 21.44967825743616,
+        "mean_abs_cents_error_both_voiced": 30.024778873774242,
+        "n_frames": 1034,
+        "n_ref_voiced_frames": 752,
+        "n_ref_unvoiced_frames": 282,
+        "n_est_voiced_frames": 786,
+        "n_both_voiced_frames": 752,
+        "mir_eval": "mir_eval.melody",
+        "definition_note": "Raw pitch accuracy, raw chroma accuracy, overall accuracy, voicing recall, and voicing false alarm are mir_eval.melody. Cents error is computed in this repository on frames where both the reference and the estimate are voiced. mir_eval.melody.voicing_false_alarm returns 0 when the reference has no unvoiced frames; n_ref_unvoiced_frames records that case. mir_eval.melody.raw_pitch_accuracy returns 0 when the reference has no voiced frames.",
+        "status": "ok"
+      },
+      "estimate_summary": {
+        "method": "autocorrelation",
+        "implementation": null,
+        "n_onsets": null,
+        "n_notes": null,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 0.141289327000095,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 18794281
+    },
+    {
+      "example_id": "A1_scale_piano",
+      "method": "yin",
+      "status": "ok",
+      "condition": "A",
+      "polyphony": "monophonic",
+      "pitch": {
+        "task": "monophonic_pitch",
+        "cent_tolerance": 50.0,
+        "raw_pitch_accuracy": 0.8218085106382979,
+        "raw_chroma_accuracy": 0.8218085106382979,
+        "overall_accuracy": 0.8375241779497099,
+        "voicing_recall": 0.8218085106382979,
+        "voicing_false_alarm": 0.12056737588652482,
+        "voicing_accuracy": 0.8375241779497099,
+        "median_abs_cents_error_both_voiced": 19.372102871737667,
+        "mean_abs_cents_error_both_voiced": 20.051659106088604,
+        "n_frames": 1034,
+        "n_ref_voiced_frames": 752,
+        "n_ref_unvoiced_frames": 282,
+        "n_est_voiced_frames": 652,
+        "n_both_voiced_frames": 618,
+        "mir_eval": "mir_eval.melody",
+        "definition_note": "Raw pitch accuracy, raw chroma accuracy, overall accuracy, voicing recall, and voicing false alarm are mir_eval.melody. Cents error is computed in this repository on frames where both the reference and the estimate are voiced. mir_eval.melody.voicing_false_alarm returns 0 when the reference has no unvoiced frames; n_ref_unvoiced_frames records that case. mir_eval.melody.raw_pitch_accuracy returns 0 when the reference has no voiced frames.",
+        "status": "ok"
+      },
+      "estimate_summary": {
+        "method": "yin",
+        "implementation": null,
+        "n_onsets": null,
+        "n_notes": null,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 1.3376334760000645,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 26418723
+    },
+    {
+      "example_id": "A1_scale_piano",
+      "method": "pyin",
+      "status": "ok",
+      "condition": "A",
+      "polyphony": "monophonic",
+      "pitch": {
+        "task": "monophonic_pitch",
+        "cent_tolerance": 50.0,
+        "raw_pitch_accuracy": 0.9534574468085106,
+        "raw_chroma_accuracy": 0.9534574468085106,
+        "overall_accuracy": 0.8849129593810445,
+        "voicing_recall": 1.0,
+        "voicing_false_alarm": 0.2978723404255319,
+        "voicing_accuracy": 0.9187620889748549,
+        "median_abs_cents_error_both_voiced": 19.209719404554193,
+        "mean_abs_cents_error_both_voiced": 27.4166899982305,
+        "n_frames": 1034,
+        "n_ref_voiced_frames": 752,
+        "n_ref_unvoiced_frames": 282,
+        "n_est_voiced_frames": 836,
+        "n_both_voiced_frames": 752,
+        "mir_eval": "mir_eval.melody",
+        "definition_note": "Raw pitch accuracy, raw chroma accuracy, overall accuracy, voicing recall, and voicing false alarm are mir_eval.melody. Cents error is computed in this repository on frames where both the reference and the estimate are voiced. mir_eval.melody.voicing_false_alarm returns 0 when the reference has no unvoiced frames; n_ref_unvoiced_frames records that case. mir_eval.melody.raw_pitch_accuracy returns 0 when the reference has no voiced frames.",
+        "status": "ok"
+      },
+      "estimate_summary": {
+        "method": "pyin",
+        "implementation": "librosa.pyin 0.11.0",
+        "n_onsets": null,
+        "n_notes": null,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 3.475721809000106,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 101625672
+    },
+    {
+      "example_id": "A1_scale_piano",
+      "method": "spectral_flux",
+      "status": "ok",
+      "condition": "A",
+      "polyphony": "monophonic",
+      "onset": {
+        "task": "onset_detection",
+        "window_s": 0.05,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "n_reference": 15,
+        "n_estimated": 15,
+        "n_matched": 15,
+        "mean_abs_timing_error_s": 0.0034315948601662243,
+        "median_abs_timing_error_s": 0.0031746031746031633,
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.onset.f_measure",
+        "status": "ok"
+      },
+      "estimate_summary": {
+        "method": "spectral_flux",
+        "implementation": null,
+        "n_onsets": 15,
+        "n_notes": null,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 0.07157418599990706,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 50866895
+    },
+    {
+      "example_id": "A1_scale_piano",
+      "method": "nmf",
+      "status": "ok",
+      "condition": "A",
+      "polyphony": "monophonic",
+      "nmf": {
+        "task": "spectrogram_factorization",
+        "status": "ok",
+        "n_components": 8,
+        "relative_frobenius": 0.183020539386175,
+        "sklearn_reconstruction_err": 728.3723093780446,
+        "n_iter": 19,
+        "converged": true,
+        "rank_sweep": [
+          {
+            "n_components": 2,
+            "relative_frobenius": 0.7046192673773434,
+            "sklearn_reconstruction_err": 2804.1943529026084,
+            "n_iter": 75,
+            "converged": true
+          },
+          {
+            "n_components": 4,
+            "relative_frobenius": 0.40111585162781654,
+            "sklearn_reconstruction_err": 1596.3327403479561,
+            "n_iter": 10,
+            "converged": true
+          },
+          {
+            "n_components": 8,
+            "relative_frobenius": 0.183020539386175,
+            "sklearn_reconstruction_err": 728.3723093780446,
+            "n_iter": 19,
+            "converged": true
+          },
+          {
+            "n_components": 16,
+            "relative_frobenius": 0.10145613121094732,
+            "sklearn_reconstruction_err": 403.76799696101057,
+            "n_iter": 75,
+            "converged": true
+          }
+        ],
+        "init": "nndsvda",
+        "solver": "cd",
+        "beta_loss": "frobenius"
+      },
+      "notes": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 15,
+        "n_estimated": 15,
+        "with_offsets": {
+          "precision": 0.5333333333333333,
+          "recall": 0.5333333333333333,
+          "f1": 0.5333333333333333,
+          "average_overlap_ratio": 0.9054891050659424
+        },
+        "without_offsets": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "average_overlap_ratio": 0.7277045446217151
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 15,
+          "mean_abs_onset_error_s": 0.013348450491307654,
+          "median_abs_onset_error_s": 0.014058956916099596,
+          "mean_abs_offset_error_s": 0.12329554043839762,
+          "median_abs_offset_error_s": 0.07120181405895654
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable",
+        "status": "ok",
+        "decoder": "naive_argmax_bin",
+        "caveat": "Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error."
+      },
+      "estimate_summary": {
+        "method": "nmf",
+        "implementation": null,
+        "n_onsets": null,
+        "n_notes": 15,
+        "decoder": "naive_argmax_bin",
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 0.6805718719999732,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 50866911
+    },
+    {
+      "example_id": "A1_scale_piano",
+      "method": "basic_pitch",
+      "status": "ok",
+      "condition": "A",
+      "polyphony": "monophonic",
+      "notes": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 15,
+        "n_estimated": 16,
+        "with_offsets": {
+          "precision": 0.75,
+          "recall": 0.8,
+          "f1": 0.7741935483870969,
+          "average_overlap_ratio": 0.9168222442509851
+        },
+        "without_offsets": {
+          "precision": 0.9375,
+          "recall": 1.0,
+          "f1": 0.967741935483871,
+          "average_overlap_ratio": 0.8782185356358742
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 15,
+          "mean_abs_onset_error_s": 0.006711806500378036,
+          "median_abs_onset_error_s": 0.006209977324263427,
+          "mean_abs_offset_error_s": 0.07454028722600156,
+          "median_abs_offset_error_s": 0.05290793650793635
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable",
+        "status": "ok",
+        "checkpoint": "basic-pitch 0.4.0 icassp_2022 nmp.onnx",
+        "backend": "ONNX"
+      },
+      "pitch": {
+        "task": "monophonic_pitch",
+        "cent_tolerance": 50.0,
+        "raw_pitch_accuracy": 0.9069148936170213,
+        "raw_chroma_accuracy": 0.9069148936170213,
+        "overall_accuracy": 0.8762088974854932,
+        "voicing_recall": 0.9148936170212766,
+        "voicing_false_alarm": 0.20567375886524822,
+        "voicing_accuracy": 0.8820116054158608,
+        "median_abs_cents_error_both_voiced": 0.0,
+        "mean_abs_cents_error_both_voiced": 1.453488372093023,
+        "n_frames": 1034,
+        "n_ref_voiced_frames": 752,
+        "n_ref_unvoiced_frames": 282,
+        "n_est_voiced_frames": 746,
+        "n_both_voiced_frames": 688,
+        "mir_eval": "mir_eval.melody",
+        "definition_note": "Raw pitch accuracy, raw chroma accuracy, overall accuracy, voicing recall, and voicing false alarm are mir_eval.melody. Cents error is computed in this repository on frames where both the reference and the estimate are voiced. mir_eval.melody.voicing_false_alarm returns 0 when the reference has no unvoiced frames; n_ref_unvoiced_frames records that case. mir_eval.melody.raw_pitch_accuracy returns 0 when the reference has no voiced frames.",
+        "status": "ok",
+        "source": "Frame F0 implied by Basic Pitch note events, sampled on the 10 ms grid. This is not a frame-level pitch tracker.",
+        "n_polyphonic_predicted_frames": 62
+      },
+      "estimate_summary": {
+        "method": "basic_pitch",
+        "implementation": null,
+        "n_onsets": null,
+        "n_notes": 16,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": [
+            886,
+            264
+          ],
+          "note": [
+            886,
+            88
+          ],
+          "onset": [
+            886,
+            88
+          ]
+        }
+      },
+      "runtime_s_excluding_model_load": 0.17990902799988362,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 6457805
+    },
+    {
+      "example_id": "A2_melody_rests",
+      "method": "autocorrelation",
+      "status": "ok",
+      "condition": "A",
+      "polyphony": "monophonic",
+      "pitch": {
+        "task": "monophonic_pitch",
+        "cent_tolerance": 50.0,
+        "raw_pitch_accuracy": 0.9900497512437811,
+        "raw_chroma_accuracy": 0.9925373134328358,
+        "overall_accuracy": 0.881074168797954,
+        "voicing_recall": 1.0,
+        "voicing_false_alarm": 0.23421052631578948,
+        "voicing_accuracy": 0.8861892583120204,
+        "median_abs_cents_error_both_voiced": 16.670793964157493,
+        "mean_abs_cents_error_both_voiced": 21.218877313897146,
+        "n_frames": 782,
+        "n_ref_voiced_frames": 402,
+        "n_ref_unvoiced_frames": 380,
+        "n_est_voiced_frames": 491,
+        "n_both_voiced_frames": 402,
+        "mir_eval": "mir_eval.melody",
+        "definition_note": "Raw pitch accuracy, raw chroma accuracy, overall accuracy, voicing recall, and voicing false alarm are mir_eval.melody. Cents error is computed in this repository on frames where both the reference and the estimate are voiced. mir_eval.melody.voicing_false_alarm returns 0 when the reference has no unvoiced frames; n_ref_unvoiced_frames records that case. mir_eval.melody.raw_pitch_accuracy returns 0 when the reference has no voiced frames.",
+        "status": "ok"
+      },
+      "estimate_summary": {
+        "method": "autocorrelation",
+        "implementation": null,
+        "n_onsets": null,
+        "n_notes": null,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 0.09054028300010941,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 14217585
+    },
+    {
+      "example_id": "A2_melody_rests",
+      "method": "yin",
+      "status": "ok",
+      "condition": "A",
+      "polyphony": "monophonic",
+      "pitch": {
+        "task": "monophonic_pitch",
+        "cent_tolerance": 50.0,
+        "raw_pitch_accuracy": 0.8606965174129353,
+        "raw_chroma_accuracy": 0.8606965174129353,
+        "overall_accuracy": 0.8248081841432225,
+        "voicing_recall": 0.8606965174129353,
+        "voicing_false_alarm": 0.2131578947368421,
+        "voicing_accuracy": 0.8248081841432225,
+        "median_abs_cents_error_both_voiced": 15.922357551265932,
+        "mean_abs_cents_error_both_voiced": 15.776796352930159,
+        "n_frames": 782,
+        "n_ref_voiced_frames": 402,
+        "n_ref_unvoiced_frames": 380,
+        "n_est_voiced_frames": 427,
+        "n_both_voiced_frames": 346,
+        "mir_eval": "mir_eval.melody",
+        "definition_note": "Raw pitch accuracy, raw chroma accuracy, overall accuracy, voicing recall, and voicing false alarm are mir_eval.melody. Cents error is computed in this repository on frames where both the reference and the estimate are voiced. mir_eval.melody.voicing_false_alarm returns 0 when the reference has no unvoiced frames; n_ref_unvoiced_frames records that case. mir_eval.melody.raw_pitch_accuracy returns 0 when the reference has no voiced frames.",
+        "status": "ok"
+      },
+      "estimate_summary": {
+        "method": "yin",
+        "implementation": null,
+        "n_onsets": null,
+        "n_notes": null,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 0.8961857410001812,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 22261908
+    },
+    {
+      "example_id": "A2_melody_rests",
+      "method": "pyin",
+      "status": "ok",
+      "condition": "A",
+      "polyphony": "monophonic",
+      "pitch": {
+        "task": "monophonic_pitch",
+        "cent_tolerance": 50.0,
+        "raw_pitch_accuracy": 0.9800995024875622,
+        "raw_chroma_accuracy": 0.9800995024875622,
+        "overall_accuracy": 0.7583120204603581,
+        "voicing_recall": 1.0,
+        "voicing_false_alarm": 0.4763157894736842,
+        "voicing_accuracy": 0.768542199488491,
+        "median_abs_cents_error_both_voiced": 19.209719404554,
+        "mean_abs_cents_error_both_voiced": 20.73114035932462,
+        "n_frames": 782,
+        "n_ref_voiced_frames": 402,
+        "n_ref_unvoiced_frames": 380,
+        "n_est_voiced_frames": 583,
+        "n_both_voiced_frames": 402,
+        "mir_eval": "mir_eval.melody",
+        "definition_note": "Raw pitch accuracy, raw chroma accuracy, overall accuracy, voicing recall, and voicing false alarm are mir_eval.melody. Cents error is computed in this repository on frames where both the reference and the estimate are voiced. mir_eval.melody.voicing_false_alarm returns 0 when the reference has no unvoiced frames; n_ref_unvoiced_frames records that case. mir_eval.melody.raw_pitch_accuracy returns 0 when the reference has no voiced frames.",
+        "status": "ok"
+      },
+      "estimate_summary": {
+        "method": "pyin",
+        "implementation": "librosa.pyin 0.11.0",
+        "n_onsets": null,
+        "n_notes": null,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 1.7068079939999734,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 65474325
+    },
+    {
+      "example_id": "A2_melody_rests",
+      "method": "spectral_flux",
+      "status": "ok",
+      "condition": "A",
+      "polyphony": "monophonic",
+      "onset": {
+        "task": "onset_detection",
+        "window_s": 0.05,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "n_reference": 6,
+        "n_estimated": 6,
+        "n_matched": 6,
+        "mean_abs_timing_error_s": 0.006103552532124042,
+        "median_abs_timing_error_s": 0.005385487528344779,
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.onset.f_measure",
+        "status": "ok"
+      },
+      "estimate_summary": {
+        "method": "spectral_flux",
+        "implementation": null,
+        "n_onsets": 6,
+        "n_notes": null,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 0.055663460000005216,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 38474495
+    },
+    {
+      "example_id": "A2_melody_rests",
+      "method": "nmf",
+      "status": "ok",
+      "condition": "A",
+      "polyphony": "monophonic",
+      "nmf": {
+        "task": "spectrogram_factorization",
+        "status": "ok",
+        "n_components": 8,
+        "relative_frobenius": 0.12436459204619323,
+        "sklearn_reconstruction_err": 360.8509341421617,
+        "n_iter": 62,
+        "converged": true,
+        "rank_sweep": [],
+        "init": "nndsvda",
+        "solver": "cd",
+        "beta_loss": "frobenius"
+      },
+      "notes": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 6,
+        "n_estimated": 10,
+        "with_offsets": {
+          "precision": 0.3,
+          "recall": 0.5,
+          "f1": 0.37499999999999994,
+          "average_overlap_ratio": 0.8967861992690077
+        },
+        "without_offsets": {
+          "precision": 0.6,
+          "recall": 1.0,
+          "f1": 0.7499999999999999,
+          "average_overlap_ratio": 0.7527014896571796
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 6,
+          "mean_abs_onset_error_s": 0.02050264550264547,
+          "median_abs_onset_error_s": 0.01655328798185951,
+          "mean_abs_offset_error_s": 0.19155328798185947,
+          "median_abs_offset_error_s": 0.15476190476190488
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable",
+        "status": "ok",
+        "decoder": "naive_argmax_bin",
+        "caveat": "Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error."
+      },
+      "estimate_summary": {
+        "method": "nmf",
+        "implementation": null,
+        "n_onsets": null,
+        "n_notes": 10,
+        "decoder": "naive_argmax_bin",
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 0.11856354999986252,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 38474511
+    },
+    {
+      "example_id": "A2_melody_rests",
+      "method": "basic_pitch",
+      "status": "ok",
+      "condition": "A",
+      "polyphony": "monophonic",
+      "notes": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 6,
+        "n_estimated": 6,
+        "with_offsets": {
+          "precision": 0.3333333333333333,
+          "recall": 0.3333333333333333,
+          "f1": 0.3333333333333333,
+          "average_overlap_ratio": 0.9568160540121546
+        },
+        "without_offsets": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "average_overlap_ratio": 0.7688609550360708
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 6,
+          "mean_abs_onset_error_s": 0.007393726379440688,
+          "median_abs_onset_error_s": 0.006714739229024991,
+          "mean_abs_offset_error_s": 0.25168828420256983,
+          "median_abs_offset_error_s": 0.19983265306122444
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable",
+        "status": "ok",
+        "checkpoint": "basic-pitch 0.4.0 icassp_2022 nmp.onnx",
+        "backend": "ONNX"
+      },
+      "pitch": {
+        "task": "monophonic_pitch",
+        "cent_tolerance": 50.0,
+        "raw_pitch_accuracy": 0.972636815920398,
+        "raw_chroma_accuracy": 0.972636815920398,
+        "overall_accuracy": 0.8043478260869565,
+        "voicing_recall": 0.9751243781094527,
+        "voicing_false_alarm": 0.3736842105263158,
+        "voicing_accuracy": 0.8056265984654731,
+        "median_abs_cents_error_both_voiced": 0.0,
+        "mean_abs_cents_error_both_voiced": 0.5102040816326523,
+        "n_frames": 782,
+        "n_ref_voiced_frames": 402,
+        "n_ref_unvoiced_frames": 380,
+        "n_est_voiced_frames": 534,
+        "n_both_voiced_frames": 392,
+        "mir_eval": "mir_eval.melody",
+        "definition_note": "Raw pitch accuracy, raw chroma accuracy, overall accuracy, voicing recall, and voicing false alarm are mir_eval.melody. Cents error is computed in this repository on frames where both the reference and the estimate are voiced. mir_eval.melody.voicing_false_alarm returns 0 when the reference has no unvoiced frames; n_ref_unvoiced_frames records that case. mir_eval.melody.raw_pitch_accuracy returns 0 when the reference has no voiced frames.",
+        "status": "ok",
+        "source": "Frame F0 implied by Basic Pitch note events, sampled on the 10 ms grid. This is not a frame-level pitch tracker.",
+        "n_polyphonic_predicted_frames": 8
+      },
+      "estimate_summary": {
+        "method": "basic_pitch",
+        "implementation": null,
+        "n_onsets": null,
+        "n_notes": 6,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": [
+            670,
+            264
+          ],
+          "note": [
+            670,
+            88
+          ],
+          "onset": [
+            670,
+            88
+          ]
+        }
+      },
+      "runtime_s_excluding_model_load": 0.09896236999998109,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 4623424
+    },
+    {
+      "example_id": "A3_leaps",
+      "method": "autocorrelation",
+      "status": "ok",
+      "condition": "A",
+      "polyphony": "monophonic",
+      "pitch": {
+        "task": "monophonic_pitch",
+        "cent_tolerance": 50.0,
+        "raw_pitch_accuracy": 0.8653366583541147,
+        "raw_chroma_accuracy": 0.9002493765586035,
+        "overall_accuracy": 0.8695014662756598,
+        "voicing_recall": 1.0,
+        "voicing_false_alarm": 0.12455516014234876,
+        "voicing_accuracy": 0.9486803519061584,
+        "median_abs_cents_error_both_voiced": 17.748728821881897,
+        "mean_abs_cents_error_both_voiced": 246.3814751209413,
+        "n_frames": 682,
+        "n_ref_voiced_frames": 401,
+        "n_ref_unvoiced_frames": 281,
+        "n_est_voiced_frames": 436,
+        "n_both_voiced_frames": 401,
+        "mir_eval": "mir_eval.melody",
+        "definition_note": "Raw pitch accuracy, raw chroma accuracy, overall accuracy, voicing recall, and voicing false alarm are mir_eval.melody. Cents error is computed in this repository on frames where both the reference and the estimate are voiced. mir_eval.melody.voicing_false_alarm returns 0 when the reference has no unvoiced frames; n_ref_unvoiced_frames records that case. mir_eval.melody.raw_pitch_accuracy returns 0 when the reference has no voiced frames.",
+        "status": "ok"
+      },
+      "estimate_summary": {
+        "method": "autocorrelation",
+        "implementation": null,
+        "n_onsets": null,
+        "n_notes": null,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 0.08304124099981891,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 12402433
+    },
+    {
+      "example_id": "A3_leaps",
+      "method": "yin",
+      "status": "ok",
+      "condition": "A",
+      "polyphony": "monophonic",
+      "pitch": {
+        "task": "monophonic_pitch",
+        "cent_tolerance": 50.0,
+        "raw_pitch_accuracy": 0.7755610972568578,
+        "raw_chroma_accuracy": 0.7855361596009975,
+        "overall_accuracy": 0.8167155425219942,
+        "voicing_recall": 0.7905236907730673,
+        "voicing_false_alarm": 0.12455516014234876,
+        "voicing_accuracy": 0.8255131964809385,
+        "median_abs_cents_error_both_voiced": 16.975743720919155,
+        "mean_abs_cents_error_both_voiced": 42.446745769614374,
+        "n_frames": 682,
+        "n_ref_voiced_frames": 401,
+        "n_ref_unvoiced_frames": 281,
+        "n_est_voiced_frames": 352,
+        "n_both_voiced_frames": 317,
+        "mir_eval": "mir_eval.melody",
+        "definition_note": "Raw pitch accuracy, raw chroma accuracy, overall accuracy, voicing recall, and voicing false alarm are mir_eval.melody. Cents error is computed in this repository on frames where both the reference and the estimate are voiced. mir_eval.melody.voicing_false_alarm returns 0 when the reference has no unvoiced frames; n_ref_unvoiced_frames records that case. mir_eval.melody.raw_pitch_accuracy returns 0 when the reference has no voiced frames.",
+        "status": "ok"
+      },
+      "estimate_summary": {
+        "method": "yin",
+        "implementation": null,
+        "n_onsets": null,
+        "n_notes": null,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 0.7594789280001351,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 20592569
+    },
+    {
+      "example_id": "A3_leaps",
+      "method": "pyin",
+      "status": "ok",
+      "condition": "A",
+      "polyphony": "monophonic",
+      "pitch": {
+        "task": "monophonic_pitch",
+        "cent_tolerance": 50.0,
+        "raw_pitch_accuracy": 0.8678304239401496,
+        "raw_chroma_accuracy": 0.8678304239401496,
+        "overall_accuracy": 0.7976539589442815,
+        "voicing_recall": 0.8678304239401496,
+        "voicing_false_alarm": 0.302491103202847,
+        "voicing_accuracy": 0.7976539589442815,
+        "median_abs_cents_error_both_voiced": 19.209719404554,
+        "mean_abs_cents_error_both_voiced": 17.33439231576034,
+        "n_frames": 682,
+        "n_ref_voiced_frames": 401,
+        "n_ref_unvoiced_frames": 281,
+        "n_est_voiced_frames": 433,
+        "n_both_voiced_frames": 348,
+        "mir_eval": "mir_eval.melody",
+        "definition_note": "Raw pitch accuracy, raw chroma accuracy, overall accuracy, voicing recall, and voicing false alarm are mir_eval.melody. Cents error is computed in this repository on frames where both the reference and the estimate are voiced. mir_eval.melody.voicing_false_alarm returns 0 when the reference has no unvoiced frames; n_ref_unvoiced_frames records that case. mir_eval.melody.raw_pitch_accuracy returns 0 when the reference has no voiced frames.",
+        "status": "ok"
+      },
+      "estimate_summary": {
+        "method": "pyin",
+        "implementation": "librosa.pyin 0.11.0",
+        "n_onsets": null,
+        "n_notes": null,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 1.4889017010000316,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 57104821
+    },
+    {
+      "example_id": "A3_leaps",
+      "method": "spectral_flux",
+      "status": "ok",
+      "condition": "A",
+      "polyphony": "monophonic",
+      "onset": {
+        "task": "onset_detection",
+        "window_s": 0.05,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "n_reference": 8,
+        "n_estimated": 8,
+        "n_matched": 8,
+        "mean_abs_timing_error_s": 0.004478458049886579,
+        "median_abs_timing_error_s": 0.003968253968253954,
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.onset.f_measure",
+        "status": "ok"
+      },
+      "estimate_summary": {
+        "method": "spectral_flux",
+        "implementation": null,
+        "n_onsets": 8,
+        "n_notes": null,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 0.04795659799992791,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 33556895
+    },
+    {
+      "example_id": "A3_leaps",
+      "method": "nmf",
+      "status": "ok",
+      "condition": "A",
+      "polyphony": "monophonic",
+      "nmf": {
+        "task": "spectrogram_factorization",
+        "status": "ok",
+        "n_components": 8,
+        "relative_frobenius": 0.16067653202519785,
+        "sklearn_reconstruction_err": 538.0570368488583,
+        "n_iter": 51,
+        "converged": true,
+        "rank_sweep": [],
+        "init": "nndsvda",
+        "solver": "cd",
+        "beta_loss": "frobenius"
+      },
+      "notes": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 8,
+        "n_estimated": 8,
+        "with_offsets": {
+          "precision": 0.75,
+          "recall": 0.75,
+          "f1": 0.75,
+          "average_overlap_ratio": 0.9136649159171152
+        },
+        "without_offsets": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "average_overlap_ratio": 0.7476069635818272
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 8,
+          "mean_abs_onset_error_s": 0.010997732426303919,
+          "median_abs_onset_error_s": 0.010997732426303865,
+          "mean_abs_offset_error_s": 0.11558956916099769,
+          "median_abs_offset_error_s": 0.036507936507936406
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable",
+        "status": "ok",
+        "decoder": "naive_argmax_bin",
+        "caveat": "Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error."
+      },
+      "estimate_summary": {
+        "method": "nmf",
+        "implementation": null,
+        "n_onsets": null,
+        "n_notes": 8,
+        "decoder": "naive_argmax_bin",
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 0.306526649000034,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 33556911
+    },
+    {
+      "example_id": "A3_leaps",
+      "method": "basic_pitch",
+      "status": "ok",
+      "condition": "A",
+      "polyphony": "monophonic",
+      "notes": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 8,
+        "n_estimated": 11,
+        "with_offsets": {
+          "precision": 0.36363636363636365,
+          "recall": 0.5,
+          "f1": 0.4210526315789474,
+          "average_overlap_ratio": 0.9656108360101033
+        },
+        "without_offsets": {
+          "precision": 0.7272727272727273,
+          "recall": 1.0,
+          "f1": 0.8421052631578948,
+          "average_overlap_ratio": 0.8325212507816855
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 8,
+          "mean_abs_onset_error_s": 0.006254988662131587,
+          "median_abs_onset_error_s": 0.005419501133786975,
+          "mean_abs_offset_error_s": 0.11417154195011334,
+          "median_abs_offset_error_s": 0.06708888888888875
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable",
+        "status": "ok",
+        "checkpoint": "basic-pitch 0.4.0 icassp_2022 nmp.onnx",
+        "backend": "ONNX"
+      },
+      "pitch": {
+        "task": "monophonic_pitch",
+        "cent_tolerance": 50.0,
+        "raw_pitch_accuracy": 0.7082294264339152,
+        "raw_chroma_accuracy": 0.7082294264339152,
+        "overall_accuracy": 0.7551319648093842,
+        "voicing_recall": 0.713216957605985,
+        "voicing_false_alarm": 0.17793594306049823,
+        "voicing_accuracy": 0.7580645161290323,
+        "median_abs_cents_error_both_voiced": 0.0,
+        "mean_abs_cents_error_both_voiced": 5.944055944055944,
+        "n_frames": 682,
+        "n_ref_voiced_frames": 401,
+        "n_ref_unvoiced_frames": 281,
+        "n_est_voiced_frames": 336,
+        "n_both_voiced_frames": 286,
+        "mir_eval": "mir_eval.melody",
+        "definition_note": "Raw pitch accuracy, raw chroma accuracy, overall accuracy, voicing recall, and voicing false alarm are mir_eval.melody. Cents error is computed in this repository on frames where both the reference and the estimate are voiced. mir_eval.melody.voicing_false_alarm returns 0 when the reference has no unvoiced frames; n_ref_unvoiced_frames records that case. mir_eval.melody.raw_pitch_accuracy returns 0 when the reference has no voiced frames.",
+        "status": "ok",
+        "source": "Frame F0 implied by Basic Pitch note events, sampled on the 10 ms grid. This is not a frame-level pitch tracker.",
+        "n_polyphonic_predicted_frames": 111
+      },
+      "estimate_summary": {
+        "method": "basic_pitch",
+        "implementation": null,
+        "n_onsets": null,
+        "n_notes": 11,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": [
+            585,
+            264
+          ],
+          "note": [
+            585,
+            88
+          ],
+          "onset": [
+            585,
+            88
+          ]
+        }
+      },
+      "runtime_s_excluding_model_load": 0.1362404300000435,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 4204471
+    },
+    {
+      "example_id": "B1_block_chords",
+      "method": "autocorrelation",
+      "status": "ok",
+      "condition": "B",
+      "polyphony": "polyphonic_piano",
+      "pitch": {
+        "task": "monophonic_pitch",
+        "status": "not_applicable",
+        "reason": "This example is not monophonic. Autocorrelation, YIN, and pYIN estimate one frequency per frame, so a pitch score here would treat a different task as a failure."
+      },
+      "estimate_summary": {
+        "method": "autocorrelation",
+        "implementation": null,
+        "n_onsets": null,
+        "n_notes": null,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 0.08177435900006458,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 12039105
+    },
+    {
+      "example_id": "B1_block_chords",
+      "method": "yin",
+      "status": "ok",
+      "condition": "B",
+      "polyphony": "polyphonic_piano",
+      "pitch": {
+        "task": "monophonic_pitch",
+        "status": "not_applicable",
+        "reason": "This example is not monophonic. Autocorrelation, YIN, and pYIN estimate one frequency per frame, so a pitch score here would treat a different task as a failure."
+      },
+      "estimate_summary": {
+        "method": "yin",
+        "implementation": null,
+        "n_onsets": null,
+        "n_notes": null,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 0.8059958359999655,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 20268719
+    },
+    {
+      "example_id": "B1_block_chords",
+      "method": "pyin",
+      "status": "ok",
+      "condition": "B",
+      "polyphony": "polyphonic_piano",
+      "pitch": {
+        "task": "monophonic_pitch",
+        "status": "not_applicable",
+        "reason": "This example is not monophonic. Autocorrelation, YIN, and pYIN estimate one frequency per frame, so a pitch score here would treat a different task as a failure."
+      },
+      "estimate_summary": {
+        "method": "pyin",
+        "implementation": "librosa.pyin 0.11.0",
+        "n_onsets": null,
+        "n_notes": null,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 1.4362660430001597,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 55430613
+    },
+    {
+      "example_id": "B1_block_chords",
+      "method": "spectral_flux",
+      "status": "ok",
+      "condition": "B",
+      "polyphony": "polyphonic_piano",
+      "onset": {
+        "task": "onset_detection",
+        "window_s": 0.05,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "n_reference": 4,
+        "n_estimated": 4,
+        "n_matched": 4,
+        "mean_abs_timing_error_s": 0.004988662131519301,
+        "median_abs_timing_error_s": 0.003854875283446746,
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.onset.f_measure",
+        "status": "ok"
+      },
+      "estimate_summary": {
+        "method": "spectral_flux",
+        "implementation": null,
+        "n_onsets": 4,
+        "n_notes": null,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 0.048745250999900236,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 32573375
+    },
+    {
+      "example_id": "B1_block_chords",
+      "method": "nmf",
+      "status": "ok",
+      "condition": "B",
+      "polyphony": "polyphonic_piano",
+      "nmf": {
+        "task": "spectrogram_factorization",
+        "status": "ok",
+        "n_components": 8,
+        "relative_frobenius": 0.1057776457208528,
+        "sklearn_reconstruction_err": 264.69575510293225,
+        "n_iter": 400,
+        "converged": false,
+        "rank_sweep": [
+          {
+            "n_components": 2,
+            "relative_frobenius": 0.36667060730543816,
+            "sklearn_reconstruction_err": 917.5488130156998,
+            "n_iter": 8,
+            "converged": true
+          },
+          {
+            "n_components": 4,
+            "relative_frobenius": 0.16994428507868037,
+            "sklearn_reconstruction_err": 425.265003373594,
+            "n_iter": 25,
+            "converged": true
+          },
+          {
+            "n_components": 8,
+            "relative_frobenius": 0.1057776457208528,
+            "sklearn_reconstruction_err": 264.69575510293225,
+            "n_iter": 400,
+            "converged": false
+          },
+          {
+            "n_components": 16,
+            "relative_frobenius": 0.06411131891263504,
+            "sklearn_reconstruction_err": 160.4308155525474,
+            "n_iter": 400,
+            "converged": false
+          }
+        ],
+        "init": "nndsvda",
+        "solver": "cd",
+        "beta_loss": "frobenius"
+      },
+      "notes": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 12,
+        "n_estimated": 8,
+        "with_offsets": {
+          "precision": 0.125,
+          "recall": 0.08333333333333333,
+          "f1": 0.1,
+          "average_overlap_ratio": 0.7782312925170068
+        },
+        "without_offsets": {
+          "precision": 0.625,
+          "recall": 0.4166666666666667,
+          "f1": 0.5,
+          "average_overlap_ratio": 0.22548752834467112
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 5,
+          "mean_abs_onset_error_s": 0.026303854875283507,
+          "median_abs_onset_error_s": 0.029931972789115645,
+          "mean_abs_offset_error_s": 0.7482086167800454,
+          "median_abs_offset_error_s": 0.8204081632653062
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable",
+        "status": "ok",
+        "decoder": "naive_argmax_bin",
+        "caveat": "Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error."
+      },
+      "estimate_summary": {
+        "method": "nmf",
+        "implementation": null,
+        "n_onsets": null,
+        "n_notes": 8,
+        "decoder": "naive_argmax_bin",
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 0.8860350960001142,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 32573391
+    },
+    {
+      "example_id": "B1_block_chords",
+      "method": "basic_pitch",
+      "status": "ok",
+      "condition": "B",
+      "polyphony": "polyphonic_piano",
+      "notes": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 12,
+        "n_estimated": 19,
+        "with_offsets": {
+          "precision": 0.5263157894736842,
+          "recall": 0.8333333333333334,
+          "f1": 0.6451612903225806,
+          "average_overlap_ratio": 0.9700290175610785
+        },
+        "without_offsets": {
+          "precision": 0.631578947368421,
+          "recall": 1.0,
+          "f1": 0.7741935483870968,
+          "average_overlap_ratio": 0.9420171379364963
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 12,
+          "mean_abs_onset_error_s": 0.009528495842781589,
+          "median_abs_onset_error_s": 0.009939002267573716,
+          "mean_abs_offset_error_s": 0.05714637188208612,
+          "median_abs_offset_error_s": 0.014822902494331047
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable",
+        "status": "ok",
+        "checkpoint": "basic-pitch 0.4.0 icassp_2022 nmp.onnx",
+        "backend": "ONNX"
+      },
+      "pitch": {
+        "task": "monophonic_pitch",
+        "status": "not_applicable",
+        "reason": "Basic Pitch note events were not converted to a single F0 because this example is not monophonic."
+      },
+      "estimate_summary": {
+        "method": "basic_pitch",
+        "implementation": null,
+        "n_onsets": null,
+        "n_notes": 19,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": [
+            567,
+            264
+          ],
+          "note": [
+            567,
+            88
+          ],
+          "onset": [
+            567,
+            88
+          ]
+        }
+      },
+      "runtime_s_excluding_model_load": 0.10394136499985507,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 4115904
+    },
+    {
+      "example_id": "B2_two_voices",
+      "method": "autocorrelation",
+      "status": "ok",
+      "condition": "B",
+      "polyphony": "polyphonic_piano",
+      "pitch": {
+        "task": "monophonic_pitch",
+        "status": "not_applicable",
+        "reason": "This example is not monophonic. Autocorrelation, YIN, and pYIN estimate one frequency per frame, so a pitch score here would treat a different task as a failure."
+      },
+      "estimate_summary": {
+        "method": "autocorrelation",
+        "implementation": null,
+        "n_onsets": null,
+        "n_notes": null,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 0.09968575700008842,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 14054065
+    },
+    {
+      "example_id": "B2_two_voices",
+      "method": "yin",
+      "status": "ok",
+      "condition": "B",
+      "polyphony": "polyphonic_piano",
+      "pitch": {
+        "task": "monophonic_pitch",
+        "status": "not_applicable",
+        "reason": "This example is not monophonic. Autocorrelation, YIN, and pYIN estimate one frequency per frame, so a pitch score here would treat a different task as a failure."
+      },
+      "estimate_summary": {
+        "method": "yin",
+        "implementation": null,
+        "n_onsets": null,
+        "n_notes": null,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 1.0780614289999448,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 22086171
+    },
+    {
+      "example_id": "B2_two_voices",
+      "method": "pyin",
+      "status": "ok",
+      "condition": "B",
+      "polyphony": "polyphonic_piano",
+      "pitch": {
+        "task": "monophonic_pitch",
+        "status": "not_applicable",
+        "reason": "This example is not monophonic. Autocorrelation, YIN, and pYIN estimate one frequency per frame, so a pitch score here would treat a different task as a failure."
+      },
+      "estimate_summary": {
+        "method": "pyin",
+        "implementation": "librosa.pyin 0.11.0",
+        "n_onsets": null,
+        "n_notes": null,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 1.6632601270000578,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 64720957
+    },
+    {
+      "example_id": "B2_two_voices",
+      "method": "spectral_flux",
+      "status": "ok",
+      "condition": "B",
+      "polyphony": "polyphonic_piano",
+      "onset": {
+        "task": "onset_detection",
+        "window_s": 0.05,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "n_reference": 10,
+        "n_estimated": 10,
+        "n_matched": 10,
+        "mean_abs_timing_error_s": 0.0033333333333332936,
+        "median_abs_timing_error_s": 0.0027210884353741638,
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.onset.f_measure",
+        "status": "ok"
+      },
+      "estimate_summary": {
+        "method": "spectral_flux",
+        "implementation": null,
+        "n_onsets": 10,
+        "n_notes": null,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 0.05194184099991617,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 38031911
+    },
+    {
+      "example_id": "B2_two_voices",
+      "method": "nmf",
+      "status": "ok",
+      "condition": "B",
+      "polyphony": "polyphonic_piano",
+      "nmf": {
+        "task": "spectrogram_factorization",
+        "status": "ok",
+        "n_components": 8,
+        "relative_frobenius": 0.1740744732612879,
+        "sklearn_reconstruction_err": 523.8278205741319,
+        "n_iter": 61,
+        "converged": true,
+        "rank_sweep": [],
+        "init": "nndsvda",
+        "solver": "cd",
+        "beta_loss": "frobenius"
+      },
+      "notes": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 15,
+        "n_estimated": 12,
+        "with_offsets": {
+          "precision": 0.4166666666666667,
+          "recall": 0.3333333333333333,
+          "f1": 0.3703703703703704,
+          "average_overlap_ratio": 0.8834904175924851
+        },
+        "without_offsets": {
+          "precision": 0.8333333333333334,
+          "recall": 0.6666666666666666,
+          "f1": 0.7407407407407408,
+          "average_overlap_ratio": 0.700157907208941
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 10,
+          "mean_abs_onset_error_s": 0.012630385487528439,
+          "median_abs_onset_error_s": 0.012585034013605556,
+          "mean_abs_offset_error_s": 0.21206349206349198,
+          "median_abs_offset_error_s": 0.11156462585034
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable",
+        "status": "ok",
+        "decoder": "naive_argmax_bin",
+        "caveat": "Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error."
+      },
+      "estimate_summary": {
+        "method": "nmf",
+        "implementation": null,
+        "n_onsets": null,
+        "n_notes": 12,
+        "decoder": "naive_argmax_bin",
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 0.17871630099989488,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 38031927
+    },
+    {
+      "example_id": "B2_two_voices",
+      "method": "basic_pitch",
+      "status": "ok",
+      "condition": "B",
+      "polyphony": "polyphonic_piano",
+      "notes": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 15,
+        "n_estimated": 19,
+        "with_offsets": {
+          "precision": 0.631578947368421,
+          "recall": 0.8,
+          "f1": 0.7058823529411765,
+          "average_overlap_ratio": 0.9256699694221986
+        },
+        "without_offsets": {
+          "precision": 0.7894736842105263,
+          "recall": 1.0,
+          "f1": 0.8823529411764706,
+          "average_overlap_ratio": 0.8655921777569076
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 15,
+          "mean_abs_onset_error_s": 0.00846258503401363,
+          "median_abs_onset_error_s": 0.00980997732426303,
+          "mean_abs_offset_error_s": 0.10404961451247165,
+          "median_abs_offset_error_s": 0.04566893424036278
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable",
+        "status": "ok",
+        "checkpoint": "basic-pitch 0.4.0 icassp_2022 nmp.onnx",
+        "backend": "ONNX"
+      },
+      "pitch": {
+        "task": "monophonic_pitch",
+        "status": "not_applicable",
+        "reason": "Basic Pitch note events were not converted to a single F0 because this example is not monophonic."
+      },
+      "estimate_summary": {
+        "method": "basic_pitch",
+        "implementation": null,
+        "n_onsets": null,
+        "n_notes": 19,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": [
+            662,
+            264
+          ],
+          "note": [
+            662,
+            88
+          ],
+          "onset": [
+            662,
+            88
+          ]
+        }
+      },
+      "runtime_s_excluding_model_load": 0.12059266500000376,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 4583972
+    },
+    {
+      "example_id": "B3_staggered_chord",
+      "method": "autocorrelation",
+      "status": "ok",
+      "condition": "B",
+      "polyphony": "polyphonic_piano",
+      "pitch": {
+        "task": "monophonic_pitch",
+        "status": "not_applicable",
+        "reason": "This example is not monophonic. Autocorrelation, YIN, and pYIN estimate one frequency per frame, so a pitch score here would treat a different task as a failure."
+      },
+      "estimate_summary": {
+        "method": "autocorrelation",
+        "implementation": null,
+        "n_onsets": null,
+        "n_notes": null,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 0.07768793199988977,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 12237425
+    },
+    {
+      "example_id": "B3_staggered_chord",
+      "method": "yin",
+      "status": "ok",
+      "condition": "B",
+      "polyphony": "polyphonic_piano",
+      "pitch": {
+        "task": "monophonic_pitch",
+        "status": "not_applicable",
+        "reason": "This example is not monophonic. Autocorrelation, YIN, and pYIN estimate one frequency per frame, so a pitch score here would treat a different task as a failure."
+      },
+      "estimate_summary": {
+        "method": "yin",
+        "implementation": null,
+        "n_onsets": null,
+        "n_notes": null,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 0.7647775420000471,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 20445247
+    },
+    {
+      "example_id": "B3_staggered_chord",
+      "method": "pyin",
+      "status": "ok",
+      "condition": "B",
+      "polyphony": "polyphonic_piano",
+      "pitch": {
+        "task": "monophonic_pitch",
+        "status": "not_applicable",
+        "reason": "This example is not monophonic. Autocorrelation, YIN, and pYIN estimate one frequency per frame, so a pitch score here would treat a different task as a failure."
+      },
+      "estimate_summary": {
+        "method": "pyin",
+        "implementation": "librosa.pyin 0.11.0",
+        "n_onsets": null,
+        "n_notes": null,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 1.4752339209999263,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 56349917
+    },
+    {
+      "example_id": "B3_staggered_chord",
+      "method": "spectral_flux",
+      "status": "ok",
+      "condition": "B",
+      "polyphony": "polyphonic_piano",
+      "onset": {
+        "task": "onset_detection",
+        "window_s": 0.05,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "n_reference": 6,
+        "n_estimated": 6,
+        "n_matched": 6,
+        "mean_abs_timing_error_s": 0.004459561602418774,
+        "median_abs_timing_error_s": 0.003854875283446746,
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.onset.f_measure",
+        "status": "ok"
+      },
+      "estimate_summary": {
+        "method": "spectral_flux",
+        "implementation": null,
+        "n_onsets": 6,
+        "n_notes": null,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 0.047101239999847166,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 33114311
+    },
+    {
+      "example_id": "B3_staggered_chord",
+      "method": "nmf",
+      "status": "ok",
+      "condition": "B",
+      "polyphony": "polyphonic_piano",
+      "nmf": {
+        "task": "spectrogram_factorization",
+        "status": "ok",
+        "n_components": 8,
+        "relative_frobenius": 0.1448431240042203,
+        "sklearn_reconstruction_err": 415.1553979298239,
+        "n_iter": 349,
+        "converged": true,
+        "rank_sweep": [],
+        "init": "nndsvda",
+        "solver": "cd",
+        "beta_loss": "frobenius"
+      },
+      "notes": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 6,
+        "n_estimated": 7,
+        "with_offsets": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "average_overlap_ratio": 0.0
+        },
+        "without_offsets": {
+          "precision": 0.5714285714285714,
+          "recall": 0.6666666666666666,
+          "f1": 0.6153846153846153,
+          "average_overlap_ratio": 0.33756613756613757
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 4,
+          "mean_abs_onset_error_s": 0.01434240362811795,
+          "median_abs_onset_error_s": 0.01485260770975061,
+          "mean_abs_offset_error_s": 1.1317460317460317,
+          "median_abs_offset_error_s": 1.2888888888888888
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable",
+        "status": "ok",
+        "decoder": "naive_argmax_bin",
+        "caveat": "Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error."
+      },
+      "estimate_summary": {
+        "method": "nmf",
+        "implementation": null,
+        "n_onsets": null,
+        "n_notes": 7,
+        "decoder": "naive_argmax_bin",
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 0.2640981230001671,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 33114327
+    },
+    {
+      "example_id": "B3_staggered_chord",
+      "method": "basic_pitch",
+      "status": "ok",
+      "condition": "B",
+      "polyphony": "polyphonic_piano",
+      "notes": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 6,
+        "n_estimated": 11,
+        "with_offsets": {
+          "precision": 0.09090909090909091,
+          "recall": 0.16666666666666666,
+          "f1": 0.11764705882352942,
+          "average_overlap_ratio": 0.9803151038497173
+        },
+        "without_offsets": {
+          "precision": 0.5454545454545454,
+          "recall": 1.0,
+          "f1": 0.7058823529411764,
+          "average_overlap_ratio": 0.48985649016757155
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 6,
+          "mean_abs_onset_error_s": 0.009460997732426367,
+          "median_abs_onset_error_s": 0.010453514739229064,
+          "mean_abs_offset_error_s": 0.8725042328042326,
+          "median_abs_offset_error_s": 0.9908319727891156
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable",
+        "status": "ok",
+        "checkpoint": "basic-pitch 0.4.0 icassp_2022 nmp.onnx",
+        "backend": "ONNX"
+      },
+      "pitch": {
+        "task": "monophonic_pitch",
+        "status": "not_applicable",
+        "reason": "Basic Pitch note events were not converted to a single F0 because this example is not monophonic."
+      },
+      "estimate_summary": {
+        "method": "basic_pitch",
+        "implementation": null,
+        "n_onsets": null,
+        "n_notes": 11,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": [
+            576,
+            264
+          ],
+          "note": [
+            576,
+            88
+          ],
+          "onset": [
+            576,
+            88
+          ]
+        }
+      },
+      "runtime_s_excluding_model_load": 0.11639571799992154,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 4160262
+    },
+    {
+      "example_id": "C1_piano_bass",
+      "method": "autocorrelation",
+      "status": "ok",
+      "condition": "C",
+      "polyphony": "multi_instrument",
+      "pitch": {
+        "task": "monophonic_pitch",
+        "status": "not_applicable",
+        "reason": "This example is not monophonic. Autocorrelation, YIN, and pYIN estimate one frequency per frame, so a pitch score here would treat a different task as a failure."
+      },
+      "estimate_summary": {
+        "method": "autocorrelation",
+        "implementation": null,
+        "n_onsets": null,
+        "n_notes": null,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 0.08329296500005512,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 12402433
+    },
+    {
+      "example_id": "C1_piano_bass",
+      "method": "yin",
+      "status": "ok",
+      "condition": "C",
+      "polyphony": "multi_instrument",
+      "pitch": {
+        "task": "monophonic_pitch",
+        "status": "not_applicable",
+        "reason": "This example is not monophonic. Autocorrelation, YIN, and pYIN estimate one frequency per frame, so a pitch score here would treat a different task as a failure."
+      },
+      "estimate_summary": {
+        "method": "yin",
+        "implementation": null,
+        "n_onsets": null,
+        "n_notes": null,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 0.7970311819999552,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 20589561
+    },
+    {
+      "example_id": "C1_piano_bass",
+      "method": "pyin",
+      "status": "ok",
+      "condition": "C",
+      "polyphony": "multi_instrument",
+      "pitch": {
+        "task": "monophonic_pitch",
+        "status": "not_applicable",
+        "reason": "This example is not monophonic. Autocorrelation, YIN, and pYIN estimate one frequency per frame, so a pitch score here would treat a different task as a failure."
+      },
+      "estimate_summary": {
+        "method": "pyin",
+        "implementation": "librosa.pyin 0.11.0",
+        "n_onsets": null,
+        "n_notes": null,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 1.4778276520000873,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 57104821
+    },
+    {
+      "example_id": "C1_piano_bass",
+      "method": "spectral_flux",
+      "status": "ok",
+      "condition": "C",
+      "polyphony": "multi_instrument",
+      "onset": {
+        "task": "onset_detection",
+        "window_s": 0.05,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "n_reference": 8,
+        "n_estimated": 8,
+        "n_matched": 8,
+        "mean_abs_timing_error_s": 0.004138321995464815,
+        "median_abs_timing_error_s": 0.0032879818594103716,
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.onset.f_measure",
+        "status": "ok"
+      },
+      "estimate_summary": {
+        "method": "spectral_flux",
+        "implementation": null,
+        "n_onsets": 8,
+        "n_notes": null,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 0.0451512790000379,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 33556895
+    },
+    {
+      "example_id": "C1_piano_bass",
+      "method": "nmf",
+      "status": "ok",
+      "condition": "C",
+      "polyphony": "multi_instrument",
+      "nmf": {
+        "task": "spectrogram_factorization",
+        "status": "ok",
+        "n_components": 8,
+        "relative_frobenius": 0.13752233390882684,
+        "sklearn_reconstruction_err": 412.21027890958,
+        "n_iter": 258,
+        "converged": true,
+        "rank_sweep": [],
+        "init": "nndsvda",
+        "solver": "cd",
+        "beta_loss": "frobenius"
+      },
+      "notes": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 12,
+        "n_estimated": 10,
+        "with_offsets": {
+          "precision": 0.3,
+          "recall": 0.25,
+          "f1": 0.2727272727272727,
+          "average_overlap_ratio": 0.917582399863636
+        },
+        "without_offsets": {
+          "precision": 0.7,
+          "recall": 0.5833333333333334,
+          "f1": 0.6363636363636365,
+          "average_overlap_ratio": 0.6284293861417527
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 7,
+          "mean_abs_onset_error_s": 0.017654680919987058,
+          "median_abs_onset_error_s": 0.01655328798185951,
+          "mean_abs_offset_error_s": 0.30207321023647554,
+          "median_abs_offset_error_s": 0.23287981859410434
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable",
+        "status": "ok",
+        "decoder": "naive_argmax_bin",
+        "caveat": "Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error."
+      },
+      "estimate_summary": {
+        "method": "nmf",
+        "implementation": null,
+        "n_onsets": null,
+        "n_notes": 10,
+        "decoder": "naive_argmax_bin",
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 0.1893937760000881,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 33556911
+    },
+    {
+      "example_id": "C1_piano_bass",
+      "method": "basic_pitch",
+      "status": "ok",
+      "condition": "C",
+      "polyphony": "multi_instrument",
+      "notes": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 12,
+        "n_estimated": 15,
+        "with_offsets": {
+          "precision": 0.7333333333333333,
+          "recall": 0.9166666666666666,
+          "f1": 0.8148148148148148,
+          "average_overlap_ratio": 0.9487601425004123
+        },
+        "without_offsets": {
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.888888888888889,
+          "average_overlap_ratio": 0.9157523529041464
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 12,
+          "mean_abs_onset_error_s": 0.006747467876039373,
+          "median_abs_onset_error_s": 0.0029564625850342363,
+          "mean_abs_offset_error_s": 0.058999395313681,
+          "median_abs_offset_error_s": 0.024505442176870895
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable",
+        "status": "ok",
+        "checkpoint": "basic-pitch 0.4.0 icassp_2022 nmp.onnx",
+        "backend": "ONNX"
+      },
+      "pitch": {
+        "task": "monophonic_pitch",
+        "status": "not_applicable",
+        "reason": "Basic Pitch note events were not converted to a single F0 because this example is not monophonic."
+      },
+      "estimate_summary": {
+        "method": "basic_pitch",
+        "implementation": null,
+        "n_onsets": null,
+        "n_notes": 15,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": [
+            585,
+            264
+          ],
+          "note": [
+            585,
+            88
+          ],
+          "onset": [
+            585,
+            88
+          ]
+        }
+      },
+      "runtime_s_excluding_model_load": 0.11417771500009621,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 4204308
+    },
+    {
+      "example_id": "C2_flute_piano",
+      "method": "autocorrelation",
+      "status": "ok",
+      "condition": "C",
+      "polyphony": "multi_instrument",
+      "pitch": {
+        "task": "monophonic_pitch",
+        "status": "not_applicable",
+        "reason": "This example is not monophonic. Autocorrelation, YIN, and pYIN estimate one frequency per frame, so a pitch score here would treat a different task as a failure."
+      },
+      "estimate_summary": {
+        "method": "autocorrelation",
+        "implementation": null,
+        "n_onsets": null,
+        "n_notes": null,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 0.14831879500002287,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 19139633
+    },
+    {
+      "example_id": "C2_flute_piano",
+      "method": "yin",
+      "status": "ok",
+      "condition": "C",
+      "polyphony": "multi_instrument",
+      "pitch": {
+        "task": "monophonic_pitch",
+        "status": "not_applicable",
+        "reason": "This example is not monophonic. Autocorrelation, YIN, and pYIN estimate one frequency per frame, so a pitch score here would treat a different task as a failure."
+      },
+      "estimate_summary": {
+        "method": "yin",
+        "implementation": null,
+        "n_onsets": null,
+        "n_notes": null,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 1.4956838929999776,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 26681401
+    },
+    {
+      "example_id": "C2_flute_piano",
+      "method": "pyin",
+      "status": "ok",
+      "condition": "C",
+      "polyphony": "multi_instrument",
+      "pitch": {
+        "task": "monophonic_pitch",
+        "status": "not_applicable",
+        "reason": "This example is not monophonic. Autocorrelation, YIN, and pYIN estimate one frequency per frame, so a pitch score here would treat a different task as a failure."
+      },
+      "estimate_summary": {
+        "method": "pyin",
+        "implementation": "librosa.pyin 0.11.0",
+        "n_onsets": null,
+        "n_notes": null,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 2.244314820999989,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 88158845
+    },
+    {
+      "example_id": "C2_flute_piano",
+      "method": "spectral_flux",
+      "status": "ok",
+      "condition": "C",
+      "polyphony": "multi_instrument",
+      "onset": {
+        "task": "onset_detection",
+        "window_s": 0.05,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4,
+        "n_reference": 16,
+        "n_estimated": 4,
+        "n_matched": 4,
+        "mean_abs_timing_error_s": 0.004988662131519218,
+        "median_abs_timing_error_s": 0.0045351473922903285,
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.onset.f_measure",
+        "status": "ok"
+      },
+      "estimate_summary": {
+        "method": "spectral_flux",
+        "implementation": null,
+        "n_onsets": 4,
+        "n_notes": null,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 0.0811279460001515,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 51801191
+    },
+    {
+      "example_id": "C2_flute_piano",
+      "method": "nmf",
+      "status": "ok",
+      "condition": "C",
+      "polyphony": "multi_instrument",
+      "nmf": {
+        "task": "spectrogram_factorization",
+        "status": "ok",
+        "n_components": 8,
+        "relative_frobenius": 0.2588671294230211,
+        "sklearn_reconstruction_err": 1548.092203175934,
+        "n_iter": 20,
+        "converged": true,
+        "rank_sweep": [],
+        "init": "nndsvda",
+        "solver": "cd",
+        "beta_loss": "frobenius"
+      },
+      "notes": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 28,
+        "n_estimated": 16,
+        "with_offsets": {
+          "precision": 0.375,
+          "recall": 0.21428571428571427,
+          "f1": 0.2727272727272727,
+          "average_overlap_ratio": 0.8668431583969455
+        },
+        "without_offsets": {
+          "precision": 0.375,
+          "recall": 0.21428571428571427,
+          "f1": 0.2727272727272727,
+          "average_overlap_ratio": 0.7589523388989831
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 6,
+          "mean_abs_onset_error_s": 0.037755102040816335,
+          "median_abs_onset_error_s": 0.039342403628117924,
+          "mean_abs_offset_error_s": 0.2770219198790628,
+          "median_abs_offset_error_s": 0.03752834467120203
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable",
+        "status": "ok",
+        "decoder": "naive_argmax_bin",
+        "caveat": "Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error."
+      },
+      "estimate_summary": {
+        "method": "nmf",
+        "implementation": null,
+        "n_onsets": null,
+        "n_notes": 16,
+        "decoder": "naive_argmax_bin",
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 0.08141780399978416,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 51801207
+    },
+    {
+      "example_id": "C2_flute_piano",
+      "method": "basic_pitch",
+      "status": "ok",
+      "condition": "C",
+      "polyphony": "multi_instrument",
+      "notes": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 28,
+        "n_estimated": 38,
+        "with_offsets": {
+          "precision": 0.39473684210526316,
+          "recall": 0.5357142857142857,
+          "f1": 0.45454545454545453,
+          "average_overlap_ratio": 0.8757513291816331
+        },
+        "without_offsets": {
+          "precision": 0.5789473684210527,
+          "recall": 0.7857142857142857,
+          "f1": 0.6666666666666667,
+          "average_overlap_ratio": 0.7929814292298073
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 22,
+          "mean_abs_onset_error_s": 0.010124036281179243,
+          "median_abs_onset_error_s": 0.007624489795918343,
+          "mean_abs_offset_error_s": 0.2502649350649351,
+          "median_abs_offset_error_s": 0.09534285714285706
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable",
+        "status": "ok",
+        "checkpoint": "basic-pitch 0.4.0 icassp_2022 nmp.onnx",
+        "backend": "ONNX"
+      },
+      "pitch": {
+        "task": "monophonic_pitch",
+        "status": "not_applicable",
+        "reason": "Basic Pitch note events were not converted to a single F0 because this example is not monophonic."
+      },
+      "estimate_summary": {
+        "method": "basic_pitch",
+        "implementation": null,
+        "n_onsets": null,
+        "n_notes": 38,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": [
+            903,
+            264
+          ],
+          "note": [
+            903,
+            88
+          ],
+          "onset": [
+            903,
+            88
+          ]
+        }
+      },
+      "runtime_s_excluding_model_load": 0.15181364499994743,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 6271940
+    },
+    {
+      "example_id": "A1_scale_piano__snr20db",
+      "method": "autocorrelation",
+      "status": "ok",
+      "condition": "D",
+      "polyphony": "monophonic",
+      "pitch": {
+        "task": "monophonic_pitch",
+        "cent_tolerance": 50.0,
+        "raw_pitch_accuracy": 0.9773936170212766,
+        "raw_chroma_accuracy": 0.9800531914893617,
+        "overall_accuracy": 0.9661508704061895,
+        "voicing_recall": 1.0,
+        "voicing_false_alarm": 0.06382978723404255,
+        "voicing_accuracy": 0.9825918762088974,
+        "median_abs_cents_error_both_voiced": 21.328124197384344,
+        "mean_abs_cents_error_both_voiced": 30.17136575520441,
+        "n_frames": 1034,
+        "n_ref_voiced_frames": 752,
+        "n_ref_unvoiced_frames": 282,
+        "n_est_voiced_frames": 770,
+        "n_both_voiced_frames": 752,
+        "mir_eval": "mir_eval.melody",
+        "definition_note": "Raw pitch accuracy, raw chroma accuracy, overall accuracy, voicing recall, and voicing false alarm are mir_eval.melody. Cents error is computed in this repository on frames where both the reference and the estimate are voiced. mir_eval.melody.voicing_false_alarm returns 0 when the reference has no unvoiced frames; n_ref_unvoiced_frames records that case. mir_eval.melody.raw_pitch_accuracy returns 0 when the reference has no voiced frames.",
+        "status": "ok"
+      },
+      "estimate_summary": {
+        "method": "autocorrelation",
+        "implementation": null,
+        "n_onsets": null,
+        "n_notes": null,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 0.16843671500009805,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 18793217
+    },
+    {
+      "example_id": "A1_scale_piano__snr20db",
+      "method": "yin",
+      "status": "ok",
+      "condition": "D",
+      "polyphony": "monophonic",
+      "pitch": {
+        "task": "monophonic_pitch",
+        "cent_tolerance": 50.0,
+        "raw_pitch_accuracy": 0.7393617021276596,
+        "raw_chroma_accuracy": 0.7393617021276596,
+        "overall_accuracy": 0.8017408123791102,
+        "voicing_recall": 0.7393617021276596,
+        "voicing_false_alarm": 0.031914893617021274,
+        "voicing_accuracy": 0.8017408123791102,
+        "median_abs_cents_error_both_voiced": 18.661822132293786,
+        "mean_abs_cents_error_both_voiced": 19.25110614113632,
+        "n_frames": 1034,
+        "n_ref_voiced_frames": 752,
+        "n_ref_unvoiced_frames": 282,
+        "n_est_voiced_frames": 565,
+        "n_both_voiced_frames": 556,
+        "mir_eval": "mir_eval.melody",
+        "definition_note": "Raw pitch accuracy, raw chroma accuracy, overall accuracy, voicing recall, and voicing false alarm are mir_eval.melody. Cents error is computed in this repository on frames where both the reference and the estimate are voiced. mir_eval.melody.voicing_false_alarm returns 0 when the reference has no unvoiced frames; n_ref_unvoiced_frames records that case. mir_eval.melody.raw_pitch_accuracy returns 0 when the reference has no voiced frames.",
+        "status": "ok"
+      },
+      "estimate_summary": {
+        "method": "yin",
+        "implementation": null,
+        "n_onsets": null,
+        "n_notes": null,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 1.9388404030000856,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 26365583
+    },
+    {
+      "example_id": "A1_scale_piano__snr20db",
+      "method": "pyin",
+      "status": "ok",
+      "condition": "D",
+      "polyphony": "monophonic",
+      "pitch": {
+        "task": "monophonic_pitch",
+        "cent_tolerance": 50.0,
+        "raw_pitch_accuracy": 0.9547872340425532,
+        "raw_chroma_accuracy": 0.9547872340425532,
+        "overall_accuracy": 0.9468085106382979,
+        "voicing_recall": 1.0,
+        "voicing_false_alarm": 0.07446808510638298,
+        "voicing_accuracy": 0.9796905222437138,
+        "median_abs_cents_error_both_voiced": 19.209719404554384,
+        "mean_abs_cents_error_both_voiced": 27.417377010005296,
+        "n_frames": 1034,
+        "n_ref_voiced_frames": 752,
+        "n_ref_unvoiced_frames": 282,
+        "n_est_voiced_frames": 773,
+        "n_both_voiced_frames": 752,
+        "mir_eval": "mir_eval.melody",
+        "definition_note": "Raw pitch accuracy, raw chroma accuracy, overall accuracy, voicing recall, and voicing false alarm are mir_eval.melody. Cents error is computed in this repository on frames where both the reference and the estimate are voiced. mir_eval.melody.voicing_false_alarm returns 0 when the reference has no unvoiced frames; n_ref_unvoiced_frames records that case. mir_eval.melody.raw_pitch_accuracy returns 0 when the reference has no voiced frames.",
+        "status": "ok"
+      },
+      "estimate_summary": {
+        "method": "pyin",
+        "implementation": "librosa.pyin 0.11.0",
+        "n_onsets": null,
+        "n_notes": null,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 2.300968971999964,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 86567093
+    },
+    {
+      "example_id": "A1_scale_piano__snr20db",
+      "method": "spectral_flux",
+      "status": "ok",
+      "condition": "D",
+      "polyphony": "monophonic",
+      "onset": {
+        "task": "onset_detection",
+        "window_s": 0.05,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "n_reference": 15,
+        "n_estimated": 15,
+        "n_matched": 15,
+        "mean_abs_timing_error_s": 0.0034315948601662243,
+        "median_abs_timing_error_s": 0.0031746031746031633,
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.onset.f_measure",
+        "status": "ok"
+      },
+      "estimate_summary": {
+        "method": "spectral_flux",
+        "implementation": null,
+        "n_onsets": 15,
+        "n_notes": null,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 0.0772334129999308,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 50866847
+    },
+    {
+      "example_id": "A1_scale_piano__snr20db",
+      "method": "nmf",
+      "status": "ok",
+      "condition": "D",
+      "polyphony": "monophonic",
+      "nmf": {
+        "task": "spectrogram_factorization",
+        "status": "ok",
+        "n_components": 8,
+        "relative_frobenius": 0.19062513455931146,
+        "sklearn_reconstruction_err": 762.1448326236616,
+        "n_iter": 26,
+        "converged": true,
+        "rank_sweep": [],
+        "init": "nndsvda",
+        "solver": "cd",
+        "beta_loss": "frobenius"
+      },
+      "notes": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 15,
+        "n_estimated": 15,
+        "with_offsets": {
+          "precision": 0.5333333333333333,
+          "recall": 0.5333333333333333,
+          "f1": 0.5333333333333333,
+          "average_overlap_ratio": 0.9079834361317018
+        },
+        "without_offsets": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "average_overlap_ratio": 0.7303651644251918
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 15,
+          "mean_abs_onset_error_s": 0.013348450491307654,
+          "median_abs_onset_error_s": 0.014058956916099596,
+          "mean_abs_offset_error_s": 0.12196523053665918,
+          "median_abs_offset_error_s": 0.06666666666666687
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable",
+        "status": "ok",
+        "decoder": "naive_argmax_bin",
+        "caveat": "Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error."
+      },
+      "estimate_summary": {
+        "method": "nmf",
+        "implementation": null,
+        "n_onsets": null,
+        "n_notes": 15,
+        "decoder": "naive_argmax_bin",
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 0.08132710499990026,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 50866863
+    },
+    {
+      "example_id": "A1_scale_piano__snr20db",
+      "method": "basic_pitch",
+      "status": "ok",
+      "condition": "D",
+      "polyphony": "monophonic",
+      "notes": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 15,
+        "n_estimated": 16,
+        "with_offsets": {
+          "precision": 0.875,
+          "recall": 0.9333333333333333,
+          "f1": 0.9032258064516129,
+          "average_overlap_ratio": 0.9210950360611003
+        },
+        "without_offsets": {
+          "precision": 0.9375,
+          "recall": 1.0,
+          "f1": 0.967741935483871,
+          "average_overlap_ratio": 0.9092389873954932
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 15,
+          "mean_abs_onset_error_s": 0.009033801965230603,
+          "median_abs_onset_error_s": 0.008268027210884377,
+          "mean_abs_offset_error_s": 0.043163537414965945,
+          "median_abs_offset_error_s": 0.04129795918367307
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable",
+        "status": "ok",
+        "checkpoint": "basic-pitch 0.4.0 icassp_2022 nmp.onnx",
+        "backend": "ONNX"
+      },
+      "pitch": {
+        "task": "monophonic_pitch",
+        "cent_tolerance": 50.0,
+        "raw_pitch_accuracy": 0.9281914893617021,
+        "raw_chroma_accuracy": 0.9281914893617021,
+        "overall_accuracy": 0.9177949709864603,
+        "voicing_recall": 0.9375,
+        "voicing_false_alarm": 0.1099290780141844,
+        "voicing_accuracy": 0.9245647969052224,
+        "median_abs_cents_error_both_voiced": 0.0,
+        "mean_abs_cents_error_both_voiced": 1.7021276595744677,
+        "n_frames": 1034,
+        "n_ref_voiced_frames": 752,
+        "n_ref_unvoiced_frames": 282,
+        "n_est_voiced_frames": 736,
+        "n_both_voiced_frames": 705,
+        "mir_eval": "mir_eval.melody",
+        "definition_note": "Raw pitch accuracy, raw chroma accuracy, overall accuracy, voicing recall, and voicing false alarm are mir_eval.melody. Cents error is computed in this repository on frames where both the reference and the estimate are voiced. mir_eval.melody.voicing_false_alarm returns 0 when the reference has no unvoiced frames; n_ref_unvoiced_frames records that case. mir_eval.melody.raw_pitch_accuracy returns 0 when the reference has no voiced frames.",
+        "status": "ok",
+        "source": "Frame F0 implied by Basic Pitch note events, sampled on the 10 ms grid. This is not a frame-level pitch tracker.",
+        "n_polyphonic_predicted_frames": 44
+      },
+      "estimate_summary": {
+        "method": "basic_pitch",
+        "implementation": null,
+        "n_onsets": null,
+        "n_notes": 16,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": [
+            886,
+            264
+          ],
+          "note": [
+            886,
+            88
+          ],
+          "onset": [
+            886,
+            88
+          ]
+        }
+      },
+      "runtime_s_excluding_model_load": 0.13606500599985338,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 6188206
+    },
+    {
+      "example_id": "A1_scale_piano__snr10db",
+      "method": "autocorrelation",
+      "status": "ok",
+      "condition": "D",
+      "polyphony": "monophonic",
+      "pitch": {
+        "task": "monophonic_pitch",
+        "cent_tolerance": 50.0,
+        "raw_pitch_accuracy": 0.9574468085106383,
+        "raw_chroma_accuracy": 0.9720744680851063,
+        "overall_accuracy": 0.960348162475822,
+        "voicing_recall": 0.9933510638297872,
+        "voicing_false_alarm": 0.031914893617021274,
+        "voicing_accuracy": 0.9864603481624759,
+        "median_abs_cents_error_both_voiced": 19.973947656499657,
+        "mean_abs_cents_error_both_voiced": 55.55748727777734,
+        "n_frames": 1034,
+        "n_ref_voiced_frames": 752,
+        "n_ref_unvoiced_frames": 282,
+        "n_est_voiced_frames": 756,
+        "n_both_voiced_frames": 747,
+        "mir_eval": "mir_eval.melody",
+        "definition_note": "Raw pitch accuracy, raw chroma accuracy, overall accuracy, voicing recall, and voicing false alarm are mir_eval.melody. Cents error is computed in this repository on frames where both the reference and the estimate are voiced. mir_eval.melody.voicing_false_alarm returns 0 when the reference has no unvoiced frames; n_ref_unvoiced_frames records that case. mir_eval.melody.raw_pitch_accuracy returns 0 when the reference has no voiced frames.",
+        "status": "ok"
+      },
+      "estimate_summary": {
+        "method": "autocorrelation",
+        "implementation": null,
+        "n_onsets": null,
+        "n_notes": null,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 0.16783014499992532,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 18793217
+    },
+    {
+      "example_id": "A1_scale_piano__snr10db",
+      "method": "yin",
+      "status": "ok",
+      "condition": "D",
+      "polyphony": "monophonic",
+      "pitch": {
+        "task": "monophonic_pitch",
+        "cent_tolerance": 50.0,
+        "raw_pitch_accuracy": 0.42021276595744683,
+        "raw_chroma_accuracy": 0.42021276595744683,
+        "overall_accuracy": 0.5783365570599613,
+        "voicing_recall": 0.42021276595744683,
+        "voicing_false_alarm": 0.0,
+        "voicing_accuracy": 0.5783365570599613,
+        "median_abs_cents_error_both_voiced": 14.60673036508099,
+        "mean_abs_cents_error_both_voiced": 14.296663118568127,
+        "n_frames": 1034,
+        "n_ref_voiced_frames": 752,
+        "n_ref_unvoiced_frames": 282,
+        "n_est_voiced_frames": 316,
+        "n_both_voiced_frames": 316,
+        "mir_eval": "mir_eval.melody",
+        "definition_note": "Raw pitch accuracy, raw chroma accuracy, overall accuracy, voicing recall, and voicing false alarm are mir_eval.melody. Cents error is computed in this repository on frames where both the reference and the estimate are voiced. mir_eval.melody.voicing_false_alarm returns 0 when the reference has no unvoiced frames; n_ref_unvoiced_frames records that case. mir_eval.melody.raw_pitch_accuracy returns 0 when the reference has no voiced frames.",
+        "status": "ok"
+      },
+      "estimate_summary": {
+        "method": "yin",
+        "implementation": null,
+        "n_onsets": null,
+        "n_notes": null,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 1.801347597999893,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 26364825
+    },
+    {
+      "example_id": "A1_scale_piano__snr10db",
+      "method": "pyin",
+      "status": "ok",
+      "condition": "D",
+      "polyphony": "monophonic",
+      "pitch": {
+        "task": "monophonic_pitch",
+        "cent_tolerance": 50.0,
+        "raw_pitch_accuracy": 0.9348404255319149,
+        "raw_chroma_accuracy": 0.9348404255319149,
+        "overall_accuracy": 0.9042553191489362,
+        "voicing_recall": 0.9813829787234043,
+        "voicing_false_alarm": 0.1773049645390071,
+        "voicing_accuracy": 0.9381044487427466,
+        "median_abs_cents_error_both_voiced": 19.209719404554384,
+        "mean_abs_cents_error_both_voiced": 28.608571582589875,
+        "n_frames": 1034,
+        "n_ref_voiced_frames": 752,
+        "n_ref_unvoiced_frames": 282,
+        "n_est_voiced_frames": 788,
+        "n_both_voiced_frames": 738,
+        "mir_eval": "mir_eval.melody",
+        "definition_note": "Raw pitch accuracy, raw chroma accuracy, overall accuracy, voicing recall, and voicing false alarm are mir_eval.melody. Cents error is computed in this repository on frames where both the reference and the estimate are voiced. mir_eval.melody.voicing_false_alarm returns 0 when the reference has no unvoiced frames; n_ref_unvoiced_frames records that case. mir_eval.melody.raw_pitch_accuracy returns 0 when the reference has no voiced frames.",
+        "status": "ok"
+      },
+      "estimate_summary": {
+        "method": "pyin",
+        "implementation": "librosa.pyin 0.11.0",
+        "n_onsets": null,
+        "n_notes": null,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 2.2823570319999362,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 86567093
+    },
+    {
+      "example_id": "A1_scale_piano__snr10db",
+      "method": "spectral_flux",
+      "status": "ok",
+      "condition": "D",
+      "polyphony": "monophonic",
+      "onset": {
+        "task": "onset_detection",
+        "window_s": 0.05,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "n_reference": 15,
+        "n_estimated": 15,
+        "n_matched": 15,
+        "mean_abs_timing_error_s": 0.0032199546485260134,
+        "median_abs_timing_error_s": 0.0031746031746031633,
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.onset.f_measure",
+        "status": "ok"
+      },
+      "estimate_summary": {
+        "method": "spectral_flux",
+        "implementation": null,
+        "n_onsets": 15,
+        "n_notes": null,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 0.07981617700011157,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 50866847
+    },
+    {
+      "example_id": "A1_scale_piano__snr10db",
+      "method": "nmf",
+      "status": "ok",
+      "condition": "D",
+      "polyphony": "monophonic",
+      "nmf": {
+        "task": "spectrogram_factorization",
+        "status": "ok",
+        "n_components": 8,
+        "relative_frobenius": 0.2401013030965238,
+        "sklearn_reconstruction_err": 1002.2144865067673,
+        "n_iter": 41,
+        "converged": true,
+        "rank_sweep": [],
+        "init": "nndsvda",
+        "solver": "cd",
+        "beta_loss": "frobenius"
+      },
+      "notes": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 15,
+        "n_estimated": 15,
+        "with_offsets": {
+          "precision": 0.5333333333333333,
+          "recall": 0.5333333333333333,
+          "f1": 0.5333333333333333,
+          "average_overlap_ratio": 0.9052223518468643
+        },
+        "without_offsets": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "average_overlap_ratio": 0.74219568515733
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 15,
+          "mean_abs_onset_error_s": 0.013348450491307654,
+          "median_abs_onset_error_s": 0.014058956916099596,
+          "mean_abs_offset_error_s": 0.11597883597883599,
+          "median_abs_offset_error_s": 0.0811791383219953
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable",
+        "status": "ok",
+        "decoder": "naive_argmax_bin",
+        "caveat": "Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error."
+      },
+      "estimate_summary": {
+        "method": "nmf",
+        "implementation": null,
+        "n_onsets": null,
+        "n_notes": 15,
+        "decoder": "naive_argmax_bin",
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 0.25817745199992714,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 50866863
+    },
+    {
+      "example_id": "A1_scale_piano__snr10db",
+      "method": "basic_pitch",
+      "status": "ok",
+      "condition": "D",
+      "polyphony": "monophonic",
+      "notes": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 15,
+        "n_estimated": 15,
+        "with_offsets": {
+          "precision": 0.9333333333333333,
+          "recall": 0.9333333333333333,
+          "f1": 0.9333333333333333,
+          "average_overlap_ratio": 0.928942493682167
+        },
+        "without_offsets": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "average_overlap_ratio": 0.9202747692715412
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 15,
+          "mean_abs_onset_error_s": 0.005814996220710621,
+          "median_abs_onset_error_s": 0.004668027210884773,
+          "mean_abs_offset_error_s": 0.037600332577475436,
+          "median_abs_offset_error_s": 0.03225895691609981
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable",
+        "status": "ok",
+        "checkpoint": "basic-pitch 0.4.0 icassp_2022 nmp.onnx",
+        "backend": "ONNX"
+      },
+      "pitch": {
+        "task": "monophonic_pitch",
+        "cent_tolerance": 50.0,
+        "raw_pitch_accuracy": 0.9375,
+        "raw_chroma_accuracy": 0.9375,
+        "overall_accuracy": 0.9429400386847195,
+        "voicing_recall": 0.9428191489361702,
+        "voicing_false_alarm": 0.0425531914893617,
+        "voicing_accuracy": 0.9468085106382979,
+        "median_abs_cents_error_both_voiced": 0.0,
+        "mean_abs_cents_error_both_voiced": 1.1283497884344142,
+        "n_frames": 1034,
+        "n_ref_voiced_frames": 752,
+        "n_ref_unvoiced_frames": 282,
+        "n_est_voiced_frames": 721,
+        "n_both_voiced_frames": 709,
+        "mir_eval": "mir_eval.melody",
+        "definition_note": "Raw pitch accuracy, raw chroma accuracy, overall accuracy, voicing recall, and voicing false alarm are mir_eval.melody. Cents error is computed in this repository on frames where both the reference and the estimate are voiced. mir_eval.melody.voicing_false_alarm returns 0 when the reference has no unvoiced frames; n_ref_unvoiced_frames records that case. mir_eval.melody.raw_pitch_accuracy returns 0 when the reference has no voiced frames.",
+        "status": "ok",
+        "source": "Frame F0 implied by Basic Pitch note events, sampled on the 10 ms grid. This is not a frame-level pitch tracker.",
+        "n_polyphonic_predicted_frames": 24
+      },
+      "estimate_summary": {
+        "method": "basic_pitch",
+        "implementation": null,
+        "n_onsets": null,
+        "n_notes": 15,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": [
+            886,
+            264
+          ],
+          "note": [
+            886,
+            88
+          ],
+          "onset": [
+            886,
+            88
+          ]
+        }
+      },
+      "runtime_s_excluding_model_load": 0.12866712100003497,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 6187858
+    },
+    {
+      "example_id": "A1_scale_piano__snr00db",
+      "method": "autocorrelation",
+      "status": "ok",
+      "condition": "D",
+      "polyphony": "monophonic",
+      "pitch": {
+        "task": "monophonic_pitch",
+        "cent_tolerance": 50.0,
+        "raw_pitch_accuracy": 0.5372340425531915,
+        "raw_chroma_accuracy": 0.589095744680851,
+        "overall_accuracy": 0.6624758220502901,
+        "voicing_recall": 0.6050531914893617,
+        "voicing_false_alarm": 0.0035460992907801418,
+        "voicing_accuracy": 0.7117988394584139,
+        "median_abs_cents_error_both_voiced": 22.777219059183178,
+        "mean_abs_cents_error_both_voiced": 134.37057098393853,
+        "n_frames": 1034,
+        "n_ref_voiced_frames": 752,
+        "n_ref_unvoiced_frames": 282,
+        "n_est_voiced_frames": 456,
+        "n_both_voiced_frames": 455,
+        "mir_eval": "mir_eval.melody",
+        "definition_note": "Raw pitch accuracy, raw chroma accuracy, overall accuracy, voicing recall, and voicing false alarm are mir_eval.melody. Cents error is computed in this repository on frames where both the reference and the estimate are voiced. mir_eval.melody.voicing_false_alarm returns 0 when the reference has no unvoiced frames; n_ref_unvoiced_frames records that case. mir_eval.melody.raw_pitch_accuracy returns 0 when the reference has no voiced frames.",
+        "status": "ok"
+      },
+      "estimate_summary": {
+        "method": "autocorrelation",
+        "implementation": null,
+        "n_onsets": null,
+        "n_notes": null,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 0.16688088099999732,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 18793217
+    },
+    {
+      "example_id": "A1_scale_piano__snr00db",
+      "method": "yin",
+      "status": "ok",
+      "condition": "D",
+      "polyphony": "monophonic",
+      "pitch": {
+        "task": "monophonic_pitch",
+        "cent_tolerance": 50.0,
+        "raw_pitch_accuracy": 0.0,
+        "raw_chroma_accuracy": 0.0,
+        "overall_accuracy": 0.2727272727272727,
+        "voicing_recall": 0.0,
+        "voicing_false_alarm": 0.0,
+        "voicing_accuracy": 0.2727272727272727,
+        "median_abs_cents_error_both_voiced": null,
+        "mean_abs_cents_error_both_voiced": null,
+        "n_frames": 1034,
+        "n_ref_voiced_frames": 752,
+        "n_ref_unvoiced_frames": 282,
+        "n_est_voiced_frames": 0,
+        "n_both_voiced_frames": 0,
+        "mir_eval": "mir_eval.melody",
+        "definition_note": "Raw pitch accuracy, raw chroma accuracy, overall accuracy, voicing recall, and voicing false alarm are mir_eval.melody. Cents error is computed in this repository on frames where both the reference and the estimate are voiced. mir_eval.melody.voicing_false_alarm returns 0 when the reference has no unvoiced frames; n_ref_unvoiced_frames records that case. mir_eval.melody.raw_pitch_accuracy returns 0 when the reference has no voiced frames.",
+        "status": "ok"
+      },
+      "estimate_summary": {
+        "method": "yin",
+        "implementation": null,
+        "n_onsets": null,
+        "n_notes": null,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 1.773272544000065,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 26365364
+    },
+    {
+      "example_id": "A1_scale_piano__snr00db",
+      "method": "pyin",
+      "status": "ok",
+      "condition": "D",
+      "polyphony": "monophonic",
+      "pitch": {
+        "task": "monophonic_pitch",
+        "cent_tolerance": 50.0,
+        "raw_pitch_accuracy": 0.5611702127659575,
+        "raw_chroma_accuracy": 0.5611702127659575,
+        "overall_accuracy": 0.6576402321083172,
+        "voicing_recall": 0.601063829787234,
+        "voicing_false_alarm": 0.0851063829787234,
+        "voicing_accuracy": 0.6866537717601547,
+        "median_abs_cents_error_both_voiced": 29.209719404553653,
+        "mean_abs_cents_error_both_voiced": 31.60622924445584,
+        "n_frames": 1034,
+        "n_ref_voiced_frames": 752,
+        "n_ref_unvoiced_frames": 282,
+        "n_est_voiced_frames": 476,
+        "n_both_voiced_frames": 452,
+        "mir_eval": "mir_eval.melody",
+        "definition_note": "Raw pitch accuracy, raw chroma accuracy, overall accuracy, voicing recall, and voicing false alarm are mir_eval.melody. Cents error is computed in this repository on frames where both the reference and the estimate are voiced. mir_eval.melody.voicing_false_alarm returns 0 when the reference has no unvoiced frames; n_ref_unvoiced_frames records that case. mir_eval.melody.raw_pitch_accuracy returns 0 when the reference has no voiced frames.",
+        "status": "ok"
+      },
+      "estimate_summary": {
+        "method": "pyin",
+        "implementation": "librosa.pyin 0.11.0",
+        "n_onsets": null,
+        "n_notes": null,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 2.3032863789999283,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 86567093
+    },
+    {
+      "example_id": "A1_scale_piano__snr00db",
+      "method": "spectral_flux",
+      "status": "ok",
+      "condition": "D",
+      "polyphony": "monophonic",
+      "onset": {
+        "task": "onset_detection",
+        "window_s": 0.05,
+        "precision": 1.0,
+        "recall": 0.9333333333333333,
+        "f1": 0.9655172413793104,
+        "n_reference": 15,
+        "n_estimated": 14,
+        "n_matched": 14,
+        "mean_abs_timing_error_s": 0.003466148364107457,
+        "median_abs_timing_error_s": 0.0028344671201812055,
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.onset.f_measure",
+        "status": "ok"
+      },
+      "estimate_summary": {
+        "method": "spectral_flux",
+        "implementation": null,
+        "n_onsets": 14,
+        "n_notes": null,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 0.07376541999997244,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 50866847
+    },
+    {
+      "example_id": "A1_scale_piano__snr00db",
+      "method": "nmf",
+      "status": "ok",
+      "condition": "D",
+      "polyphony": "monophonic",
+      "nmf": {
+        "task": "spectrogram_factorization",
+        "status": "ok",
+        "n_components": 8,
+        "relative_frobenius": 0.35531999306605194,
+        "sklearn_reconstruction_err": 2004.6079512894028,
+        "n_iter": 53,
+        "converged": true,
+        "rank_sweep": [],
+        "init": "nndsvda",
+        "solver": "cd",
+        "beta_loss": "frobenius"
+      },
+      "notes": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 15,
+        "n_estimated": 16,
+        "with_offsets": {
+          "precision": 0.5625,
+          "recall": 0.6,
+          "f1": 0.5806451612903225,
+          "average_overlap_ratio": 0.9042671722128822
+        },
+        "without_offsets": {
+          "precision": 0.9375,
+          "recall": 1.0,
+          "f1": 0.967741935483871,
+          "average_overlap_ratio": 0.732794619276331
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 15,
+          "mean_abs_onset_error_s": 0.015343915343915378,
+          "median_abs_onset_error_s": 0.014285714285714235,
+          "mean_abs_offset_error_s": 0.11863945578231294,
+          "median_abs_offset_error_s": 0.06666666666666687
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable",
+        "status": "ok",
+        "decoder": "naive_argmax_bin",
+        "caveat": "Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error."
+      },
+      "estimate_summary": {
+        "method": "nmf",
+        "implementation": null,
+        "n_onsets": null,
+        "n_notes": 16,
+        "decoder": "naive_argmax_bin",
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 0.12171607999994194,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 50866863
+    },
+    {
+      "example_id": "A1_scale_piano__snr00db",
+      "method": "basic_pitch",
+      "status": "ok",
+      "condition": "D",
+      "polyphony": "monophonic",
+      "notes": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 15,
+        "n_estimated": 16,
+        "with_offsets": {
+          "precision": 0.6875,
+          "recall": 0.7333333333333333,
+          "f1": 0.7096774193548386,
+          "average_overlap_ratio": 0.9208469324640205
+        },
+        "without_offsets": {
+          "precision": 0.9375,
+          "recall": 1.0,
+          "f1": 0.967741935483871,
+          "average_overlap_ratio": 0.809243468847806
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 15,
+          "mean_abs_onset_error_s": 0.006711806500378036,
+          "median_abs_onset_error_s": 0.00617097505668962,
+          "mean_abs_offset_error_s": 0.08988380952380964,
+          "median_abs_offset_error_s": 0.049523809523809526
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable",
+        "status": "ok",
+        "checkpoint": "basic-pitch 0.4.0 icassp_2022 nmp.onnx",
+        "backend": "ONNX"
+      },
+      "pitch": {
+        "task": "monophonic_pitch",
+        "cent_tolerance": 50.0,
+        "raw_pitch_accuracy": 0.8218085106382979,
+        "raw_chroma_accuracy": 0.8218085106382979,
+        "overall_accuracy": 0.8433268858800773,
+        "voicing_recall": 0.8284574468085106,
+        "voicing_false_alarm": 0.09929078014184398,
+        "voicing_accuracy": 0.8481624758220503,
+        "median_abs_cents_error_both_voiced": 0.0,
+        "mean_abs_cents_error_both_voiced": 1.6051364365971106,
+        "n_frames": 1034,
+        "n_ref_voiced_frames": 752,
+        "n_ref_unvoiced_frames": 282,
+        "n_est_voiced_frames": 651,
+        "n_both_voiced_frames": 623,
+        "mir_eval": "mir_eval.melody",
+        "definition_note": "Raw pitch accuracy, raw chroma accuracy, overall accuracy, voicing recall, and voicing false alarm are mir_eval.melody. Cents error is computed in this repository on frames where both the reference and the estimate are voiced. mir_eval.melody.voicing_false_alarm returns 0 when the reference has no unvoiced frames; n_ref_unvoiced_frames records that case. mir_eval.melody.raw_pitch_accuracy returns 0 when the reference has no voiced frames.",
+        "status": "ok",
+        "source": "Frame F0 implied by Basic Pitch note events, sampled on the 10 ms grid. This is not a frame-level pitch tracker.",
+        "n_polyphonic_predicted_frames": 6
+      },
+      "estimate_summary": {
+        "method": "basic_pitch",
+        "implementation": null,
+        "n_onsets": null,
+        "n_notes": 16,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": [
+            886,
+            264
+          ],
+          "note": [
+            886,
+            88
+          ],
+          "onset": [
+            886,
+            88
+          ]
+        }
+      },
+      "runtime_s_excluding_model_load": 0.13354442300010305,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 6188123
+    },
+    {
+      "example_id": "B1_block_chords__snr20db",
+      "method": "autocorrelation",
+      "status": "ok",
+      "condition": "D",
+      "polyphony": "polyphonic_piano",
+      "pitch": {
+        "task": "monophonic_pitch",
+        "status": "not_applicable",
+        "reason": "This example is not monophonic. Autocorrelation, YIN, and pYIN estimate one frequency per frame, so a pitch score here would treat a different task as a failure."
+      },
+      "estimate_summary": {
+        "method": "autocorrelation",
+        "implementation": null,
+        "n_onsets": null,
+        "n_notes": null,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 0.10635242399985145,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 12039105
+    },
+    {
+      "example_id": "B1_block_chords__snr20db",
+      "method": "yin",
+      "status": "ok",
+      "condition": "D",
+      "polyphony": "polyphonic_piano",
+      "pitch": {
+        "task": "monophonic_pitch",
+        "status": "not_applicable",
+        "reason": "This example is not monophonic. Autocorrelation, YIN, and pYIN estimate one frequency per frame, so a pitch score here would treat a different task as a failure."
+      },
+      "estimate_summary": {
+        "method": "yin",
+        "implementation": null,
+        "n_onsets": null,
+        "n_notes": null,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 1.1554091340001378,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 20260556
+    },
+    {
+      "example_id": "B1_block_chords__snr20db",
+      "method": "pyin",
+      "status": "ok",
+      "condition": "D",
+      "polyphony": "polyphonic_piano",
+      "pitch": {
+        "task": "monophonic_pitch",
+        "status": "not_applicable",
+        "reason": "This example is not monophonic. Autocorrelation, YIN, and pYIN estimate one frequency per frame, so a pitch score here would treat a different task as a failure."
+      },
+      "estimate_summary": {
+        "method": "pyin",
+        "implementation": "librosa.pyin 0.11.0",
+        "n_onsets": null,
+        "n_notes": null,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 1.4863902129998223,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 55430613
+    },
+    {
+      "example_id": "B1_block_chords__snr20db",
+      "method": "spectral_flux",
+      "status": "ok",
+      "condition": "D",
+      "polyphony": "polyphonic_piano",
+      "onset": {
+        "task": "onset_detection",
+        "window_s": 0.05,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "n_reference": 4,
+        "n_estimated": 4,
+        "n_matched": 4,
+        "mean_abs_timing_error_s": 0.004988662131519301,
+        "median_abs_timing_error_s": 0.003854875283446746,
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.onset.f_measure",
+        "status": "ok"
+      },
+      "estimate_summary": {
+        "method": "spectral_flux",
+        "implementation": null,
+        "n_onsets": 4,
+        "n_notes": null,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 0.042698356999835596,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 32573326
+    },
+    {
+      "example_id": "B1_block_chords__snr20db",
+      "method": "nmf",
+      "status": "ok",
+      "condition": "D",
+      "polyphony": "polyphonic_piano",
+      "nmf": {
+        "task": "spectrogram_factorization",
+        "status": "ok",
+        "n_components": 8,
+        "relative_frobenius": 0.12285514057022799,
+        "sklearn_reconstruction_err": 309.05357213265194,
+        "n_iter": 400,
+        "converged": false,
+        "rank_sweep": [],
+        "init": "nndsvda",
+        "solver": "cd",
+        "beta_loss": "frobenius"
+      },
+      "notes": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 12,
+        "n_estimated": 8,
+        "with_offsets": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "average_overlap_ratio": 0.0
+        },
+        "without_offsets": {
+          "precision": 0.5,
+          "recall": 0.3333333333333333,
+          "f1": 0.4,
+          "average_overlap_ratio": 0.2269841269841269
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 4,
+          "mean_abs_onset_error_s": 0.016553287981859455,
+          "median_abs_onset_error_s": 0.01768707482993204,
+          "mean_abs_offset_error_s": 0.7564625850340136,
+          "median_abs_offset_error_s": 0.8337868480725624
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable",
+        "status": "ok",
+        "decoder": "naive_argmax_bin",
+        "caveat": "Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error."
+      },
+      "estimate_summary": {
+        "method": "nmf",
+        "implementation": null,
+        "n_onsets": null,
+        "n_notes": 8,
+        "decoder": "naive_argmax_bin",
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 0.31712964700000157,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 32573391
+    },
+    {
+      "example_id": "B1_block_chords__snr20db",
+      "method": "basic_pitch",
+      "status": "ok",
+      "condition": "D",
+      "polyphony": "polyphonic_piano",
+      "notes": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 12,
+        "n_estimated": 16,
+        "with_offsets": {
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.8571428571428571,
+          "average_overlap_ratio": 0.9377628590652912
+        },
+        "without_offsets": {
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.8571428571428571,
+          "average_overlap_ratio": 0.9377628590652912
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 12,
+          "mean_abs_onset_error_s": 0.0077829931972790015,
+          "median_abs_onset_error_s": 0.009939002267573716,
+          "mean_abs_offset_error_s": 0.05501133786848075,
+          "median_abs_offset_error_s": 0.054557823129251726
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable",
+        "status": "ok",
+        "checkpoint": "basic-pitch 0.4.0 icassp_2022 nmp.onnx",
+        "backend": "ONNX"
+      },
+      "pitch": {
+        "task": "monophonic_pitch",
+        "status": "not_applicable",
+        "reason": "Basic Pitch note events were not converted to a single F0 because this example is not monophonic."
+      },
+      "estimate_summary": {
+        "method": "basic_pitch",
+        "implementation": null,
+        "n_onsets": null,
+        "n_notes": 16,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": [
+            567,
+            264
+          ],
+          "note": [
+            567,
+            88
+          ],
+          "onset": [
+            567,
+            88
+          ]
+        }
+      },
+      "runtime_s_excluding_model_load": 0.10821495400000458,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 4115747
+    },
+    {
+      "example_id": "B1_block_chords__snr10db",
+      "method": "autocorrelation",
+      "status": "ok",
+      "condition": "D",
+      "polyphony": "polyphonic_piano",
+      "pitch": {
+        "task": "monophonic_pitch",
+        "status": "not_applicable",
+        "reason": "This example is not monophonic. Autocorrelation, YIN, and pYIN estimate one frequency per frame, so a pitch score here would treat a different task as a failure."
+      },
+      "estimate_summary": {
+        "method": "autocorrelation",
+        "implementation": null,
+        "n_onsets": null,
+        "n_notes": null,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 0.10833515300009822,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 12039105
+    },
+    {
+      "example_id": "B1_block_chords__snr10db",
+      "method": "yin",
+      "status": "ok",
+      "condition": "D",
+      "polyphony": "polyphonic_piano",
+      "pitch": {
+        "task": "monophonic_pitch",
+        "status": "not_applicable",
+        "reason": "This example is not monophonic. Autocorrelation, YIN, and pYIN estimate one frequency per frame, so a pitch score here would treat a different task as a failure."
+      },
+      "estimate_summary": {
+        "method": "yin",
+        "implementation": null,
+        "n_onsets": null,
+        "n_notes": null,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 1.258177035000017,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 20265197
+    },
+    {
+      "example_id": "B1_block_chords__snr10db",
+      "method": "pyin",
+      "status": "ok",
+      "condition": "D",
+      "polyphony": "polyphonic_piano",
+      "pitch": {
+        "task": "monophonic_pitch",
+        "status": "not_applicable",
+        "reason": "This example is not monophonic. Autocorrelation, YIN, and pYIN estimate one frequency per frame, so a pitch score here would treat a different task as a failure."
+      },
+      "estimate_summary": {
+        "method": "pyin",
+        "implementation": "librosa.pyin 0.11.0",
+        "n_onsets": null,
+        "n_notes": null,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 1.496785927000019,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 55430613
+    },
+    {
+      "example_id": "B1_block_chords__snr10db",
+      "method": "spectral_flux",
+      "status": "ok",
+      "condition": "D",
+      "polyphony": "polyphonic_piano",
+      "onset": {
+        "task": "onset_detection",
+        "window_s": 0.05,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "n_reference": 4,
+        "n_estimated": 4,
+        "n_matched": 4,
+        "mean_abs_timing_error_s": 0.004988662131519301,
+        "median_abs_timing_error_s": 0.003854875283446746,
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.onset.f_measure",
+        "status": "ok"
+      },
+      "estimate_summary": {
+        "method": "spectral_flux",
+        "implementation": null,
+        "n_onsets": 4,
+        "n_notes": null,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 0.04303195800002868,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 32573375
+    },
+    {
+      "example_id": "B1_block_chords__snr10db",
+      "method": "nmf",
+      "status": "ok",
+      "condition": "D",
+      "polyphony": "polyphonic_piano",
+      "nmf": {
+        "task": "spectrogram_factorization",
+        "status": "ok",
+        "n_components": 8,
+        "relative_frobenius": 0.1758275196935284,
+        "sklearn_reconstruction_err": 461.6951704356489,
+        "n_iter": 220,
+        "converged": true,
+        "rank_sweep": [],
+        "init": "nndsvda",
+        "solver": "cd",
+        "beta_loss": "frobenius"
+      },
+      "notes": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 12,
+        "n_estimated": 13,
+        "with_offsets": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "average_overlap_ratio": 0.0
+        },
+        "without_offsets": {
+          "precision": 0.3076923076923077,
+          "recall": 0.3333333333333333,
+          "f1": 0.32,
+          "average_overlap_ratio": 0.6086167800453514
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 4,
+          "mean_abs_onset_error_s": 0.02653061224489806,
+          "median_abs_onset_error_s": 0.028798185941043115,
+          "mean_abs_offset_error_s": 0.3648526077097506,
+          "median_abs_offset_error_s": 0.3625850340136054
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable",
+        "status": "ok",
+        "decoder": "naive_argmax_bin",
+        "caveat": "Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error."
+      },
+      "estimate_summary": {
+        "method": "nmf",
+        "implementation": null,
+        "n_onsets": null,
+        "n_notes": 13,
+        "decoder": "naive_argmax_bin",
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 0.17985788399982994,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 32573391
+    },
+    {
+      "example_id": "B1_block_chords__snr10db",
+      "method": "basic_pitch",
+      "status": "ok",
+      "condition": "D",
+      "polyphony": "polyphonic_piano",
+      "notes": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 12,
+        "n_estimated": 15,
+        "with_offsets": {
+          "precision": 0.4,
+          "recall": 0.5,
+          "f1": 0.4444444444444445,
+          "average_overlap_ratio": 0.9465262703261419
+        },
+        "without_offsets": {
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.888888888888889,
+          "average_overlap_ratio": 0.7770061491633221
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 12,
+          "mean_abs_onset_error_s": 0.008193499622071106,
+          "median_abs_onset_error_s": 0.009168027210884389,
+          "mean_abs_offset_error_s": 0.2156590325018897,
+          "median_abs_offset_error_s": 0.17155759637188212
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable",
+        "status": "ok",
+        "checkpoint": "basic-pitch 0.4.0 icassp_2022 nmp.onnx",
+        "backend": "ONNX"
+      },
+      "pitch": {
+        "task": "monophonic_pitch",
+        "status": "not_applicable",
+        "reason": "Basic Pitch note events were not converted to a single F0 because this example is not monophonic."
+      },
+      "estimate_summary": {
+        "method": "basic_pitch",
+        "implementation": null,
+        "n_onsets": null,
+        "n_notes": 15,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": [
+            567,
+            264
+          ],
+          "note": [
+            567,
+            88
+          ],
+          "onset": [
+            567,
+            88
+          ]
+        }
+      },
+      "runtime_s_excluding_model_load": 0.1254467610001484,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 4115922
+    },
+    {
+      "example_id": "B1_block_chords__snr00db",
+      "method": "autocorrelation",
+      "status": "ok",
+      "condition": "D",
+      "polyphony": "polyphonic_piano",
+      "pitch": {
+        "task": "monophonic_pitch",
+        "status": "not_applicable",
+        "reason": "This example is not monophonic. Autocorrelation, YIN, and pYIN estimate one frequency per frame, so a pitch score here would treat a different task as a failure."
+      },
+      "estimate_summary": {
+        "method": "autocorrelation",
+        "implementation": null,
+        "n_onsets": null,
+        "n_notes": null,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 0.10567659100001947,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 12039105
+    },
+    {
+      "example_id": "B1_block_chords__snr00db",
+      "method": "yin",
+      "status": "ok",
+      "condition": "D",
+      "polyphony": "polyphonic_piano",
+      "pitch": {
+        "task": "monophonic_pitch",
+        "status": "not_applicable",
+        "reason": "This example is not monophonic. Autocorrelation, YIN, and pYIN estimate one frequency per frame, so a pitch score here would treat a different task as a failure."
+      },
+      "estimate_summary": {
+        "method": "yin",
+        "implementation": null,
+        "n_onsets": null,
+        "n_notes": null,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 1.1524385789998632,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 20265429
+    },
+    {
+      "example_id": "B1_block_chords__snr00db",
+      "method": "pyin",
+      "status": "ok",
+      "condition": "D",
+      "polyphony": "polyphonic_piano",
+      "pitch": {
+        "task": "monophonic_pitch",
+        "status": "not_applicable",
+        "reason": "This example is not monophonic. Autocorrelation, YIN, and pYIN estimate one frequency per frame, so a pitch score here would treat a different task as a failure."
+      },
+      "estimate_summary": {
+        "method": "pyin",
+        "implementation": "librosa.pyin 0.11.0",
+        "n_onsets": null,
+        "n_notes": null,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 1.5159940119999646,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 55430613
+    },
+    {
+      "example_id": "B1_block_chords__snr00db",
+      "method": "spectral_flux",
+      "status": "ok",
+      "condition": "D",
+      "polyphony": "polyphonic_piano",
+      "onset": {
+        "task": "onset_detection",
+        "window_s": 0.05,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "n_reference": 4,
+        "n_estimated": 4,
+        "n_matched": 4,
+        "mean_abs_timing_error_s": 0.005215419501133773,
+        "median_abs_timing_error_s": 0.00430839002267569,
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.onset.f_measure",
+        "status": "ok"
+      },
+      "estimate_summary": {
+        "method": "spectral_flux",
+        "implementation": null,
+        "n_onsets": 4,
+        "n_notes": null,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 0.04332498300004772,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 32573375
+    },
+    {
+      "example_id": "B1_block_chords__snr00db",
+      "method": "nmf",
+      "status": "ok",
+      "condition": "D",
+      "polyphony": "polyphonic_piano",
+      "nmf": {
+        "task": "spectrogram_factorization",
+        "status": "ok",
+        "n_components": 8,
+        "relative_frobenius": 0.3309357173559439,
+        "sklearn_reconstruction_err": 1171.3685539877565,
+        "n_iter": 298,
+        "converged": true,
+        "rank_sweep": [],
+        "init": "nndsvda",
+        "solver": "cd",
+        "beta_loss": "frobenius"
+      },
+      "notes": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 12,
+        "n_estimated": 14,
+        "with_offsets": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "average_overlap_ratio": 0.0
+        },
+        "without_offsets": {
+          "precision": 0.2857142857142857,
+          "recall": 0.3333333333333333,
+          "f1": 0.30769230769230765,
+          "average_overlap_ratio": 0.19705215419501132
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 4,
+          "mean_abs_onset_error_s": 0.021541950113378727,
+          "median_abs_onset_error_s": 0.021541950113378675,
+          "mean_abs_offset_error_s": 0.78140589569161,
+          "median_abs_offset_error_s": 0.8709750566893424
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable",
+        "status": "ok",
+        "decoder": "naive_argmax_bin",
+        "caveat": "Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error."
+      },
+      "estimate_summary": {
+        "method": "nmf",
+        "implementation": null,
+        "n_onsets": null,
+        "n_notes": 14,
+        "decoder": "naive_argmax_bin",
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 0.2092560069997944,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 32573391
+    },
+    {
+      "example_id": "B1_block_chords__snr00db",
+      "method": "basic_pitch",
+      "status": "ok",
+      "condition": "D",
+      "polyphony": "polyphonic_piano",
+      "notes": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 12,
+        "n_estimated": 15,
+        "with_offsets": {
+          "precision": 0.26666666666666666,
+          "recall": 0.3333333333333333,
+          "f1": 0.2962962962962963,
+          "average_overlap_ratio": 0.8928091579138895
+        },
+        "without_offsets": {
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.888888888888889,
+          "average_overlap_ratio": 0.581701433757237
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 12,
+          "mean_abs_onset_error_s": 0.008039984882842093,
+          "median_abs_onset_error_s": 0.009939002267573716,
+          "mean_abs_offset_error_s": 0.41052962962962963,
+          "median_abs_offset_error_s": 0.4028571428571428
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable",
+        "status": "ok",
+        "checkpoint": "basic-pitch 0.4.0 icassp_2022 nmp.onnx",
+        "backend": "ONNX"
+      },
+      "pitch": {
+        "task": "monophonic_pitch",
+        "status": "not_applicable",
+        "reason": "Basic Pitch note events were not converted to a single F0 because this example is not monophonic."
+      },
+      "estimate_summary": {
+        "method": "basic_pitch",
+        "implementation": null,
+        "n_onsets": null,
+        "n_notes": 15,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": [
+            567,
+            264
+          ],
+          "note": [
+            567,
+            88
+          ],
+          "onset": [
+            567,
+            88
+          ]
+        }
+      },
+      "runtime_s_excluding_model_load": 0.10028323799997452,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 4115607
+    },
+    {
+      "example_id": "C1_piano_bass__snr20db",
+      "method": "autocorrelation",
+      "status": "ok",
+      "condition": "D",
+      "polyphony": "multi_instrument",
+      "pitch": {
+        "task": "monophonic_pitch",
+        "status": "not_applicable",
+        "reason": "This example is not monophonic. Autocorrelation, YIN, and pYIN estimate one frequency per frame, so a pitch score here would treat a different task as a failure."
+      },
+      "estimate_summary": {
+        "method": "autocorrelation",
+        "implementation": null,
+        "n_onsets": null,
+        "n_notes": null,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 0.11165945800007648,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 12402433
+    },
+    {
+      "example_id": "C1_piano_bass__snr20db",
+      "method": "yin",
+      "status": "ok",
+      "condition": "D",
+      "polyphony": "multi_instrument",
+      "pitch": {
+        "task": "monophonic_pitch",
+        "status": "not_applicable",
+        "reason": "This example is not monophonic. Autocorrelation, YIN, and pYIN estimate one frequency per frame, so a pitch score here would treat a different task as a failure."
+      },
+      "estimate_summary": {
+        "method": "yin",
+        "implementation": null,
+        "n_onsets": null,
+        "n_notes": null,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 1.241979899000171,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 20593825
+    },
+    {
+      "example_id": "C1_piano_bass__snr20db",
+      "method": "pyin",
+      "status": "ok",
+      "condition": "D",
+      "polyphony": "multi_instrument",
+      "pitch": {
+        "task": "monophonic_pitch",
+        "status": "not_applicable",
+        "reason": "This example is not monophonic. Autocorrelation, YIN, and pYIN estimate one frequency per frame, so a pitch score here would treat a different task as a failure."
+      },
+      "estimate_summary": {
+        "method": "pyin",
+        "implementation": "librosa.pyin 0.11.0",
+        "n_onsets": null,
+        "n_notes": null,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 1.5803864189999786,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 57104821
+    },
+    {
+      "example_id": "C1_piano_bass__snr20db",
+      "method": "spectral_flux",
+      "status": "ok",
+      "condition": "D",
+      "polyphony": "multi_instrument",
+      "onset": {
+        "task": "onset_detection",
+        "window_s": 0.05,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "n_reference": 8,
+        "n_estimated": 8,
+        "n_matched": 8,
+        "mean_abs_timing_error_s": 0.004138321995464815,
+        "median_abs_timing_error_s": 0.0032879818594103716,
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.onset.f_measure",
+        "status": "ok"
+      },
+      "estimate_summary": {
+        "method": "spectral_flux",
+        "implementation": null,
+        "n_onsets": 8,
+        "n_notes": null,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 0.0450532300001214,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 33556895
+    },
+    {
+      "example_id": "C1_piano_bass__snr20db",
+      "method": "nmf",
+      "status": "ok",
+      "condition": "D",
+      "polyphony": "multi_instrument",
+      "nmf": {
+        "task": "spectrogram_factorization",
+        "status": "ok",
+        "n_components": 8,
+        "relative_frobenius": 0.15358401070679867,
+        "sklearn_reconstruction_err": 462.40505635345863,
+        "n_iter": 277,
+        "converged": true,
+        "rank_sweep": [],
+        "init": "nndsvda",
+        "solver": "cd",
+        "beta_loss": "frobenius"
+      },
+      "notes": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 12,
+        "n_estimated": 10,
+        "with_offsets": {
+          "precision": 0.3,
+          "recall": 0.25,
+          "f1": 0.2727272727272727,
+          "average_overlap_ratio": 0.917582399863636
+        },
+        "without_offsets": {
+          "precision": 0.7,
+          "recall": 0.5833333333333334,
+          "f1": 0.6363636363636365,
+          "average_overlap_ratio": 0.6284293861417527
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 7,
+          "mean_abs_onset_error_s": 0.017654680919987058,
+          "median_abs_onset_error_s": 0.01655328798185951,
+          "mean_abs_offset_error_s": 0.30207321023647565,
+          "median_abs_offset_error_s": 0.23287981859410434
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable",
+        "status": "ok",
+        "decoder": "naive_argmax_bin",
+        "caveat": "Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error."
+      },
+      "estimate_summary": {
+        "method": "nmf",
+        "implementation": null,
+        "n_onsets": null,
+        "n_notes": 10,
+        "decoder": "naive_argmax_bin",
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 0.20163302099990688,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 33556911
+    },
+    {
+      "example_id": "C1_piano_bass__snr20db",
+      "method": "basic_pitch",
+      "status": "ok",
+      "condition": "D",
+      "polyphony": "multi_instrument",
+      "notes": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 12,
+        "n_estimated": 14,
+        "with_offsets": {
+          "precision": 0.8571428571428571,
+          "recall": 1.0,
+          "f1": 0.923076923076923,
+          "average_overlap_ratio": 0.9354396408350222
+        },
+        "without_offsets": {
+          "precision": 0.8571428571428571,
+          "recall": 1.0,
+          "f1": 0.923076923076923,
+          "average_overlap_ratio": 0.9354396408350222
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 12,
+          "mean_abs_onset_error_s": 0.007439984882842067,
+          "median_abs_onset_error_s": 0.009424489795918367,
+          "mean_abs_offset_error_s": 0.03687191987906274,
+          "median_abs_offset_error_s": 0.025276417233560222
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable",
+        "status": "ok",
+        "checkpoint": "basic-pitch 0.4.0 icassp_2022 nmp.onnx",
+        "backend": "ONNX"
+      },
+      "pitch": {
+        "task": "monophonic_pitch",
+        "status": "not_applicable",
+        "reason": "Basic Pitch note events were not converted to a single F0 because this example is not monophonic."
+      },
+      "estimate_summary": {
+        "method": "basic_pitch",
+        "implementation": null,
+        "n_onsets": null,
+        "n_notes": 14,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": [
+            585,
+            264
+          ],
+          "note": [
+            585,
+            88
+          ],
+          "onset": [
+            585,
+            88
+          ]
+        }
+      },
+      "runtime_s_excluding_model_load": 0.10383653799999593,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 4204326
+    },
+    {
+      "example_id": "C1_piano_bass__snr10db",
+      "method": "autocorrelation",
+      "status": "ok",
+      "condition": "D",
+      "polyphony": "multi_instrument",
+      "pitch": {
+        "task": "monophonic_pitch",
+        "status": "not_applicable",
+        "reason": "This example is not monophonic. Autocorrelation, YIN, and pYIN estimate one frequency per frame, so a pitch score here would treat a different task as a failure."
+      },
+      "estimate_summary": {
+        "method": "autocorrelation",
+        "implementation": null,
+        "n_onsets": null,
+        "n_notes": null,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 0.11290279199988618,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 12402433
+    },
+    {
+      "example_id": "C1_piano_bass__snr10db",
+      "method": "yin",
+      "status": "ok",
+      "condition": "D",
+      "polyphony": "multi_instrument",
+      "pitch": {
+        "task": "monophonic_pitch",
+        "status": "not_applicable",
+        "reason": "This example is not monophonic. Autocorrelation, YIN, and pYIN estimate one frequency per frame, so a pitch score here would treat a different task as a failure."
+      },
+      "estimate_summary": {
+        "method": "yin",
+        "implementation": null,
+        "n_onsets": null,
+        "n_notes": null,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 1.1649463319999995,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 20591662
+    },
+    {
+      "example_id": "C1_piano_bass__snr10db",
+      "method": "pyin",
+      "status": "ok",
+      "condition": "D",
+      "polyphony": "multi_instrument",
+      "pitch": {
+        "task": "monophonic_pitch",
+        "status": "not_applicable",
+        "reason": "This example is not monophonic. Autocorrelation, YIN, and pYIN estimate one frequency per frame, so a pitch score here would treat a different task as a failure."
+      },
+      "estimate_summary": {
+        "method": "pyin",
+        "implementation": "librosa.pyin 0.11.0",
+        "n_onsets": null,
+        "n_notes": null,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 1.5481033399998978,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 57104821
+    },
+    {
+      "example_id": "C1_piano_bass__snr10db",
+      "method": "spectral_flux",
+      "status": "ok",
+      "condition": "D",
+      "polyphony": "multi_instrument",
+      "onset": {
+        "task": "onset_detection",
+        "window_s": 0.05,
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1": 0.8571428571428571,
+        "n_reference": 8,
+        "n_estimated": 6,
+        "n_matched": 6,
+        "mean_abs_timing_error_s": 0.004232804232804209,
+        "median_abs_timing_error_s": 0.0032879818594103716,
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.onset.f_measure",
+        "status": "ok"
+      },
+      "estimate_summary": {
+        "method": "spectral_flux",
+        "implementation": null,
+        "n_onsets": 6,
+        "n_notes": null,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 0.044737673000099676,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 33556895
+    },
+    {
+      "example_id": "C1_piano_bass__snr10db",
+      "method": "nmf",
+      "status": "ok",
+      "condition": "D",
+      "polyphony": "multi_instrument",
+      "nmf": {
+        "task": "spectrogram_factorization",
+        "status": "ok",
+        "n_components": 8,
+        "relative_frobenius": 0.1995609930009247,
+        "sklearn_reconstruction_err": 627.3792631143032,
+        "n_iter": 400,
+        "converged": false,
+        "rank_sweep": [],
+        "init": "nndsvda",
+        "solver": "cd",
+        "beta_loss": "frobenius"
+      },
+      "notes": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 12,
+        "n_estimated": 10,
+        "with_offsets": {
+          "precision": 0.3,
+          "recall": 0.25,
+          "f1": 0.2727272727272727,
+          "average_overlap_ratio": 0.917582399863636
+        },
+        "without_offsets": {
+          "precision": 0.8,
+          "recall": 0.6666666666666666,
+          "f1": 0.7272727272727272,
+          "average_overlap_ratio": 0.6084924929193849
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 8,
+          "mean_abs_onset_error_s": 0.01598639455782319,
+          "median_abs_onset_error_s": 0.01485260770975072,
+          "mean_abs_offset_error_s": 0.3264172335600907,
+          "median_abs_offset_error_s": 0.37210884353741513
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable",
+        "status": "ok",
+        "decoder": "naive_argmax_bin",
+        "caveat": "Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error."
+      },
+      "estimate_summary": {
+        "method": "nmf",
+        "implementation": null,
+        "n_onsets": null,
+        "n_notes": 10,
+        "decoder": "naive_argmax_bin",
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 0.24294746500004294,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 33556911
+    },
+    {
+      "example_id": "C1_piano_bass__snr10db",
+      "method": "basic_pitch",
+      "status": "ok",
+      "condition": "D",
+      "polyphony": "multi_instrument",
+      "notes": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 12,
+        "n_estimated": 14,
+        "with_offsets": {
+          "precision": 0.6428571428571429,
+          "recall": 0.75,
+          "f1": 0.6923076923076924,
+          "average_overlap_ratio": 0.9413445039928552
+        },
+        "without_offsets": {
+          "precision": 0.8571428571428571,
+          "recall": 1.0,
+          "f1": 0.923076923076923,
+          "average_overlap_ratio": 0.8433931096650872
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 12,
+          "mean_abs_onset_error_s": 0.005761980347694667,
+          "median_abs_onset_error_s": 0.005419501133786975,
+          "mean_abs_offset_error_s": 0.08502879818594102,
+          "median_abs_offset_error_s": 0.051986848072562264
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable",
+        "status": "ok",
+        "checkpoint": "basic-pitch 0.4.0 icassp_2022 nmp.onnx",
+        "backend": "ONNX"
+      },
+      "pitch": {
+        "task": "monophonic_pitch",
+        "status": "not_applicable",
+        "reason": "Basic Pitch note events were not converted to a single F0 because this example is not monophonic."
+      },
+      "estimate_summary": {
+        "method": "basic_pitch",
+        "implementation": null,
+        "n_onsets": null,
+        "n_notes": 14,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": [
+            585,
+            264
+          ],
+          "note": [
+            585,
+            88
+          ],
+          "onset": [
+            585,
+            88
+          ]
+        }
+      },
+      "runtime_s_excluding_model_load": 0.10715752999999495,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 4204558
+    },
+    {
+      "example_id": "C1_piano_bass__snr00db",
+      "method": "autocorrelation",
+      "status": "ok",
+      "condition": "D",
+      "polyphony": "multi_instrument",
+      "pitch": {
+        "task": "monophonic_pitch",
+        "status": "not_applicable",
+        "reason": "This example is not monophonic. Autocorrelation, YIN, and pYIN estimate one frequency per frame, so a pitch score here would treat a different task as a failure."
+      },
+      "estimate_summary": {
+        "method": "autocorrelation",
+        "implementation": null,
+        "n_onsets": null,
+        "n_notes": null,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 0.10840177599993694,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 12402433
+    },
+    {
+      "example_id": "C1_piano_bass__snr00db",
+      "method": "yin",
+      "status": "ok",
+      "condition": "D",
+      "polyphony": "multi_instrument",
+      "pitch": {
+        "task": "monophonic_pitch",
+        "status": "not_applicable",
+        "reason": "This example is not monophonic. Autocorrelation, YIN, and pYIN estimate one frequency per frame, so a pitch score here would treat a different task as a failure."
+      },
+      "estimate_summary": {
+        "method": "yin",
+        "implementation": null,
+        "n_onsets": null,
+        "n_notes": null,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 1.1884994299998652,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 20592011
+    },
+    {
+      "example_id": "C1_piano_bass__snr00db",
+      "method": "pyin",
+      "status": "ok",
+      "condition": "D",
+      "polyphony": "multi_instrument",
+      "pitch": {
+        "task": "monophonic_pitch",
+        "status": "not_applicable",
+        "reason": "This example is not monophonic. Autocorrelation, YIN, and pYIN estimate one frequency per frame, so a pitch score here would treat a different task as a failure."
+      },
+      "estimate_summary": {
+        "method": "pyin",
+        "implementation": "librosa.pyin 0.11.0",
+        "n_onsets": null,
+        "n_notes": null,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 1.5639846340000076,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 57104821
+    },
+    {
+      "example_id": "C1_piano_bass__snr00db",
+      "method": "spectral_flux",
+      "status": "ok",
+      "condition": "D",
+      "polyphony": "multi_instrument",
+      "onset": {
+        "task": "onset_detection",
+        "window_s": 0.05,
+        "precision": 1.0,
+        "recall": 0.375,
+        "f1": 0.5454545454545454,
+        "n_reference": 8,
+        "n_estimated": 3,
+        "n_matched": 3,
+        "mean_abs_timing_error_s": 0.006953892668178401,
+        "median_abs_timing_error_s": 0.007709750566893492,
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.onset.f_measure",
+        "status": "ok"
+      },
+      "estimate_summary": {
+        "method": "spectral_flux",
+        "implementation": null,
+        "n_onsets": 3,
+        "n_notes": null,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 0.048463526999967144,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 33556895
+    },
+    {
+      "example_id": "C1_piano_bass__snr00db",
+      "method": "nmf",
+      "status": "ok",
+      "condition": "D",
+      "polyphony": "multi_instrument",
+      "nmf": {
+        "task": "spectrogram_factorization",
+        "status": "ok",
+        "n_components": 8,
+        "relative_frobenius": 0.3383787793507104,
+        "sklearn_reconstruction_err": 1437.4204963025395,
+        "n_iter": 197,
+        "converged": true,
+        "rank_sweep": [],
+        "init": "nndsvda",
+        "solver": "cd",
+        "beta_loss": "frobenius"
+      },
+      "notes": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 12,
+        "n_estimated": 17,
+        "with_offsets": {
+          "precision": 0.058823529411764705,
+          "recall": 0.08333333333333333,
+          "f1": 0.06896551724137931,
+          "average_overlap_ratio": 0.9356413670661348
+        },
+        "without_offsets": {
+          "precision": 0.35294117647058826,
+          "recall": 0.5,
+          "f1": 0.41379310344827586,
+          "average_overlap_ratio": 0.413687771306185
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 6,
+          "mean_abs_onset_error_s": 0.027059712773998473,
+          "median_abs_onset_error_s": 0.024829931972789154,
+          "mean_abs_offset_error_s": 0.4806500377928949,
+          "median_abs_offset_error_s": 0.5156462585034014
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable",
+        "status": "ok",
+        "decoder": "naive_argmax_bin",
+        "caveat": "Note events are produced by a decoder in this repository. Each component is assigned the frequency of its largest bin. The NMF metric is the relative Frobenius reconstruction error."
+      },
+      "estimate_summary": {
+        "method": "nmf",
+        "implementation": null,
+        "n_onsets": null,
+        "n_notes": 17,
+        "decoder": "naive_argmax_bin",
+        "backend_shapes": {
+          "contour": null,
+          "note": null,
+          "onset": null
+        }
+      },
+      "runtime_s_excluding_model_load": 0.21495285399987552,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 33556911
+    },
+    {
+      "example_id": "C1_piano_bass__snr00db",
+      "method": "basic_pitch",
+      "status": "ok",
+      "condition": "D",
+      "polyphony": "multi_instrument",
+      "notes": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 12,
+        "n_estimated": 12,
+        "with_offsets": {
+          "precision": 0.25,
+          "recall": 0.25,
+          "f1": 0.25,
+          "average_overlap_ratio": 0.9064341647770219
+        },
+        "without_offsets": {
+          "precision": 0.75,
+          "recall": 0.75,
+          "f1": 0.75,
+          "average_overlap_ratio": 0.5655621596291069
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 9,
+          "mean_abs_onset_error_s": 0.009834315948601647,
+          "median_abs_onset_error_s": 0.00980997732426303,
+          "mean_abs_offset_error_s": 0.3113653313177123,
+          "median_abs_offset_error_s": 0.22367346938775512
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable",
+        "status": "ok",
+        "checkpoint": "basic-pitch 0.4.0 icassp_2022 nmp.onnx",
+        "backend": "ONNX"
+      },
+      "pitch": {
+        "task": "monophonic_pitch",
+        "status": "not_applicable",
+        "reason": "Basic Pitch note events were not converted to a single F0 because this example is not monophonic."
+      },
+      "estimate_summary": {
+        "method": "basic_pitch",
+        "implementation": null,
+        "n_onsets": null,
+        "n_notes": 12,
+        "decoder": null,
+        "backend_shapes": {
+          "contour": [
+            585,
+            264
+          ],
+          "note": [
+            585,
+            88
+          ],
+          "onset": [
+            585,
+            88
+          ]
+        }
+      },
+      "runtime_s_excluding_model_load": 0.12953605600000628,
+      "runtime_includes_model_load": false,
+      "python_tracemalloc_peak_bytes": 4204510
+    }
+  ]
+}

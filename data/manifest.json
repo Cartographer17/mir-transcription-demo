@@ -1,0 +1,2185 @@
+{
+  "sample_rate": 22050,
+  "synthesis": {
+    "engine": "fluidsynth",
+    "engine_version": "FluidSynth runtime version 2.3.4",
+    "command_flags": {
+      "gain": 0.5,
+      "reverb": 0,
+      "chorus": 0,
+      "sample_rate": 22050,
+      "fast_render": true,
+      "no_shell": true,
+      "no_midi_in": true
+    },
+    "soundfont_path_on_build_machine": "/usr/share/sounds/sf2/FluidR3_GM.sf2",
+    "soundfont_filename": "FluidR3_GM.sf2",
+    "soundfont_package": "fluid-soundfont-gm 3.1-5.3 (Ubuntu/Pop!_OS apt package)",
+    "soundfont_sha256": "74594e8f4250680adf590507a306655a299935343583256f3b722c48a1bc1cb0",
+    "soundfont_license": "MIT, Frank Wen, as quoted by the Debian copyright file for fluid-soundfont-gm. See docs/licenses/FLUIDR3_GM.txt.",
+    "channels_rendered": 2,
+    "downmix": "arithmetic mean of the two rendered channels",
+    "peak_normalize_clean": 0.8,
+    "wav_subtype": "FLOAT",
+    "wav_dtype": "float32",
+    "mono": true,
+    "note": "Audio is longer than midi_end_s because the soundfont has a release tail after note-off. Reference offsets are the MIDI note-off times, not the end of the acoustic decay. Reverb and chorus were disabled."
+  },
+  "alignment": {
+    "procedure": "Render three isolated Acoustic Grand Piano C4 notes at MIDI times 0.0, 0.5, and 1.0 s with the corpus FluidSynth settings. Acoustic onset is the first sample above 0.0001 of the peak absolute value. trim_samples is the minimum delay, rounded to an integer sample. That many samples are dropped from the start of every corpus render before peak normalization. MIDI reference times are unchanged. Residual delay after the trim is the note-to-note spread, not a second per-file edit. Instrument attack after the first audible sample (for example the flute's slower rise) is not removed.",
+    "peak_fraction": 0.0001,
+    "calibration": [
+      {
+        "pitch": 60,
+        "midi_onset_s": 0.0,
+        "acoustic_onset_s": 0.0029478458049886623,
+        "delay_s": 0.0029478458049886623,
+        "peak_fraction": 0.0001
+      },
+      {
+        "pitch": 60,
+        "midi_onset_s": 0.5,
+        "acoustic_onset_s": 0.5021768707482993,
+        "delay_s": 0.002176870748299309,
+        "peak_fraction": 0.0001
+      },
+      {
+        "pitch": 60,
+        "midi_onset_s": 1.0,
+        "acoustic_onset_s": 1.0043083900226757,
+        "delay_s": 0.00430839002267569,
+        "peak_fraction": 0.0001
+      }
+    ],
+    "min_delay_s": 0.002176870748299309,
+    "trim_samples": 48,
+    "trim_s": 0.0021768707482993197
+  },
+  "noise": {
+    "distribution": "white Gaussian, independent samples, zero mean",
+    "snr_definition": "10*log10(sum(clean**2) / sum(noise**2))",
+    "levels_db": [
+      20,
+      10,
+      0
+    ],
+    "applied_to": [
+      "A1_scale_piano",
+      "B1_block_chords",
+      "C1_piano_bass"
+    ],
+    "renormalized_after_mixing": false,
+    "seed_formula": "20261112 + (crc32(example_id) % 100000)"
+  },
+  "examples": [
+    {
+      "id": "A1_scale_piano",
+      "condition": "A",
+      "polyphony": "monophonic",
+      "description": "C major scale up and down from C4 to C5, quarter notes at 120 bpm, one piano voice, no rests between notes.",
+      "midi": "data/midi/A1_scale_piano.mid",
+      "audio": "data/audio/A1_scale_piano.wav",
+      "sample_rate": 22050,
+      "n_samples": 227280,
+      "audio_duration_s": 10.30748299319728,
+      "midi_end_s": 7.5,
+      "peak_abs": 0.8,
+      "noise_snr_db_target": null,
+      "noise_snr_db_measured": null,
+      "noise_seed": null,
+      "source_example": null,
+      "notes": [
+        {
+          "pitch": 60,
+          "start": 0.0,
+          "end": 0.5,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 62,
+          "start": 0.5,
+          "end": 1.0,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 64,
+          "start": 1.0,
+          "end": 1.5,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 65,
+          "start": 1.5,
+          "end": 2.0,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 67,
+          "start": 2.0,
+          "end": 2.5,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 69,
+          "start": 2.5,
+          "end": 3.0,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 71,
+          "start": 3.0,
+          "end": 3.5,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 72,
+          "start": 3.5,
+          "end": 4.0,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 71,
+          "start": 4.0,
+          "end": 4.5,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 69,
+          "start": 4.5,
+          "end": 5.0,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 67,
+          "start": 5.0,
+          "end": 5.5,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 65,
+          "start": 5.5,
+          "end": 6.0,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 64,
+          "start": 6.0,
+          "end": 6.5,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 62,
+          "start": 6.5,
+          "end": 7.0,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 60,
+          "start": 7.0,
+          "end": 7.5,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        }
+      ],
+      "sha256_wav": "3e988d81b3da18c4679fb9727e0a0f9e505b03777434f2b14e3dd745a4a90d96",
+      "sha256_mid": "d75b35a08f8b57ef402dc893bcabb8f66dd87eb9328e700371e86d6c1cb98fda"
+    },
+    {
+      "id": "A2_melody_rests",
+      "condition": "A",
+      "polyphony": "monophonic",
+      "description": "Short piano melody with a quarter-note rest and a half-note rest, plus two eighth notes. One voice.",
+      "midi": "data/midi/A2_melody_rests.mid",
+      "audio": "data/audio/A2_melody_rests.wav",
+      "sample_rate": 22050,
+      "n_samples": 171920,
+      "audio_duration_s": 7.796825396825397,
+      "midi_end_s": 5.0,
+      "peak_abs": 0.8,
+      "noise_snr_db_target": null,
+      "noise_snr_db_measured": null,
+      "noise_seed": null,
+      "source_example": null,
+      "notes": [
+        {
+          "pitch": 64,
+          "start": 0.0,
+          "end": 0.5,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 67,
+          "start": 1.0,
+          "end": 2.0,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 65,
+          "start": 2.0,
+          "end": 2.25,
+          "velocity": 84,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 64,
+          "start": 2.25,
+          "end": 2.5,
+          "velocity": 84,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 62,
+          "start": 2.5,
+          "end": 3.5,
+          "velocity": 88,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 60,
+          "start": 4.0,
+          "end": 5.0,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        }
+      ],
+      "sha256_wav": "3afadec9a60d3f8dd8f63a9ebc3aa254eb84d232cb24c92d870d70a84e7ed0ae",
+      "sha256_mid": "fc0be1695fdefb658459679f4d0e357d90b2b1624b035310952d859a9af94502"
+    },
+    {
+      "id": "A3_leaps",
+      "condition": "A",
+      "polyphony": "monophonic",
+      "description": "Piano quarter notes with leaps between F3 and E5, still one note at a time.",
+      "midi": "data/midi/A3_leaps.mid",
+      "audio": "data/audio/A3_leaps.wav",
+      "sample_rate": 22050,
+      "n_samples": 150032,
+      "audio_duration_s": 6.804172335600907,
+      "midi_end_s": 4.0,
+      "peak_abs": 0.8,
+      "noise_snr_db_target": null,
+      "noise_snr_db_measured": null,
+      "noise_seed": null,
+      "source_example": null,
+      "notes": [
+        {
+          "pitch": 57,
+          "start": 0.0,
+          "end": 0.5,
+          "velocity": 92,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 76,
+          "start": 0.5,
+          "end": 1.0,
+          "velocity": 92,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 60,
+          "start": 1.0,
+          "end": 1.5,
+          "velocity": 92,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 69,
+          "start": 1.5,
+          "end": 2.0,
+          "velocity": 92,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 53,
+          "start": 2.0,
+          "end": 2.5,
+          "velocity": 92,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 74,
+          "start": 2.5,
+          "end": 3.0,
+          "velocity": 92,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 59,
+          "start": 3.0,
+          "end": 3.5,
+          "velocity": 92,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 67,
+          "start": 3.5,
+          "end": 4.0,
+          "velocity": 92,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        }
+      ],
+      "sha256_wav": "be462505b808d8f71cefeb20370156d137e1fd19a1f8a498cc2a44f5affa6a20",
+      "sha256_mid": "54d52c79b6528f3286d54e221c152e37b9091efbdd64096aa202bcbba99b6d6d"
+    },
+    {
+      "id": "B1_block_chords",
+      "condition": "B",
+      "polyphony": "polyphonic_piano",
+      "description": "Piano block triads, half notes: C major, F major, G major, C major.",
+      "midi": "data/midi/B1_block_chords.mid",
+      "audio": "data/audio/B1_block_chords.wav",
+      "sample_rate": 22050,
+      "n_samples": 145616,
+      "audio_duration_s": 6.60390022675737,
+      "midi_end_s": 4.0,
+      "peak_abs": 0.8,
+      "noise_snr_db_target": null,
+      "noise_snr_db_measured": null,
+      "noise_seed": null,
+      "source_example": null,
+      "notes": [
+        {
+          "pitch": 60,
+          "start": 0.0,
+          "end": 1.0,
+          "velocity": 80,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 64,
+          "start": 0.0,
+          "end": 1.0,
+          "velocity": 80,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 67,
+          "start": 0.0,
+          "end": 1.0,
+          "velocity": 80,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 65,
+          "start": 1.0,
+          "end": 2.0,
+          "velocity": 80,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 69,
+          "start": 1.0,
+          "end": 2.0,
+          "velocity": 80,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 72,
+          "start": 1.0,
+          "end": 2.0,
+          "velocity": 80,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 67,
+          "start": 2.0,
+          "end": 3.0,
+          "velocity": 80,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 71,
+          "start": 2.0,
+          "end": 3.0,
+          "velocity": 80,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 74,
+          "start": 2.0,
+          "end": 3.0,
+          "velocity": 80,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 60,
+          "start": 3.0,
+          "end": 4.0,
+          "velocity": 80,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 64,
+          "start": 3.0,
+          "end": 4.0,
+          "velocity": 80,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 67,
+          "start": 3.0,
+          "end": 4.0,
+          "velocity": 80,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        }
+      ],
+      "sha256_wav": "a4f01ac1fa8912719f743c5dfe6bb5e00a76f4dbec24e308e1125fd05ea1c499",
+      "sha256_mid": "dc810de582f42cf53cca27ed63a7c9d94ec76605b83f595d98b6bc8f1e861140"
+    },
+    {
+      "id": "B2_two_voices",
+      "condition": "B",
+      "polyphony": "polyphonic_piano",
+      "description": "Two piano voices: a slower lower line and a quarter-note upper line, overlapping.",
+      "midi": "data/midi/B2_two_voices.mid",
+      "audio": "data/audio/B2_two_voices.wav",
+      "sample_rate": 22050,
+      "n_samples": 169936,
+      "audio_duration_s": 7.706848072562359,
+      "midi_end_s": 5.0,
+      "peak_abs": 0.8,
+      "noise_snr_db_target": null,
+      "noise_snr_db_measured": null,
+      "noise_seed": null,
+      "source_example": null,
+      "notes": [
+        {
+          "pitch": 48,
+          "start": 0.0,
+          "end": 1.0,
+          "velocity": 78,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 52,
+          "start": 1.0,
+          "end": 2.0,
+          "velocity": 78,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 53,
+          "start": 2.0,
+          "end": 3.0,
+          "velocity": 78,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 55,
+          "start": 3.0,
+          "end": 4.0,
+          "velocity": 78,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 48,
+          "start": 4.0,
+          "end": 5.0,
+          "velocity": 78,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 64,
+          "start": 0.0,
+          "end": 0.5,
+          "velocity": 88,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 67,
+          "start": 0.5,
+          "end": 1.0,
+          "velocity": 88,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 65,
+          "start": 1.0,
+          "end": 1.5,
+          "velocity": 88,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 69,
+          "start": 1.5,
+          "end": 2.0,
+          "velocity": 88,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 67,
+          "start": 2.0,
+          "end": 2.5,
+          "velocity": 88,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 71,
+          "start": 2.5,
+          "end": 3.0,
+          "velocity": 88,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 69,
+          "start": 3.0,
+          "end": 3.5,
+          "velocity": 88,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 67,
+          "start": 3.5,
+          "end": 4.0,
+          "velocity": 88,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 64,
+          "start": 4.0,
+          "end": 4.5,
+          "velocity": 88,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 62,
+          "start": 4.5,
+          "end": 5.0,
+          "velocity": 88,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        }
+      ],
+      "sha256_wav": "a52b53b24dd96919a4e886197936b3e9dd961d6f07beb8583dfdc77211865acf",
+      "sha256_mid": "99a9369ac2fff9cad72ceee79e422fa0f438f28db00687aac953560bf83d7288"
+    },
+    {
+      "id": "B3_staggered_chord",
+      "condition": "B",
+      "polyphony": "polyphonic_piano",
+      "description": "Two piano triads assembled one note at a time so onsets are staggered while pitches overlap.",
+      "midi": "data/midi/B3_staggered_chord.mid",
+      "audio": "data/audio/B3_staggered_chord.wav",
+      "sample_rate": 22050,
+      "n_samples": 147856,
+      "audio_duration_s": 6.705487528344671,
+      "midi_end_s": 4.0,
+      "peak_abs": 0.8,
+      "noise_snr_db_target": null,
+      "noise_snr_db_measured": null,
+      "noise_seed": null,
+      "source_example": null,
+      "notes": [
+        {
+          "pitch": 60,
+          "start": 0.0,
+          "end": 2.0,
+          "velocity": 84,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 64,
+          "start": 0.5,
+          "end": 2.0,
+          "velocity": 84,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 67,
+          "start": 1.0,
+          "end": 2.0,
+          "velocity": 84,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 65,
+          "start": 2.0,
+          "end": 4.0,
+          "velocity": 84,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 69,
+          "start": 2.5,
+          "end": 4.0,
+          "velocity": 84,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 72,
+          "start": 3.0,
+          "end": 4.0,
+          "velocity": 84,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        }
+      ],
+      "sha256_wav": "d35e913fa8ab5efcfb033836be4e3f76981a0e14e6503a6e98948222ff4b3862",
+      "sha256_mid": "a04ba0b5769e5cf8beed8fb086d156b90eb1a6f93af084855a8d62c5191fca26"
+    },
+    {
+      "id": "C1_piano_bass",
+      "condition": "C",
+      "polyphony": "multi_instrument",
+      "description": "Acoustic bass on the roots and a monophonic piano melody above it.",
+      "midi": "data/midi/C1_piano_bass.mid",
+      "audio": "data/audio/C1_piano_bass.wav",
+      "sample_rate": 22050,
+      "n_samples": 150032,
+      "audio_duration_s": 6.804172335600907,
+      "midi_end_s": 4.0,
+      "peak_abs": 0.8,
+      "noise_snr_db_target": null,
+      "noise_snr_db_measured": null,
+      "noise_seed": null,
+      "source_example": null,
+      "notes": [
+        {
+          "pitch": 36,
+          "start": 0.0,
+          "end": 1.0,
+          "velocity": 96,
+          "program": 32,
+          "instrument": "Acoustic Bass"
+        },
+        {
+          "pitch": 41,
+          "start": 1.0,
+          "end": 2.0,
+          "velocity": 96,
+          "program": 32,
+          "instrument": "Acoustic Bass"
+        },
+        {
+          "pitch": 43,
+          "start": 2.0,
+          "end": 3.0,
+          "velocity": 96,
+          "program": 32,
+          "instrument": "Acoustic Bass"
+        },
+        {
+          "pitch": 36,
+          "start": 3.0,
+          "end": 4.0,
+          "velocity": 96,
+          "program": 32,
+          "instrument": "Acoustic Bass"
+        },
+        {
+          "pitch": 64,
+          "start": 0.0,
+          "end": 0.5,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 67,
+          "start": 0.5,
+          "end": 1.0,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 69,
+          "start": 1.0,
+          "end": 1.5,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 67,
+          "start": 1.5,
+          "end": 2.0,
+          "velocity": 88,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 65,
+          "start": 2.0,
+          "end": 2.5,
+          "velocity": 88,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 64,
+          "start": 2.5,
+          "end": 3.0,
+          "velocity": 88,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 62,
+          "start": 3.0,
+          "end": 3.5,
+          "velocity": 86,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 60,
+          "start": 3.5,
+          "end": 4.0,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        }
+      ],
+      "sha256_wav": "853d731b469be8c7bc7800f5574228d4a6fbd984ca1588d13e677e915fc4e643",
+      "sha256_mid": "82f29f9a6291c83707a31fdfc434f7fca88f2583c54c9c5d3450dc0c8b49f1e0"
+    },
+    {
+      "id": "C2_flute_piano",
+      "condition": "C",
+      "polyphony": "multi_instrument",
+      "description": "Flute quarter-note melody over sustained piano triads.",
+      "midi": "data/midi/C2_flute_piano.mid",
+      "audio": "data/audio/C2_flute_piano.wav",
+      "sample_rate": 22050,
+      "n_samples": 231632,
+      "audio_duration_s": 10.50485260770975,
+      "midi_end_s": 8.0,
+      "peak_abs": 0.8,
+      "noise_snr_db_target": null,
+      "noise_snr_db_measured": null,
+      "noise_seed": null,
+      "source_example": null,
+      "notes": [
+        {
+          "pitch": 60,
+          "start": 0.0,
+          "end": 2.0,
+          "velocity": 70,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 64,
+          "start": 0.0,
+          "end": 2.0,
+          "velocity": 70,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 67,
+          "start": 0.0,
+          "end": 2.0,
+          "velocity": 70,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 53,
+          "start": 2.0,
+          "end": 4.0,
+          "velocity": 70,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 57,
+          "start": 2.0,
+          "end": 4.0,
+          "velocity": 70,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 60,
+          "start": 2.0,
+          "end": 4.0,
+          "velocity": 70,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 55,
+          "start": 4.0,
+          "end": 6.0,
+          "velocity": 70,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 59,
+          "start": 4.0,
+          "end": 6.0,
+          "velocity": 70,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 62,
+          "start": 4.0,
+          "end": 6.0,
+          "velocity": 70,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 48,
+          "start": 6.0,
+          "end": 8.0,
+          "velocity": 70,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 52,
+          "start": 6.0,
+          "end": 8.0,
+          "velocity": 70,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 55,
+          "start": 6.0,
+          "end": 8.0,
+          "velocity": 70,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 67,
+          "start": 0.0,
+          "end": 0.5,
+          "velocity": 96,
+          "program": 73,
+          "instrument": "Flute"
+        },
+        {
+          "pitch": 69,
+          "start": 0.5,
+          "end": 1.0,
+          "velocity": 96,
+          "program": 73,
+          "instrument": "Flute"
+        },
+        {
+          "pitch": 67,
+          "start": 1.0,
+          "end": 1.5,
+          "velocity": 96,
+          "program": 73,
+          "instrument": "Flute"
+        },
+        {
+          "pitch": 64,
+          "start": 1.5,
+          "end": 2.0,
+          "velocity": 96,
+          "program": 73,
+          "instrument": "Flute"
+        },
+        {
+          "pitch": 69,
+          "start": 2.0,
+          "end": 2.5,
+          "velocity": 96,
+          "program": 73,
+          "instrument": "Flute"
+        },
+        {
+          "pitch": 72,
+          "start": 2.5,
+          "end": 3.0,
+          "velocity": 96,
+          "program": 73,
+          "instrument": "Flute"
+        },
+        {
+          "pitch": 69,
+          "start": 3.0,
+          "end": 3.5,
+          "velocity": 96,
+          "program": 73,
+          "instrument": "Flute"
+        },
+        {
+          "pitch": 65,
+          "start": 3.5,
+          "end": 4.0,
+          "velocity": 96,
+          "program": 73,
+          "instrument": "Flute"
+        },
+        {
+          "pitch": 71,
+          "start": 4.0,
+          "end": 4.5,
+          "velocity": 96,
+          "program": 73,
+          "instrument": "Flute"
+        },
+        {
+          "pitch": 74,
+          "start": 4.5,
+          "end": 5.0,
+          "velocity": 96,
+          "program": 73,
+          "instrument": "Flute"
+        },
+        {
+          "pitch": 71,
+          "start": 5.0,
+          "end": 5.5,
+          "velocity": 96,
+          "program": 73,
+          "instrument": "Flute"
+        },
+        {
+          "pitch": 67,
+          "start": 5.5,
+          "end": 6.0,
+          "velocity": 96,
+          "program": 73,
+          "instrument": "Flute"
+        },
+        {
+          "pitch": 64,
+          "start": 6.0,
+          "end": 6.5,
+          "velocity": 96,
+          "program": 73,
+          "instrument": "Flute"
+        },
+        {
+          "pitch": 67,
+          "start": 6.5,
+          "end": 7.0,
+          "velocity": 96,
+          "program": 73,
+          "instrument": "Flute"
+        },
+        {
+          "pitch": 64,
+          "start": 7.0,
+          "end": 7.5,
+          "velocity": 96,
+          "program": 73,
+          "instrument": "Flute"
+        },
+        {
+          "pitch": 60,
+          "start": 7.5,
+          "end": 8.0,
+          "velocity": 96,
+          "program": 73,
+          "instrument": "Flute"
+        }
+      ],
+      "sha256_wav": "e42b6af2b013e915ad8c5f0fcc308db37a3a6db6e0f327e2316dfee3294830d8",
+      "sha256_mid": "616ee1b1d828448e91031d9d455d5288c193cfc628d48bb6f23c3e6b0abe8553"
+    },
+    {
+      "id": "A1_scale_piano__snr20db",
+      "condition": "D",
+      "polyphony": "monophonic",
+      "description": "White Gaussian noise added to A1_scale_piano at a target SNR of 20 dB. Measured SNR is 20.0000 dB. SNR = 10*log10(sum of squares of the clean signal / sum of squares of the noise). The mixture was not peak-normalized.",
+      "midi": "data/midi/A1_scale_piano.mid",
+      "audio": "data/audio/A1_scale_piano__snr20db.wav",
+      "sample_rate": 22050,
+      "n_samples": 227280,
+      "audio_duration_s": 10.30748299319728,
+      "midi_end_s": 7.5,
+      "peak_abs": 0.7907914067306574,
+      "noise_snr_db_target": 20.0,
+      "noise_snr_db_measured": 20.0,
+      "noise_seed": 20358842,
+      "source_example": "A1_scale_piano",
+      "notes": [
+        {
+          "pitch": 60,
+          "start": 0.0,
+          "end": 0.5,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 62,
+          "start": 0.5,
+          "end": 1.0,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 64,
+          "start": 1.0,
+          "end": 1.5,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 65,
+          "start": 1.5,
+          "end": 2.0,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 67,
+          "start": 2.0,
+          "end": 2.5,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 69,
+          "start": 2.5,
+          "end": 3.0,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 71,
+          "start": 3.0,
+          "end": 3.5,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 72,
+          "start": 3.5,
+          "end": 4.0,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 71,
+          "start": 4.0,
+          "end": 4.5,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 69,
+          "start": 4.5,
+          "end": 5.0,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 67,
+          "start": 5.0,
+          "end": 5.5,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 65,
+          "start": 5.5,
+          "end": 6.0,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 64,
+          "start": 6.0,
+          "end": 6.5,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 62,
+          "start": 6.5,
+          "end": 7.0,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 60,
+          "start": 7.0,
+          "end": 7.5,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        }
+      ],
+      "sha256_wav": "fd0eee9e475853c7a0989257bfa1f2d2639ec35eacf7f00cb8fb22156c4f0b3a",
+      "sha256_mid": "d75b35a08f8b57ef402dc893bcabb8f66dd87eb9328e700371e86d6c1cb98fda"
+    },
+    {
+      "id": "A1_scale_piano__snr10db",
+      "condition": "D",
+      "polyphony": "monophonic",
+      "description": "White Gaussian noise added to A1_scale_piano at a target SNR of 10 dB. Measured SNR is 10.0000 dB. SNR = 10*log10(sum of squares of the clean signal / sum of squares of the noise). The mixture was not peak-normalized.",
+      "midi": "data/midi/A1_scale_piano.mid",
+      "audio": "data/audio/A1_scale_piano__snr10db.wav",
+      "sample_rate": 22050,
+      "n_samples": 227280,
+      "audio_duration_s": 10.30748299319728,
+      "midi_end_s": 7.5,
+      "peak_abs": 0.8336284994589097,
+      "noise_snr_db_target": 10.0,
+      "noise_snr_db_measured": 10.0,
+      "noise_seed": 20288388,
+      "source_example": "A1_scale_piano",
+      "notes": [
+        {
+          "pitch": 60,
+          "start": 0.0,
+          "end": 0.5,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 62,
+          "start": 0.5,
+          "end": 1.0,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 64,
+          "start": 1.0,
+          "end": 1.5,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 65,
+          "start": 1.5,
+          "end": 2.0,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 67,
+          "start": 2.0,
+          "end": 2.5,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 69,
+          "start": 2.5,
+          "end": 3.0,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 71,
+          "start": 3.0,
+          "end": 3.5,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 72,
+          "start": 3.5,
+          "end": 4.0,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 71,
+          "start": 4.0,
+          "end": 4.5,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 69,
+          "start": 4.5,
+          "end": 5.0,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 67,
+          "start": 5.0,
+          "end": 5.5,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 65,
+          "start": 5.5,
+          "end": 6.0,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 64,
+          "start": 6.0,
+          "end": 6.5,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 62,
+          "start": 6.5,
+          "end": 7.0,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 60,
+          "start": 7.0,
+          "end": 7.5,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        }
+      ],
+      "sha256_wav": "1a8643705b54a96064b942df20c43d72ccc89780cc43fb913657683140e6eacf",
+      "sha256_mid": "d75b35a08f8b57ef402dc893bcabb8f66dd87eb9328e700371e86d6c1cb98fda"
+    },
+    {
+      "id": "A1_scale_piano__snr00db",
+      "condition": "D",
+      "polyphony": "monophonic",
+      "description": "White Gaussian noise added to A1_scale_piano at a target SNR of 0 dB. Measured SNR is -0.0000 dB. SNR = 10*log10(sum of squares of the clean signal / sum of squares of the noise). The mixture was not peak-normalized.",
+      "midi": "data/midi/A1_scale_piano.mid",
+      "audio": "data/audio/A1_scale_piano__snr00db.wav",
+      "sample_rate": 22050,
+      "n_samples": 227280,
+      "audio_duration_s": 10.30748299319728,
+      "midi_end_s": 7.5,
+      "peak_abs": 1.0327662472426913,
+      "noise_snr_db_target": 0.0,
+      "noise_snr_db_measured": -9.643274665532871e-16,
+      "noise_seed": 20359169,
+      "source_example": "A1_scale_piano",
+      "notes": [
+        {
+          "pitch": 60,
+          "start": 0.0,
+          "end": 0.5,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 62,
+          "start": 0.5,
+          "end": 1.0,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 64,
+          "start": 1.0,
+          "end": 1.5,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 65,
+          "start": 1.5,
+          "end": 2.0,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 67,
+          "start": 2.0,
+          "end": 2.5,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 69,
+          "start": 2.5,
+          "end": 3.0,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 71,
+          "start": 3.0,
+          "end": 3.5,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 72,
+          "start": 3.5,
+          "end": 4.0,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 71,
+          "start": 4.0,
+          "end": 4.5,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 69,
+          "start": 4.5,
+          "end": 5.0,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 67,
+          "start": 5.0,
+          "end": 5.5,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 65,
+          "start": 5.5,
+          "end": 6.0,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 64,
+          "start": 6.0,
+          "end": 6.5,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 62,
+          "start": 6.5,
+          "end": 7.0,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 60,
+          "start": 7.0,
+          "end": 7.5,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        }
+      ],
+      "sha256_wav": "8eb385205d4a66fdac4ce5b6902492a200031487d4c78667031c77f4989f80b7",
+      "sha256_mid": "d75b35a08f8b57ef402dc893bcabb8f66dd87eb9328e700371e86d6c1cb98fda"
+    },
+    {
+      "id": "B1_block_chords__snr20db",
+      "condition": "D",
+      "polyphony": "polyphonic_piano",
+      "description": "White Gaussian noise added to B1_block_chords at a target SNR of 20 dB. Measured SNR is 20.0000 dB. SNR = 10*log10(sum of squares of the clean signal / sum of squares of the noise). The mixture was not peak-normalized.",
+      "midi": "data/midi/B1_block_chords.mid",
+      "audio": "data/audio/B1_block_chords__snr20db.wav",
+      "sample_rate": 22050,
+      "n_samples": 145616,
+      "audio_duration_s": 6.60390022675737,
+      "midi_end_s": 4.0,
+      "peak_abs": 0.8016194530751847,
+      "noise_snr_db_target": 20.0,
+      "noise_snr_db_measured": 19.999999999999996,
+      "noise_seed": 20278843,
+      "source_example": "B1_block_chords",
+      "notes": [
+        {
+          "pitch": 60,
+          "start": 0.0,
+          "end": 1.0,
+          "velocity": 80,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 64,
+          "start": 0.0,
+          "end": 1.0,
+          "velocity": 80,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 67,
+          "start": 0.0,
+          "end": 1.0,
+          "velocity": 80,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 65,
+          "start": 1.0,
+          "end": 2.0,
+          "velocity": 80,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 69,
+          "start": 1.0,
+          "end": 2.0,
+          "velocity": 80,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 72,
+          "start": 1.0,
+          "end": 2.0,
+          "velocity": 80,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 67,
+          "start": 2.0,
+          "end": 3.0,
+          "velocity": 80,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 71,
+          "start": 2.0,
+          "end": 3.0,
+          "velocity": 80,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 74,
+          "start": 2.0,
+          "end": 3.0,
+          "velocity": 80,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 60,
+          "start": 3.0,
+          "end": 4.0,
+          "velocity": 80,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 64,
+          "start": 3.0,
+          "end": 4.0,
+          "velocity": 80,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 67,
+          "start": 3.0,
+          "end": 4.0,
+          "velocity": 80,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        }
+      ],
+      "sha256_wav": "bef9ca53fa7310c3a2b2cc44b486d9261d88eb70dd99d0e800ce219891893dc8",
+      "sha256_mid": "dc810de582f42cf53cca27ed63a7c9d94ec76605b83f595d98b6bc8f1e861140"
+    },
+    {
+      "id": "B1_block_chords__snr10db",
+      "condition": "D",
+      "polyphony": "polyphonic_piano",
+      "description": "White Gaussian noise added to B1_block_chords at a target SNR of 10 dB. Measured SNR is 10.0000 dB. SNR = 10*log10(sum of squares of the clean signal / sum of squares of the noise). The mixture was not peak-normalized.",
+      "midi": "data/midi/B1_block_chords.mid",
+      "audio": "data/audio/B1_block_chords__snr10db.wav",
+      "sample_rate": 22050,
+      "n_samples": 145616,
+      "audio_duration_s": 6.60390022675737,
+      "midi_end_s": 4.0,
+      "peak_abs": 0.808011007032705,
+      "noise_snr_db_target": 10.0,
+      "noise_snr_db_measured": 10.0,
+      "noise_seed": 20352485,
+      "source_example": "B1_block_chords",
+      "notes": [
+        {
+          "pitch": 60,
+          "start": 0.0,
+          "end": 1.0,
+          "velocity": 80,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 64,
+          "start": 0.0,
+          "end": 1.0,
+          "velocity": 80,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 67,
+          "start": 0.0,
+          "end": 1.0,
+          "velocity": 80,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 65,
+          "start": 1.0,
+          "end": 2.0,
+          "velocity": 80,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 69,
+          "start": 1.0,
+          "end": 2.0,
+          "velocity": 80,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 72,
+          "start": 1.0,
+          "end": 2.0,
+          "velocity": 80,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 67,
+          "start": 2.0,
+          "end": 3.0,
+          "velocity": 80,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 71,
+          "start": 2.0,
+          "end": 3.0,
+          "velocity": 80,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 74,
+          "start": 2.0,
+          "end": 3.0,
+          "velocity": 80,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 60,
+          "start": 3.0,
+          "end": 4.0,
+          "velocity": 80,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 64,
+          "start": 3.0,
+          "end": 4.0,
+          "velocity": 80,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 67,
+          "start": 3.0,
+          "end": 4.0,
+          "velocity": 80,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        }
+      ],
+      "sha256_wav": "9dbe9f06f9f8cd883e1ca49e7f1145ca5e8069a6b85c0de0c6b844c8bea7a90b",
+      "sha256_mid": "dc810de582f42cf53cca27ed63a7c9d94ec76605b83f595d98b6bc8f1e861140"
+    },
+    {
+      "id": "B1_block_chords__snr00db",
+      "condition": "D",
+      "polyphony": "polyphonic_piano",
+      "description": "White Gaussian noise added to B1_block_chords at a target SNR of 0 dB. Measured SNR is -0.0000 dB. SNR = 10*log10(sum of squares of the clean signal / sum of squares of the noise). The mixture was not peak-normalized.",
+      "midi": "data/midi/B1_block_chords.mid",
+      "audio": "data/audio/B1_block_chords__snr00db.wav",
+      "sample_rate": 22050,
+      "n_samples": 145616,
+      "audio_duration_s": 6.60390022675737,
+      "midi_end_s": 4.0,
+      "peak_abs": 1.0169619859277714,
+      "noise_snr_db_target": 0.0,
+      "noise_snr_db_measured": -4.821637332766436e-16,
+      "noise_seed": 20297376,
+      "source_example": "B1_block_chords",
+      "notes": [
+        {
+          "pitch": 60,
+          "start": 0.0,
+          "end": 1.0,
+          "velocity": 80,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 64,
+          "start": 0.0,
+          "end": 1.0,
+          "velocity": 80,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 67,
+          "start": 0.0,
+          "end": 1.0,
+          "velocity": 80,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 65,
+          "start": 1.0,
+          "end": 2.0,
+          "velocity": 80,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 69,
+          "start": 1.0,
+          "end": 2.0,
+          "velocity": 80,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 72,
+          "start": 1.0,
+          "end": 2.0,
+          "velocity": 80,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 67,
+          "start": 2.0,
+          "end": 3.0,
+          "velocity": 80,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 71,
+          "start": 2.0,
+          "end": 3.0,
+          "velocity": 80,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 74,
+          "start": 2.0,
+          "end": 3.0,
+          "velocity": 80,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 60,
+          "start": 3.0,
+          "end": 4.0,
+          "velocity": 80,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 64,
+          "start": 3.0,
+          "end": 4.0,
+          "velocity": 80,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 67,
+          "start": 3.0,
+          "end": 4.0,
+          "velocity": 80,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        }
+      ],
+      "sha256_wav": "f7cf703fec4cd3103e25f95853c85c2d0574fe91af6a43a8d33418e696ecd32a",
+      "sha256_mid": "dc810de582f42cf53cca27ed63a7c9d94ec76605b83f595d98b6bc8f1e861140"
+    },
+    {
+      "id": "C1_piano_bass__snr20db",
+      "condition": "D",
+      "polyphony": "multi_instrument",
+      "description": "White Gaussian noise added to C1_piano_bass at a target SNR of 20 dB. Measured SNR is 20.0000 dB. SNR = 10*log10(sum of squares of the clean signal / sum of squares of the noise). The mixture was not peak-normalized.",
+      "midi": "data/midi/C1_piano_bass.mid",
+      "audio": "data/audio/C1_piano_bass__snr20db.wav",
+      "sample_rate": 22050,
+      "n_samples": 150032,
+      "audio_duration_s": 6.804172335600907,
+      "midi_end_s": 4.0,
+      "peak_abs": 0.7932470261486172,
+      "noise_snr_db_target": 20.0,
+      "noise_snr_db_measured": 20.0,
+      "noise_seed": 20343936,
+      "source_example": "C1_piano_bass",
+      "notes": [
+        {
+          "pitch": 36,
+          "start": 0.0,
+          "end": 1.0,
+          "velocity": 96,
+          "program": 32,
+          "instrument": "Acoustic Bass"
+        },
+        {
+          "pitch": 41,
+          "start": 1.0,
+          "end": 2.0,
+          "velocity": 96,
+          "program": 32,
+          "instrument": "Acoustic Bass"
+        },
+        {
+          "pitch": 43,
+          "start": 2.0,
+          "end": 3.0,
+          "velocity": 96,
+          "program": 32,
+          "instrument": "Acoustic Bass"
+        },
+        {
+          "pitch": 36,
+          "start": 3.0,
+          "end": 4.0,
+          "velocity": 96,
+          "program": 32,
+          "instrument": "Acoustic Bass"
+        },
+        {
+          "pitch": 64,
+          "start": 0.0,
+          "end": 0.5,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 67,
+          "start": 0.5,
+          "end": 1.0,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 69,
+          "start": 1.0,
+          "end": 1.5,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 67,
+          "start": 1.5,
+          "end": 2.0,
+          "velocity": 88,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 65,
+          "start": 2.0,
+          "end": 2.5,
+          "velocity": 88,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 64,
+          "start": 2.5,
+          "end": 3.0,
+          "velocity": 88,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 62,
+          "start": 3.0,
+          "end": 3.5,
+          "velocity": 86,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 60,
+          "start": 3.5,
+          "end": 4.0,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        }
+      ],
+      "sha256_wav": "8093af5aa5c92bf0083ad0533c182cc89543412768db4c6db94b486113871ead",
+      "sha256_mid": "82f29f9a6291c83707a31fdfc434f7fca88f2583c54c9c5d3450dc0c8b49f1e0"
+    },
+    {
+      "id": "C1_piano_bass__snr10db",
+      "condition": "D",
+      "polyphony": "multi_instrument",
+      "description": "White Gaussian noise added to C1_piano_bass at a target SNR of 10 dB. Measured SNR is 10.0000 dB. SNR = 10*log10(sum of squares of the clean signal / sum of squares of the noise). The mixture was not peak-normalized.",
+      "midi": "data/midi/C1_piano_bass.mid",
+      "audio": "data/audio/C1_piano_bass__snr10db.wav",
+      "sample_rate": 22050,
+      "n_samples": 150032,
+      "audio_duration_s": 6.804172335600907,
+      "midi_end_s": 4.0,
+      "peak_abs": 0.8079841753092877,
+      "noise_snr_db_target": 10.0,
+      "noise_snr_db_measured": 10.0,
+      "noise_seed": 20265726,
+      "source_example": "C1_piano_bass",
+      "notes": [
+        {
+          "pitch": 36,
+          "start": 0.0,
+          "end": 1.0,
+          "velocity": 96,
+          "program": 32,
+          "instrument": "Acoustic Bass"
+        },
+        {
+          "pitch": 41,
+          "start": 1.0,
+          "end": 2.0,
+          "velocity": 96,
+          "program": 32,
+          "instrument": "Acoustic Bass"
+        },
+        {
+          "pitch": 43,
+          "start": 2.0,
+          "end": 3.0,
+          "velocity": 96,
+          "program": 32,
+          "instrument": "Acoustic Bass"
+        },
+        {
+          "pitch": 36,
+          "start": 3.0,
+          "end": 4.0,
+          "velocity": 96,
+          "program": 32,
+          "instrument": "Acoustic Bass"
+        },
+        {
+          "pitch": 64,
+          "start": 0.0,
+          "end": 0.5,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 67,
+          "start": 0.5,
+          "end": 1.0,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 69,
+          "start": 1.0,
+          "end": 1.5,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 67,
+          "start": 1.5,
+          "end": 2.0,
+          "velocity": 88,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 65,
+          "start": 2.0,
+          "end": 2.5,
+          "velocity": 88,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 64,
+          "start": 2.5,
+          "end": 3.0,
+          "velocity": 88,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 62,
+          "start": 3.0,
+          "end": 3.5,
+          "velocity": 86,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 60,
+          "start": 3.5,
+          "end": 4.0,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        }
+      ],
+      "sha256_wav": "91cd56766c1cb6fc0b01c6392a32853a882783376ee3efae1c77fbf59d15d414",
+      "sha256_mid": "82f29f9a6291c83707a31fdfc434f7fca88f2583c54c9c5d3450dc0c8b49f1e0"
+    },
+    {
+      "id": "C1_piano_bass__snr00db",
+      "condition": "D",
+      "polyphony": "multi_instrument",
+      "description": "White Gaussian noise added to C1_piano_bass at a target SNR of 0 dB. Measured SNR is 0.0000 dB. SNR = 10*log10(sum of squares of the clean signal / sum of squares of the noise). The mixture was not peak-normalized.",
+      "midi": "data/midi/C1_piano_bass.mid",
+      "audio": "data/audio/C1_piano_bass__snr00db.wav",
+      "sample_rate": 22050,
+      "n_samples": 150032,
+      "audio_duration_s": 6.804172335600907,
+      "midi_end_s": 4.0,
+      "peak_abs": 1.0477431243299762,
+      "noise_snr_db_target": 0.0,
+      "noise_snr_db_measured": 1.928654933106574e-15,
+      "noise_seed": 20323003,
+      "source_example": "C1_piano_bass",
+      "notes": [
+        {
+          "pitch": 36,
+          "start": 0.0,
+          "end": 1.0,
+          "velocity": 96,
+          "program": 32,
+          "instrument": "Acoustic Bass"
+        },
+        {
+          "pitch": 41,
+          "start": 1.0,
+          "end": 2.0,
+          "velocity": 96,
+          "program": 32,
+          "instrument": "Acoustic Bass"
+        },
+        {
+          "pitch": 43,
+          "start": 2.0,
+          "end": 3.0,
+          "velocity": 96,
+          "program": 32,
+          "instrument": "Acoustic Bass"
+        },
+        {
+          "pitch": 36,
+          "start": 3.0,
+          "end": 4.0,
+          "velocity": 96,
+          "program": 32,
+          "instrument": "Acoustic Bass"
+        },
+        {
+          "pitch": 64,
+          "start": 0.0,
+          "end": 0.5,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 67,
+          "start": 0.5,
+          "end": 1.0,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 69,
+          "start": 1.0,
+          "end": 1.5,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 67,
+          "start": 1.5,
+          "end": 2.0,
+          "velocity": 88,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 65,
+          "start": 2.0,
+          "end": 2.5,
+          "velocity": 88,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 64,
+          "start": 2.5,
+          "end": 3.0,
+          "velocity": 88,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 62,
+          "start": 3.0,
+          "end": 3.5,
+          "velocity": 86,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        },
+        {
+          "pitch": 60,
+          "start": 3.5,
+          "end": 4.0,
+          "velocity": 90,
+          "program": 0,
+          "instrument": "Acoustic Grand Piano"
+        }
+      ],
+      "sha256_wav": "b953bd7c350c7b26c1f269d996aa4ccc184d448f052ce8793f9079037708a0b3",
+      "sha256_mid": "82f29f9a6291c83707a31fdfc434f7fca88f2583c54c9c5d3450dc0c8b49f1e0"
+    }
+  ]
+}
