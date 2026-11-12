@@ -1,0 +1,5952 @@
+{
+  "label": "NEW / not yet independently reviewed",
+  "cached_genuine": true,
+  "not_the_reviewed_baseline": true,
+  "hardware": {
+    "hostname": "cursor",
+    "platform": "Linux-6.12.113+-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "python_implementation": "CPython",
+    "cpu_model": "Intel(R) Xeon(R) Processor",
+    "cpu_count": 4,
+    "machine": "x86_64",
+    "memtotal_kb": 16387328,
+    "gpu": "none detected (nvidia-smi is not used; this record assumes CPU execution)",
+    "timing_scope": "Wall times in this file were measured on this machine with time.perf_counter. They are not System76 Pop!_OS laptop timings unless hostname and platform say so."
+  },
+  "packages": {
+    "numpy": "2.2.6",
+    "scipy": "1.18.1",
+    "librosa": "0.11.0",
+    "scikit-learn": "1.9.1",
+    "pretty_midi": "0.2.11.post0",
+    "mir_eval": "0.8.2",
+    "matplotlib": "3.11.2",
+    "soundfile": "0.14.0",
+    "streamlit": "1.67.0",
+    "pandas": "3.1.1",
+    "onnxruntime": "1.31.1",
+    "basic-pitch": "0.4.0",
+    "resampy": "0.4.2",
+    "setuptools": "70.3.0",
+    "mido": "1.3.3"
+  },
+  "basic_pitch_model_load_s": 0.28786415299964574,
+  "basic_pitch_sha256": "2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec",
+  "basic_pitch_backend": "ONNX",
+  "onset_merge_window_s": 0.03,
+  "onset_tolerance_s": 0.05,
+  "merge_rule": "Sort onset times. A time joins the current cluster only when it is within 30 ms of that cluster's first time. The reported onset is the median. The same rule is applied to reference note starts, spectral-flux peaks, and Basic Pitch note starts. Basic Pitch onsets ignore pitch. Evaluation then uses mir_eval onset F-measure with a 50 ms window.",
+  "pipeline_rule": "pYIN was chosen over YIN because its voicing track remains defined when YIN's fixed 0.1 threshold marks every frame unvoiced, which happened on A1 at 0 dB in the baseline. Each merged spectral-flux onset starts a note. MIDI pitch is the nearest note to the median voiced F0 in the first 50 ms of voicing. The note ends at the next onset, the first unvoiced frame after voicing begins, or the first frame with a different rounded MIDI pitch, whichever is earliest. Notes shorter than 50 ms are dropped. A pitch change does not create an onset. Reference notes are not an input.",
+  "baseline_results_csv_sha256": "c5c20eaa938d6fa84ad579e5a008f99c07ee236dd3c81e0af4252d7ec8738d44",
+  "baseline_results_json_sha256": "14ec5eb43468770aefe083553961df8a174ce9cac7feeda093dcfe6c0b1cbef1",
+  "measurement": "Note metrics recomputed from the reviewed baseline note CSVs. NMF is the naive decoder, not a published system. Runtimes are from results.json.",
+  "rows": [
+    {
+      "example_id": "A1_scale_piano",
+      "condition": "A",
+      "polyphony": "monophonic",
+      "snr": "clean",
+      "noise_snr_db_target": null,
+      "nmf": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 15,
+        "n_estimated": 15,
+        "with_offsets": {
+          "precision": 0.5333333333333333,
+          "recall": 0.5333333333333333,
+          "f1": 0.5333333333333333,
+          "average_overlap_ratio": 0.9054887026730717
+        },
+        "without_offsets": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "average_overlap_ratio": 0.7277042414256383
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 15,
+          "mean_abs_onset_error_s": 0.013348533333333279,
+          "median_abs_onset_error_s": 0.0140589999999996,
+          "mean_abs_offset_error_s": 0.12329560000000003,
+          "median_abs_offset_error_s": 0.07120200000000043
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable"
+      },
+      "basic_pitch": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 15,
+        "n_estimated": 16,
+        "with_offsets": {
+          "precision": 0.75,
+          "recall": 0.8,
+          "f1": 0.7741935483870969,
+          "average_overlap_ratio": 0.916822196345502
+        },
+        "without_offsets": {
+          "precision": 0.9375,
+          "recall": 1.0,
+          "f1": 0.967741935483871,
+          "average_overlap_ratio": 0.8782184731825043
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 15,
+          "mean_abs_onset_error_s": 0.006711799999999998,
+          "median_abs_onset_error_s": 0.006210000000000271,
+          "mean_abs_offset_error_s": 0.07454033333333339,
+          "median_abs_offset_error_s": 0.0529080000000004
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable"
+      },
+      "nmf_errors": {
+        "n_missed": 0,
+        "n_extra": 0,
+        "n_shifted": 11,
+        "missed": [],
+        "extra": [],
+        "shifted": [
+          {
+            "reference_start": 1.0,
+            "estimate_start": 1.017687,
+            "reference_pitch": 64,
+            "estimate_pitch": 64,
+            "onset_error_s": 0.01768700000000001
+          },
+          {
+            "reference_start": 1.5,
+            "estimate_start": 1.516553,
+            "reference_pitch": 65,
+            "estimate_pitch": 65,
+            "onset_error_s": 0.01655300000000004
+          },
+          {
+            "reference_start": 2.0,
+            "estimate_start": 2.01542,
+            "reference_pitch": 67,
+            "estimate_pitch": 67,
+            "onset_error_s": 0.015420000000000211
+          },
+          {
+            "reference_start": 2.5,
+            "estimate_start": 2.514286,
+            "reference_pitch": 69,
+            "estimate_pitch": 69,
+            "onset_error_s": 0.014285999999999799
+          },
+          {
+            "reference_start": 3.0,
+            "estimate_start": 3.013152,
+            "reference_pitch": 71,
+            "estimate_pitch": 71,
+            "onset_error_s": 0.01315199999999983
+          },
+          {
+            "reference_start": 3.5,
+            "estimate_start": 3.512018,
+            "reference_pitch": 72,
+            "estimate_pitch": 72,
+            "onset_error_s": 0.012017999999999862
+          },
+          {
+            "reference_start": 4.0,
+            "estimate_start": 4.010884,
+            "reference_pitch": 71,
+            "estimate_pitch": 71,
+            "onset_error_s": 0.010883999999999894
+          },
+          {
+            "reference_start": 5.5,
+            "estimate_start": 5.51746,
+            "reference_pitch": 65,
+            "estimate_pitch": 65,
+            "onset_error_s": 0.01745999999999981
+          }
+        ]
+      },
+      "basic_pitch_errors": {
+        "n_missed": 0,
+        "n_extra": 1,
+        "n_shifted": 3,
+        "missed": [],
+        "extra": [
+          {
+            "start": 8.20178,
+            "pitch": 60
+          }
+        ],
+        "shifted": [
+          {
+            "reference_start": 0.0,
+            "estimate_start": 0.01161,
+            "reference_pitch": 60,
+            "estimate_pitch": 60,
+            "onset_error_s": 0.01161
+          },
+          {
+            "reference_start": 1.0,
+            "estimate_start": 1.010068,
+            "reference_pitch": 64,
+            "estimate_pitch": 64,
+            "onset_error_s": 0.010067999999999966
+          },
+          {
+            "reference_start": 5.5,
+            "estimate_start": 5.517307,
+            "reference_pitch": 65,
+            "estimate_pitch": 65,
+            "onset_error_s": 0.01730699999999974
+          }
+        ]
+      },
+      "nmf_notes": [
+        {
+          "start": 0.009977,
+          "end": 0.528798,
+          "pitch": 60
+        },
+        {
+          "start": 0.508844,
+          "end": 1.027664,
+          "pitch": 62
+        },
+        {
+          "start": 1.017687,
+          "end": 1.366893,
+          "pitch": 64
+        },
+        {
+          "start": 1.516553,
+          "end": 1.82585,
+          "pitch": 65
+        },
+        {
+          "start": 2.01542,
+          "end": 2.474376,
+          "pitch": 67
+        },
+        {
+          "start": 2.514286,
+          "end": 2.933333,
+          "pitch": 69
+        },
+        {
+          "start": 3.013152,
+          "end": 3.192744,
+          "pitch": 71
+        },
+        {
+          "start": 3.512018,
+          "end": 3.671655,
+          "pitch": 72
+        },
+        {
+          "start": 4.010884,
+          "end": 4.190476,
+          "pitch": 71
+        },
+        {
+          "start": 4.509751,
+          "end": 4.928798,
+          "pitch": 69
+        },
+        {
+          "start": 5.008617,
+          "end": 5.477551,
+          "pitch": 67
+        },
+        {
+          "start": 5.51746,
+          "end": 5.826757,
+          "pitch": 65
+        },
+        {
+          "start": 6.016327,
+          "end": 6.365533,
+          "pitch": 64
+        },
+        {
+          "start": 6.515193,
+          "end": 7.024036,
+          "pitch": 62
+        },
+        {
+          "start": 7.014059,
+          "end": 7.522902,
+          "pitch": 60
+        }
+      ],
+      "basic_pitch_notes": [
+        {
+          "start": 8.20178,
+          "end": 8.341099,
+          "pitch": 60
+        },
+        {
+          "start": 7.004668,
+          "end": 7.933466,
+          "pitch": 60
+        },
+        {
+          "start": 6.493829,
+          "end": 7.097548,
+          "pitch": 62
+        },
+        {
+          "start": 6.00621,
+          "end": 6.517049,
+          "pitch": 64
+        },
+        {
+          "start": 5.517307,
+          "end": 6.00621,
+          "pitch": 65
+        },
+        {
+          "start": 5.006468,
+          "end": 5.586967,
+          "pitch": 67
+        },
+        {
+          "start": 4.495629,
+          "end": 5.052908,
+          "pitch": 69
+        },
+        {
+          "start": 3.9964,
+          "end": 4.518849,
+          "pitch": 71
+        },
+        {
+          "start": 3.507497,
+          "end": 3.9964,
+          "pitch": 72
+        },
+        {
+          "start": 3.008268,
+          "end": 3.507497,
+          "pitch": 71
+        },
+        {
+          "start": 2.497429,
+          "end": 3.066318,
+          "pitch": 69
+        },
+        {
+          "start": 1.9982,
+          "end": 2.613529,
+          "pitch": 67
+        },
+        {
+          "start": 1.509297,
+          "end": 2.02142,
+          "pitch": 65
+        },
+        {
+          "start": 1.010068,
+          "end": 1.509297,
+          "pitch": 64
+        },
+        {
+          "start": 0.499229,
+          "end": 1.102948,
+          "pitch": 62
+        },
+        {
+          "start": 0.01161,
+          "end": 0.580499,
+          "pitch": 60
+        }
+      ],
+      "nmf_runtime_s": 0.6805718719999732,
+      "basic_pitch_predict_runtime_s": 0.17990902799988362,
+      "measurement": "recomputed from saved baseline note CSV files; not a new model run",
+      "nmf_label": "Naive argmax-bin decoder written for this demo, not a published transcription system."
+    },
+    {
+      "example_id": "A2_melody_rests",
+      "condition": "A",
+      "polyphony": "monophonic",
+      "snr": "clean",
+      "noise_snr_db_target": null,
+      "nmf": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 6,
+        "n_estimated": 10,
+        "with_offsets": {
+          "precision": 0.3,
+          "recall": 0.5,
+          "f1": 0.37499999999999994,
+          "average_overlap_ratio": 0.8967863587050857
+        },
+        "without_offsets": {
+          "precision": 0.6,
+          "recall": 1.0,
+          "f1": 0.7499999999999999,
+          "average_overlap_ratio": 0.752701512685876
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 6,
+          "mean_abs_onset_error_s": 0.02050266666666662,
+          "median_abs_onset_error_s": 0.01655350000000011,
+          "mean_abs_offset_error_s": 0.19155333333333333,
+          "median_abs_offset_error_s": 0.1547619999999999
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable"
+      },
+      "basic_pitch": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 6,
+        "n_estimated": 6,
+        "with_offsets": {
+          "precision": 0.3333333333333333,
+          "recall": 0.3333333333333333,
+          "f1": 0.3333333333333333,
+          "average_overlap_ratio": 0.9568150228111991
+        },
+        "without_offsets": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "average_overlap_ratio": 0.7688603467167129
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 6,
+          "mean_abs_onset_error_s": 0.007393833333333395,
+          "median_abs_onset_error_s": 0.0067150000000000265,
+          "mean_abs_offset_error_s": 0.25168833333333346,
+          "median_abs_offset_error_s": 0.19983250000000008
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable"
+      },
+      "nmf_errors": {
+        "n_missed": 0,
+        "n_extra": 4,
+        "n_shifted": 6,
+        "missed": [],
+        "extra": [
+          {
+            "start": 0.0,
+            "pitch": 88
+          },
+          {
+            "start": 0.997732,
+            "pitch": 98
+          },
+          {
+            "start": 2.254875,
+            "pitch": 88
+          },
+          {
+            "start": 4.000907,
+            "pitch": 38
+          }
+        ],
+        "shifted": [
+          {
+            "reference_start": 0.0,
+            "estimate_start": 0.029932,
+            "reference_pitch": 64,
+            "estimate_pitch": 64,
+            "onset_error_s": 0.029932
+          },
+          {
+            "reference_start": 1.0,
+            "estimate_start": 1.017687,
+            "reference_pitch": 67,
+            "estimate_pitch": 67,
+            "onset_error_s": 0.01768700000000001
+          },
+          {
+            "reference_start": 2.0,
+            "estimate_start": 2.01542,
+            "reference_pitch": 65,
+            "estimate_pitch": 65,
+            "onset_error_s": 0.015420000000000211
+          },
+          {
+            "reference_start": 2.25,
+            "estimate_start": 2.284807,
+            "reference_pitch": 64,
+            "estimate_pitch": 64,
+            "onset_error_s": 0.03480699999999981
+          },
+          {
+            "reference_start": 2.5,
+            "estimate_start": 2.514286,
+            "reference_pitch": 62,
+            "estimate_pitch": 62,
+            "onset_error_s": 0.014285999999999799
+          },
+          {
+            "reference_start": 4.0,
+            "estimate_start": 4.010884,
+            "reference_pitch": 60,
+            "estimate_pitch": 60,
+            "onset_error_s": 0.010883999999999894
+          }
+        ]
+      },
+      "basic_pitch_errors": {
+        "n_missed": 0,
+        "n_extra": 0,
+        "n_shifted": 2,
+        "missed": [],
+        "extra": [],
+        "shifted": [
+          {
+            "reference_start": 0.0,
+            "estimate_start": 0.01161,
+            "reference_pitch": 64,
+            "estimate_pitch": 64,
+            "onset_error_s": 0.01161
+          },
+          {
+            "reference_start": 4.0,
+            "estimate_start": 3.98479,
+            "reference_pitch": 60,
+            "estimate_pitch": 60,
+            "onset_error_s": -0.015210000000000168
+          }
+        ]
+      },
+      "nmf_notes": [
+        {
+          "start": 0.0,
+          "end": 0.069841,
+          "pitch": 88
+        },
+        {
+          "start": 0.029932,
+          "end": 0.508844,
+          "pitch": 64
+        },
+        {
+          "start": 0.997732,
+          "end": 1.077551,
+          "pitch": 98
+        },
+        {
+          "start": 1.017687,
+          "end": 1.546485,
+          "pitch": 67
+        },
+        {
+          "start": 2.01542,
+          "end": 2.254875,
+          "pitch": 65
+        },
+        {
+          "start": 2.254875,
+          "end": 2.314739,
+          "pitch": 88
+        },
+        {
+          "start": 2.284807,
+          "end": 2.504308,
+          "pitch": 64
+        },
+        {
+          "start": 2.514286,
+          "end": 3.122902,
+          "pitch": 62
+        },
+        {
+          "start": 4.000907,
+          "end": 4.090703,
+          "pitch": 38
+        },
+        {
+          "start": 4.010884,
+          "end": 4.69932,
+          "pitch": 60
+        }
+      ],
+      "basic_pitch_notes": [
+        {
+          "start": 3.98479,
+          "end": 5.726287,
+          "pitch": 60
+        },
+        {
+          "start": 2.497429,
+          "end": 3.844186,
+          "pitch": 62
+        },
+        {
+          "start": 2.25362,
+          "end": 2.555479,
+          "pitch": 64
+        },
+        {
+          "start": 2.00981,
+          "end": 2.25362,
+          "pitch": 65
+        },
+        {
+          "start": 0.998458,
+          "end": 2.03303,
+          "pitch": 67
+        },
+        {
+          "start": 0.01161,
+          "end": 0.847528,
+          "pitch": 64
+        }
+      ],
+      "nmf_runtime_s": 0.11856354999986252,
+      "basic_pitch_predict_runtime_s": 0.09896236999998109,
+      "measurement": "recomputed from saved baseline note CSV files; not a new model run",
+      "nmf_label": "Naive argmax-bin decoder written for this demo, not a published transcription system."
+    },
+    {
+      "example_id": "A3_leaps",
+      "condition": "A",
+      "polyphony": "monophonic",
+      "snr": "clean",
+      "noise_snr_db_target": null,
+      "nmf": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 8,
+        "n_estimated": 8,
+        "with_offsets": {
+          "precision": 0.75,
+          "recall": 0.75,
+          "f1": 0.75,
+          "average_overlap_ratio": 0.9136654013633985
+        },
+        "without_offsets": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "average_overlap_ratio": 0.747607301022549
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 8,
+          "mean_abs_onset_error_s": 0.010997624999999954,
+          "median_abs_onset_error_s": 0.010997499999999931,
+          "mean_abs_offset_error_s": 0.11558949999999998,
+          "median_abs_offset_error_s": 0.0365075
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable"
+      },
+      "basic_pitch": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 8,
+        "n_estimated": 11,
+        "with_offsets": {
+          "precision": 0.36363636363636365,
+          "recall": 0.5,
+          "f1": 0.4210526315789474,
+          "average_overlap_ratio": 0.9656107460732659
+        },
+        "without_offsets": {
+          "precision": 0.7272727272727273,
+          "recall": 1.0,
+          "f1": 0.8421052631578948,
+          "average_overlap_ratio": 0.8325211179294014
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 8,
+          "mean_abs_onset_error_s": 0.0062550000000000305,
+          "median_abs_onset_error_s": 0.0054194999999999105,
+          "mean_abs_offset_error_s": 0.11417162500000008,
+          "median_abs_offset_error_s": 0.06708899999999995
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable"
+      },
+      "nmf_errors": {
+        "n_missed": 0,
+        "n_extra": 0,
+        "n_shifted": 4,
+        "missed": [],
+        "extra": [],
+        "shifted": [
+          {
+            "reference_start": 1.0,
+            "estimate_start": 1.017687,
+            "reference_pitch": 60,
+            "estimate_pitch": 60,
+            "onset_error_s": 0.01768700000000001
+          },
+          {
+            "reference_start": 1.5,
+            "estimate_start": 1.516553,
+            "reference_pitch": 69,
+            "estimate_pitch": 69,
+            "onset_error_s": 0.01655300000000004
+          },
+          {
+            "reference_start": 3.0,
+            "estimate_start": 3.013152,
+            "reference_pitch": 59,
+            "estimate_pitch": 59,
+            "onset_error_s": 0.01315199999999983
+          },
+          {
+            "reference_start": 3.5,
+            "estimate_start": 3.512018,
+            "reference_pitch": 67,
+            "estimate_pitch": 67,
+            "onset_error_s": 0.012017999999999862
+          }
+        ]
+      },
+      "basic_pitch_errors": {
+        "n_missed": 0,
+        "n_extra": 3,
+        "n_shifted": 2,
+        "missed": [],
+        "extra": [
+          {
+            "start": 0.510839,
+            "pitch": 57
+          },
+          {
+            "start": 2.509039,
+            "pitch": 53
+          },
+          {
+            "start": 4.553679,
+            "pitch": 67
+          }
+        ],
+        "shifted": [
+          {
+            "reference_start": 0.0,
+            "estimate_start": 0.01161,
+            "reference_pitch": 57,
+            "estimate_pitch": 57,
+            "onset_error_s": 0.01161
+          },
+          {
+            "reference_start": 2.5,
+            "estimate_start": 2.485819,
+            "reference_pitch": 74,
+            "estimate_pitch": 74,
+            "onset_error_s": -0.014181000000000221
+          }
+        ]
+      },
+      "nmf_notes": [
+        {
+          "start": 0.009977,
+          "end": 0.44898,
+          "pitch": 57
+        },
+        {
+          "start": 0.508844,
+          "end": 0.598639,
+          "pitch": 76
+        },
+        {
+          "start": 1.017687,
+          "end": 1.516553,
+          "pitch": 60
+        },
+        {
+          "start": 1.516553,
+          "end": 1.935601,
+          "pitch": 69
+        },
+        {
+          "start": 2.005442,
+          "end": 2.514286,
+          "pitch": 53
+        },
+        {
+          "start": 2.504308,
+          "end": 2.663946,
+          "pitch": 74
+        },
+        {
+          "start": 3.013152,
+          "end": 3.521995,
+          "pitch": 59
+        },
+        {
+          "start": 3.512018,
+          "end": 3.980952,
+          "pitch": 67
+        }
+      ],
+      "basic_pitch_notes": [
+        {
+          "start": 3.507497,
+          "end": 4.356309,
+          "pitch": 67
+        },
+        {
+          "start": 2.996658,
+          "end": 3.704867,
+          "pitch": 59
+        },
+        {
+          "start": 2.509039,
+          "end": 2.776068,
+          "pitch": 53
+        },
+        {
+          "start": 2.485819,
+          "end": 3.019878,
+          "pitch": 74
+        },
+        {
+          "start": 1.9982,
+          "end": 2.509039,
+          "pitch": 53
+        },
+        {
+          "start": 1.509297,
+          "end": 2.1143,
+          "pitch": 69
+        },
+        {
+          "start": 0.998458,
+          "end": 1.695057,
+          "pitch": 60
+        },
+        {
+          "start": 0.510839,
+          "end": 0.824308,
+          "pitch": 57
+        },
+        {
+          "start": 0.499229,
+          "end": 0.986848,
+          "pitch": 76
+        },
+        {
+          "start": 0.01161,
+          "end": 0.499229,
+          "pitch": 57
+        },
+        {
+          "start": 4.553679,
+          "end": 4.692999,
+          "pitch": 67
+        }
+      ],
+      "nmf_runtime_s": 0.306526649000034,
+      "basic_pitch_predict_runtime_s": 0.1362404300000435,
+      "measurement": "recomputed from saved baseline note CSV files; not a new model run",
+      "nmf_label": "Naive argmax-bin decoder written for this demo, not a published transcription system."
+    },
+    {
+      "example_id": "B1_block_chords",
+      "condition": "B",
+      "polyphony": "polyphonic_piano",
+      "snr": "clean",
+      "noise_snr_db_target": null,
+      "nmf": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 12,
+        "n_estimated": 8,
+        "with_offsets": {
+          "precision": 0.125,
+          "recall": 0.08333333333333333,
+          "f1": 0.1,
+          "average_overlap_ratio": 0.778231
+        },
+        "without_offsets": {
+          "precision": 0.625,
+          "recall": 0.4166666666666667,
+          "f1": 0.5,
+          "average_overlap_ratio": 0.22548739999999992
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 5,
+          "mean_abs_onset_error_s": 0.02630400000000005,
+          "median_abs_onset_error_s": 0.029932,
+          "mean_abs_offset_error_s": 0.7482086000000001,
+          "median_abs_offset_error_s": 0.820408
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable"
+      },
+      "basic_pitch": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 12,
+        "n_estimated": 19,
+        "with_offsets": {
+          "precision": 0.5263157894736842,
+          "recall": 0.8333333333333334,
+          "f1": 0.6451612903225806,
+          "average_overlap_ratio": 0.9700289589773486
+        },
+        "without_offsets": {
+          "precision": 0.631578947368421,
+          "recall": 1.0,
+          "f1": 0.7741935483870968,
+          "average_overlap_ratio": 0.9420170371053845
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 12,
+          "mean_abs_onset_error_s": 0.009528499999999983,
+          "median_abs_onset_error_s": 0.00993899999999992,
+          "mean_abs_offset_error_s": 0.05714650000000004,
+          "median_abs_offset_error_s": 0.01482300000000003
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable"
+      },
+      "nmf_errors": {
+        "n_missed": 7,
+        "n_extra": 3,
+        "n_shifted": 4,
+        "missed": [
+          {
+            "start": 0.0,
+            "pitch": 60
+          },
+          {
+            "start": 0.0,
+            "pitch": 64
+          },
+          {
+            "start": 1.0,
+            "pitch": 65
+          },
+          {
+            "start": 1.0,
+            "pitch": 72
+          },
+          {
+            "start": 2.0,
+            "pitch": 74
+          },
+          {
+            "start": 3.0,
+            "pitch": 60
+          },
+          {
+            "start": 3.0,
+            "pitch": 64
+          }
+        ],
+        "extra": [
+          {
+            "start": 0.049887,
+            "pitch": 67
+          },
+          {
+            "start": 1.027664,
+            "pitch": 69
+          },
+          {
+            "start": 3.053061,
+            "pitch": 67
+          }
+        ],
+        "shifted": [
+          {
+            "reference_start": 0.0,
+            "estimate_start": 0.029932,
+            "reference_pitch": 67,
+            "estimate_pitch": 67,
+            "onset_error_s": 0.029932
+          },
+          {
+            "reference_start": 2.0,
+            "estimate_start": 2.035374,
+            "reference_pitch": 67,
+            "estimate_pitch": 67,
+            "onset_error_s": 0.03537400000000002
+          },
+          {
+            "reference_start": 2.0,
+            "estimate_start": 2.025397,
+            "reference_pitch": 71,
+            "estimate_pitch": 71,
+            "onset_error_s": 0.025396999999999892
+          },
+          {
+            "reference_start": 3.0,
+            "estimate_start": 3.033107,
+            "reference_pitch": 67,
+            "estimate_pitch": 67,
+            "onset_error_s": 0.03310700000000022
+          }
+        ]
+      },
+      "basic_pitch_errors": {
+        "n_missed": 0,
+        "n_extra": 7,
+        "n_shifted": 6,
+        "missed": [],
+        "extra": [
+          {
+            "start": 0.01161,
+            "pitch": 72
+          },
+          {
+            "start": 0.01161,
+            "pitch": 48
+          },
+          {
+            "start": 0.290249,
+            "pitch": 72
+          },
+          {
+            "start": 0.824308,
+            "pitch": 48
+          },
+          {
+            "start": 1.9982,
+            "pitch": 55
+          },
+          {
+            "start": 3.008268,
+            "pitch": 72
+          },
+          {
+            "start": 3.008268,
+            "pitch": 48
+          }
+        ],
+        "shifted": [
+          {
+            "reference_start": 0.0,
+            "estimate_start": 0.01161,
+            "reference_pitch": 60,
+            "estimate_pitch": 60,
+            "onset_error_s": 0.01161
+          },
+          {
+            "reference_start": 0.0,
+            "estimate_start": 0.01161,
+            "reference_pitch": 64,
+            "estimate_pitch": 64,
+            "onset_error_s": 0.01161
+          },
+          {
+            "reference_start": 0.0,
+            "estimate_start": 0.01161,
+            "reference_pitch": 67,
+            "estimate_pitch": 67,
+            "onset_error_s": 0.01161
+          },
+          {
+            "reference_start": 1.0,
+            "estimate_start": 1.010068,
+            "reference_pitch": 65,
+            "estimate_pitch": 65,
+            "onset_error_s": 0.010067999999999966
+          },
+          {
+            "reference_start": 1.0,
+            "estimate_start": 1.010068,
+            "reference_pitch": 69,
+            "estimate_pitch": 69,
+            "onset_error_s": 0.010067999999999966
+          },
+          {
+            "reference_start": 1.0,
+            "estimate_start": 1.010068,
+            "reference_pitch": 72,
+            "estimate_pitch": 72,
+            "onset_error_s": 0.010067999999999966
+          }
+        ]
+      },
+      "nmf_notes": [
+        {
+          "start": 0.029932,
+          "end": 0.179592,
+          "pitch": 67
+        },
+        {
+          "start": 0.049887,
+          "end": 0.828118,
+          "pitch": 67
+        },
+        {
+          "start": 1.00771,
+          "end": 1.127438,
+          "pitch": 69
+        },
+        {
+          "start": 1.027664,
+          "end": 1.636281,
+          "pitch": 69
+        },
+        {
+          "start": 2.025397,
+          "end": 2.185034,
+          "pitch": 71
+        },
+        {
+          "start": 2.035374,
+          "end": 2.594104,
+          "pitch": 67
+        },
+        {
+          "start": 3.033107,
+          "end": 3.172789,
+          "pitch": 67
+        },
+        {
+          "start": 3.053061,
+          "end": 3.831293,
+          "pitch": 67
+        }
+      ],
+      "basic_pitch_notes": [
+        {
+          "start": 3.008268,
+          "end": 3.670037,
+          "pitch": 72
+        },
+        {
+          "start": 3.008268,
+          "end": 4.2286,
+          "pitch": 67
+        },
+        {
+          "start": 3.008268,
+          "end": 4.08928,
+          "pitch": 64
+        },
+        {
+          "start": 3.008268,
+          "end": 3.182418,
+          "pitch": 48
+        },
+        {
+          "start": 2.996658,
+          "end": 4.25182,
+          "pitch": 60
+        },
+        {
+          "start": 2.00981,
+          "end": 2.985048,
+          "pitch": 74
+        },
+        {
+          "start": 2.00981,
+          "end": 2.973438,
+          "pitch": 71
+        },
+        {
+          "start": 2.00981,
+          "end": 3.008268,
+          "pitch": 67
+        },
+        {
+          "start": 1.9982,
+          "end": 2.17235,
+          "pitch": 55
+        },
+        {
+          "start": 1.010068,
+          "end": 1.985306,
+          "pitch": 72
+        },
+        {
+          "start": 1.010068,
+          "end": 1.9982,
+          "pitch": 69
+        },
+        {
+          "start": 1.010068,
+          "end": 1.98659,
+          "pitch": 65
+        },
+        {
+          "start": 0.01161,
+          "end": 0.15093,
+          "pitch": 72
+        },
+        {
+          "start": 0.01161,
+          "end": 0.998458,
+          "pitch": 67
+        },
+        {
+          "start": 0.01161,
+          "end": 0.975238,
+          "pitch": 64
+        },
+        {
+          "start": 0.01161,
+          "end": 0.18576,
+          "pitch": 48
+        },
+        {
+          "start": 0.01161,
+          "end": 1.010068,
+          "pitch": 60
+        },
+        {
+          "start": 0.824308,
+          "end": 0.963628,
+          "pitch": 48
+        },
+        {
+          "start": 0.290249,
+          "end": 0.638549,
+          "pitch": 72
+        }
+      ],
+      "nmf_runtime_s": 0.8860350960001142,
+      "basic_pitch_predict_runtime_s": 0.10394136499985507,
+      "measurement": "recomputed from saved baseline note CSV files; not a new model run",
+      "nmf_label": "Naive argmax-bin decoder written for this demo, not a published transcription system."
+    },
+    {
+      "example_id": "B2_two_voices",
+      "condition": "B",
+      "polyphony": "polyphonic_piano",
+      "snr": "clean",
+      "noise_snr_db_target": null,
+      "nmf": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 15,
+        "n_estimated": 12,
+        "with_offsets": {
+          "precision": 0.4166666666666667,
+          "recall": 0.3333333333333333,
+          "f1": 0.3703703703703704,
+          "average_overlap_ratio": 0.8834901198826056
+        },
+        "without_offsets": {
+          "precision": 0.8333333333333334,
+          "recall": 0.6666666666666666,
+          "f1": 0.7407407407407408,
+          "average_overlap_ratio": 0.7001577599413029
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 10,
+          "mean_abs_onset_error_s": 0.012630499999999911,
+          "median_abs_onset_error_s": 0.012584999999999846,
+          "mean_abs_offset_error_s": 0.21206350000000004,
+          "median_abs_offset_error_s": 0.11156450000000007
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable"
+      },
+      "basic_pitch": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 15,
+        "n_estimated": 19,
+        "with_offsets": {
+          "precision": 0.631578947368421,
+          "recall": 0.8,
+          "f1": 0.7058823529411765,
+          "average_overlap_ratio": 0.9256698668817666
+        },
+        "without_offsets": {
+          "precision": 0.7894736842105263,
+          "recall": 1.0,
+          "f1": 0.8823529411764706,
+          "average_overlap_ratio": 0.8655920899087574
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 15,
+          "mean_abs_onset_error_s": 0.008462599999999976,
+          "median_abs_onset_error_s": 0.009809999999999874,
+          "mean_abs_offset_error_s": 0.10404966666666662,
+          "median_abs_offset_error_s": 0.04566899999999996
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable"
+      },
+      "nmf_errors": {
+        "n_missed": 5,
+        "n_extra": 2,
+        "n_shifted": 6,
+        "missed": [
+          {
+            "start": 0.0,
+            "pitch": 48
+          },
+          {
+            "start": 0.0,
+            "pitch": 64
+          },
+          {
+            "start": 1.0,
+            "pitch": 65
+          },
+          {
+            "start": 4.0,
+            "pitch": 48
+          },
+          {
+            "start": 4.0,
+            "pitch": 64
+          }
+        ],
+        "extra": [
+          {
+            "start": 0.009977,
+            "pitch": 60
+          },
+          {
+            "start": 4.010884,
+            "pitch": 60
+          }
+        ],
+        "shifted": [
+          {
+            "reference_start": 1.0,
+            "estimate_start": 1.017687,
+            "reference_pitch": 52,
+            "estimate_pitch": 52,
+            "onset_error_s": 0.01768700000000001
+          },
+          {
+            "reference_start": 2.0,
+            "estimate_start": 2.01542,
+            "reference_pitch": 67,
+            "estimate_pitch": 67,
+            "onset_error_s": 0.015420000000000211
+          },
+          {
+            "reference_start": 2.0,
+            "estimate_start": 2.025397,
+            "reference_pitch": 53,
+            "estimate_pitch": 53,
+            "onset_error_s": 0.025396999999999892
+          },
+          {
+            "reference_start": 3.0,
+            "estimate_start": 3.013152,
+            "reference_pitch": 55,
+            "estimate_pitch": 55,
+            "onset_error_s": 0.01315199999999983
+          },
+          {
+            "reference_start": 3.0,
+            "estimate_start": 3.013152,
+            "reference_pitch": 69,
+            "estimate_pitch": 69,
+            "onset_error_s": 0.01315199999999983
+          },
+          {
+            "reference_start": 3.5,
+            "estimate_start": 3.512018,
+            "reference_pitch": 67,
+            "estimate_pitch": 67,
+            "onset_error_s": 0.012017999999999862
+          }
+        ]
+      },
+      "basic_pitch_errors": {
+        "n_missed": 0,
+        "n_extra": 4,
+        "n_shifted": 6,
+        "missed": [],
+        "extra": [
+          {
+            "start": 0.01161,
+            "pitch": 60
+          },
+          {
+            "start": 2.625139,
+            "pitch": 43
+          },
+          {
+            "start": 3.519107,
+            "pitch": 55
+          },
+          {
+            "start": 3.9964,
+            "pitch": 60
+          }
+        ],
+        "shifted": [
+          {
+            "reference_start": 0.0,
+            "estimate_start": 0.01161,
+            "reference_pitch": 48,
+            "estimate_pitch": 48,
+            "onset_error_s": 0.01161
+          },
+          {
+            "reference_start": 0.0,
+            "estimate_start": 0.01161,
+            "reference_pitch": 64,
+            "estimate_pitch": 64,
+            "onset_error_s": 0.01161
+          },
+          {
+            "reference_start": 1.0,
+            "estimate_start": 1.010068,
+            "reference_pitch": 52,
+            "estimate_pitch": 52,
+            "onset_error_s": 0.010067999999999966
+          },
+          {
+            "reference_start": 1.0,
+            "estimate_start": 1.010068,
+            "reference_pitch": 65,
+            "estimate_pitch": 65,
+            "onset_error_s": 0.010067999999999966
+          },
+          {
+            "reference_start": 2.5,
+            "estimate_start": 2.485819,
+            "reference_pitch": 71,
+            "estimate_pitch": 71,
+            "onset_error_s": -0.014181000000000221
+          },
+          {
+            "reference_start": 3.0,
+            "estimate_start": 2.985048,
+            "reference_pitch": 69,
+            "estimate_pitch": 69,
+            "onset_error_s": -0.014952000000000076
+          }
+        ]
+      },
+      "nmf_notes": [
+        {
+          "start": 0.009977,
+          "end": 0.468934,
+          "pitch": 60
+        },
+        {
+          "start": 0.508844,
+          "end": 0.957823,
+          "pitch": 67
+        },
+        {
+          "start": 1.017687,
+          "end": 1.546485,
+          "pitch": 52
+        },
+        {
+          "start": 1.506576,
+          "end": 1.935601,
+          "pitch": 69
+        },
+        {
+          "start": 2.01542,
+          "end": 2.42449,
+          "pitch": 67
+        },
+        {
+          "start": 2.025397,
+          "end": 2.504308,
+          "pitch": 53
+        },
+        {
+          "start": 2.504308,
+          "end": 2.703855,
+          "pitch": 71
+        },
+        {
+          "start": 3.013152,
+          "end": 3.512018,
+          "pitch": 55
+        },
+        {
+          "start": 3.013152,
+          "end": 3.352381,
+          "pitch": 69
+        },
+        {
+          "start": 3.512018,
+          "end": 3.960998,
+          "pitch": 67
+        },
+        {
+          "start": 4.010884,
+          "end": 4.469841,
+          "pitch": 60
+        },
+        {
+          "start": 4.509751,
+          "end": 5.018594,
+          "pitch": 62
+        }
+      ],
+      "basic_pitch_notes": [
+        {
+          "start": 4.495629,
+          "end": 5.354767,
+          "pitch": 62
+        },
+        {
+          "start": 4.00801,
+          "end": 4.507239,
+          "pitch": 64
+        },
+        {
+          "start": 3.9964,
+          "end": 4.24021,
+          "pitch": 60
+        },
+        {
+          "start": 3.9964,
+          "end": 5.273498,
+          "pitch": 48
+        },
+        {
+          "start": 3.519107,
+          "end": 4.03123,
+          "pitch": 55
+        },
+        {
+          "start": 3.507497,
+          "end": 4.01962,
+          "pitch": 67
+        },
+        {
+          "start": 3.008268,
+          "end": 3.519107,
+          "pitch": 55
+        },
+        {
+          "start": 2.985048,
+          "end": 3.553937,
+          "pitch": 69
+        },
+        {
+          "start": 2.485819,
+          "end": 2.996658,
+          "pitch": 71
+        },
+        {
+          "start": 2.00981,
+          "end": 2.590309,
+          "pitch": 67
+        },
+        {
+          "start": 2.00981,
+          "end": 3.019878,
+          "pitch": 53
+        },
+        {
+          "start": 1.497687,
+          "end": 2.03303,
+          "pitch": 69
+        },
+        {
+          "start": 1.010068,
+          "end": 1.520907,
+          "pitch": 65
+        },
+        {
+          "start": 1.010068,
+          "end": 2.00981,
+          "pitch": 52
+        },
+        {
+          "start": 0.499229,
+          "end": 1.068118,
+          "pitch": 67
+        },
+        {
+          "start": 0.01161,
+          "end": 0.545669,
+          "pitch": 64
+        },
+        {
+          "start": 0.01161,
+          "end": 0.25542,
+          "pitch": 60
+        },
+        {
+          "start": 0.01161,
+          "end": 1.079728,
+          "pitch": 48
+        },
+        {
+          "start": 2.625139,
+          "end": 2.787678,
+          "pitch": 43
+        }
+      ],
+      "nmf_runtime_s": 0.17871630099989488,
+      "basic_pitch_predict_runtime_s": 0.12059266500000376,
+      "measurement": "recomputed from saved baseline note CSV files; not a new model run",
+      "nmf_label": "Naive argmax-bin decoder written for this demo, not a published transcription system."
+    },
+    {
+      "example_id": "B3_staggered_chord",
+      "condition": "B",
+      "polyphony": "polyphonic_piano",
+      "snr": "clean",
+      "noise_snr_db_target": null,
+      "nmf": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 6,
+        "n_estimated": 7,
+        "with_offsets": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "average_overlap_ratio": 0.0
+        },
+        "without_offsets": {
+          "precision": 0.5714285714285714,
+          "recall": 0.6666666666666666,
+          "f1": 0.6153846153846153,
+          "average_overlap_ratio": 0.33756595833333336
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 4,
+          "mean_abs_onset_error_s": 0.014342500000000005,
+          "median_abs_onset_error_s": 0.014853000000000005,
+          "mean_abs_offset_error_s": 1.13174625,
+          "median_abs_offset_error_s": 1.288889
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable"
+      },
+      "basic_pitch": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 6,
+        "n_estimated": 11,
+        "with_offsets": {
+          "precision": 0.09090909090909091,
+          "recall": 0.16666666666666666,
+          "f1": 0.11764705882352942,
+          "average_overlap_ratio": 0.9803151087828404
+        },
+        "without_offsets": {
+          "precision": 0.5454545454545454,
+          "recall": 1.0,
+          "f1": 0.7058823529411764,
+          "average_overlap_ratio": 0.48985643031043286
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 6,
+          "mean_abs_onset_error_s": 0.00946100000000007,
+          "median_abs_onset_error_s": 0.010453500000000004,
+          "mean_abs_offset_error_s": 0.8725043333333332,
+          "median_abs_offset_error_s": 0.9908319999999999
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable"
+      },
+      "nmf_errors": {
+        "n_missed": 2,
+        "n_extra": 3,
+        "n_shifted": 3,
+        "missed": [
+          {
+            "start": 0.5,
+            "pitch": 64
+          },
+          {
+            "start": 3.0,
+            "pitch": 72
+          }
+        ],
+        "extra": [
+          {
+            "start": 0.518821,
+            "pitch": 60
+          },
+          {
+            "start": 1.00771,
+            "pitch": 98
+          },
+          {
+            "start": 3.013152,
+            "pitch": 69
+          }
+        ],
+        "shifted": [
+          {
+            "reference_start": 1.0,
+            "estimate_start": 1.017687,
+            "reference_pitch": 67,
+            "estimate_pitch": 67,
+            "onset_error_s": 0.01768700000000001
+          },
+          {
+            "reference_start": 2.0,
+            "estimate_start": 2.01542,
+            "reference_pitch": 65,
+            "estimate_pitch": 65,
+            "onset_error_s": 0.015420000000000211
+          },
+          {
+            "reference_start": 2.5,
+            "estimate_start": 2.514286,
+            "reference_pitch": 69,
+            "estimate_pitch": 69,
+            "onset_error_s": 0.014285999999999799
+          }
+        ]
+      },
+      "basic_pitch_errors": {
+        "n_missed": 0,
+        "n_extra": 5,
+        "n_shifted": 4,
+        "missed": [],
+        "extra": [
+          {
+            "start": 0.510839,
+            "pitch": 60
+          },
+          {
+            "start": 1.010068,
+            "pitch": 64
+          },
+          {
+            "start": 1.010068,
+            "pitch": 60
+          },
+          {
+            "start": 2.509039,
+            "pitch": 65
+          },
+          {
+            "start": 3.008268,
+            "pitch": 69
+          }
+        ],
+        "shifted": [
+          {
+            "reference_start": 0.0,
+            "estimate_start": 0.01161,
+            "reference_pitch": 60,
+            "estimate_pitch": 60,
+            "onset_error_s": 0.01161
+          },
+          {
+            "reference_start": 0.5,
+            "estimate_start": 0.510839,
+            "reference_pitch": 64,
+            "estimate_pitch": 64,
+            "onset_error_s": 0.010839000000000043
+          },
+          {
+            "reference_start": 1.0,
+            "estimate_start": 1.010068,
+            "reference_pitch": 67,
+            "estimate_pitch": 67,
+            "onset_error_s": 0.010067999999999966
+          },
+          {
+            "reference_start": 2.5,
+            "estimate_start": 2.485819,
+            "reference_pitch": 69,
+            "estimate_pitch": 69,
+            "onset_error_s": -0.014181000000000221
+          }
+        ]
+      },
+      "nmf_notes": [
+        {
+          "start": 0.009977,
+          "end": 0.498866,
+          "pitch": 60
+        },
+        {
+          "start": 0.518821,
+          "end": 0.897959,
+          "pitch": 60
+        },
+        {
+          "start": 1.00771,
+          "end": 1.167347,
+          "pitch": 98
+        },
+        {
+          "start": 1.017687,
+          "end": 1.666213,
+          "pitch": 67
+        },
+        {
+          "start": 2.01542,
+          "end": 2.38458,
+          "pitch": 65
+        },
+        {
+          "start": 2.514286,
+          "end": 2.923356,
+          "pitch": 69
+        },
+        {
+          "start": 3.013152,
+          "end": 3.192744,
+          "pitch": 69
+        }
+      ],
+      "basic_pitch_notes": [
+        {
+          "start": 3.008268,
+          "end": 4.25182,
+          "pitch": 72
+        },
+        {
+          "start": 3.008268,
+          "end": 4.18216,
+          "pitch": 69
+        },
+        {
+          "start": 2.509039,
+          "end": 4.15894,
+          "pitch": 65
+        },
+        {
+          "start": 2.485819,
+          "end": 3.008268,
+          "pitch": 69
+        },
+        {
+          "start": 1.9982,
+          "end": 2.509039,
+          "pitch": 65
+        },
+        {
+          "start": 1.010068,
+          "end": 2.00981,
+          "pitch": 67
+        },
+        {
+          "start": 1.010068,
+          "end": 1.985306,
+          "pitch": 64
+        },
+        {
+          "start": 1.010068,
+          "end": 1.9982,
+          "pitch": 60
+        },
+        {
+          "start": 0.510839,
+          "end": 1.010068,
+          "pitch": 64
+        },
+        {
+          "start": 0.510839,
+          "end": 1.010068,
+          "pitch": 60
+        },
+        {
+          "start": 0.01161,
+          "end": 0.499229,
+          "pitch": 60
+        }
+      ],
+      "nmf_runtime_s": 0.2640981230001671,
+      "basic_pitch_predict_runtime_s": 0.11639571799992154,
+      "measurement": "recomputed from saved baseline note CSV files; not a new model run",
+      "nmf_label": "Naive argmax-bin decoder written for this demo, not a published transcription system."
+    },
+    {
+      "example_id": "C1_piano_bass",
+      "condition": "C",
+      "polyphony": "multi_instrument",
+      "snr": "clean",
+      "noise_snr_db_target": null,
+      "nmf": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 12,
+        "n_estimated": 10,
+        "with_offsets": {
+          "precision": 0.3,
+          "recall": 0.25,
+          "f1": 0.2727272727272727,
+          "average_overlap_ratio": 0.9175826248206499
+        },
+        "without_offsets": {
+          "precision": 0.7,
+          "recall": 0.5833333333333334,
+          "f1": 0.6363636363636365,
+          "average_overlap_ratio": 0.6284294106374214
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 7,
+          "mean_abs_onset_error_s": 0.01765471428571426,
+          "median_abs_onset_error_s": 0.01655300000000004,
+          "mean_abs_offset_error_s": 0.30207314285714293,
+          "median_abs_offset_error_s": 0.23287999999999998
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable"
+      },
+      "basic_pitch": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 12,
+        "n_estimated": 15,
+        "with_offsets": {
+          "precision": 0.7333333333333333,
+          "recall": 0.9166666666666666,
+          "f1": 0.8148148148148148,
+          "average_overlap_ratio": 0.9487600345578074
+        },
+        "without_offsets": {
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.888888888888889,
+          "average_overlap_ratio": 0.9157522706702612
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 12,
+          "mean_abs_onset_error_s": 0.006747499999999992,
+          "median_abs_onset_error_s": 0.0029565000000000285,
+          "mean_abs_offset_error_s": 0.058999416666666644,
+          "median_abs_offset_error_s": 0.024505500000000124
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable"
+      },
+      "nmf_errors": {
+        "n_missed": 5,
+        "n_extra": 3,
+        "n_shifted": 5,
+        "missed": [
+          {
+            "start": 0.0,
+            "pitch": 64
+          },
+          {
+            "start": 1.0,
+            "pitch": 41
+          },
+          {
+            "start": 2.0,
+            "pitch": 65
+          },
+          {
+            "start": 2.5,
+            "pitch": 64
+          },
+          {
+            "start": 3.0,
+            "pitch": 62
+          }
+        ],
+        "extra": [
+          {
+            "start": 0.0,
+            "pitch": 48
+          },
+          {
+            "start": 1.057596,
+            "pitch": 41
+          },
+          {
+            "start": 3.003175,
+            "pitch": 48
+          }
+        ],
+        "shifted": [
+          {
+            "reference_start": 0.0,
+            "estimate_start": 0.029932,
+            "reference_pitch": 36,
+            "estimate_pitch": 36,
+            "onset_error_s": 0.029932
+          },
+          {
+            "reference_start": 1.5,
+            "estimate_start": 1.516553,
+            "reference_pitch": 67,
+            "estimate_pitch": 67,
+            "onset_error_s": 0.01655300000000004
+          },
+          {
+            "reference_start": 2.0,
+            "estimate_start": 2.025397,
+            "reference_pitch": 43,
+            "estimate_pitch": 43,
+            "onset_error_s": 0.025396999999999892
+          },
+          {
+            "reference_start": 3.0,
+            "estimate_start": 3.023129,
+            "reference_pitch": 36,
+            "estimate_pitch": 36,
+            "onset_error_s": 0.023128999999999955
+          },
+          {
+            "reference_start": 3.5,
+            "estimate_start": 3.512018,
+            "reference_pitch": 60,
+            "estimate_pitch": 60,
+            "onset_error_s": 0.012017999999999862
+          }
+        ]
+      },
+      "basic_pitch_errors": {
+        "n_missed": 0,
+        "n_extra": 3,
+        "n_shifted": 2,
+        "missed": [],
+        "extra": [
+          {
+            "start": 0.603719,
+            "pitch": 48
+          },
+          {
+            "start": 1.9982,
+            "pitch": 55
+          },
+          {
+            "start": 2.845728,
+            "pitch": 36
+          }
+        ],
+        "shifted": [
+          {
+            "reference_start": 0.0,
+            "estimate_start": 0.03483,
+            "reference_pitch": 36,
+            "estimate_pitch": 36,
+            "onset_error_s": 0.03483
+          },
+          {
+            "reference_start": 0.0,
+            "estimate_start": 0.01161,
+            "reference_pitch": 64,
+            "estimate_pitch": 64,
+            "onset_error_s": 0.01161
+          }
+        ]
+      },
+      "nmf_notes": [
+        {
+          "start": 0.0,
+          "end": 0.119728,
+          "pitch": 48
+        },
+        {
+          "start": 0.029932,
+          "end": 0.488889,
+          "pitch": 36
+        },
+        {
+          "start": 0.508844,
+          "end": 0.977778,
+          "pitch": 67
+        },
+        {
+          "start": 1.00771,
+          "end": 1.26712,
+          "pitch": 69
+        },
+        {
+          "start": 1.057596,
+          "end": 1.626304,
+          "pitch": 41
+        },
+        {
+          "start": 1.516553,
+          "end": 1.955556,
+          "pitch": 67
+        },
+        {
+          "start": 2.025397,
+          "end": 2.204989,
+          "pitch": 43
+        },
+        {
+          "start": 3.003175,
+          "end": 3.112925,
+          "pitch": 48
+        },
+        {
+          "start": 3.023129,
+          "end": 3.512018,
+          "pitch": 36
+        },
+        {
+          "start": 3.512018,
+          "end": 4.020862,
+          "pitch": 60
+        }
+      ],
+      "basic_pitch_notes": [
+        {
+          "start": 3.507497,
+          "end": 4.391139,
+          "pitch": 60
+        },
+        {
+          "start": 2.996658,
+          "end": 3.542327,
+          "pitch": 62
+        },
+        {
+          "start": 2.996658,
+          "end": 4.08928,
+          "pitch": 36
+        },
+        {
+          "start": 2.845728,
+          "end": 2.996658,
+          "pitch": 36
+        },
+        {
+          "start": 2.497429,
+          "end": 3.008268,
+          "pitch": 64
+        },
+        {
+          "start": 2.00981,
+          "end": 2.497429,
+          "pitch": 65
+        },
+        {
+          "start": 1.9982,
+          "end": 2.13752,
+          "pitch": 55
+        },
+        {
+          "start": 1.9982,
+          "end": 2.973438,
+          "pitch": 43
+        },
+        {
+          "start": 1.497687,
+          "end": 2.02142,
+          "pitch": 67
+        },
+        {
+          "start": 0.998458,
+          "end": 1.532517,
+          "pitch": 69
+        },
+        {
+          "start": 0.998458,
+          "end": 1.98659,
+          "pitch": 41
+        },
+        {
+          "start": 0.499229,
+          "end": 1.044898,
+          "pitch": 67
+        },
+        {
+          "start": 0.03483,
+          "end": 0.986848,
+          "pitch": 36
+        },
+        {
+          "start": 0.01161,
+          "end": 0.522449,
+          "pitch": 64
+        },
+        {
+          "start": 0.603719,
+          "end": 0.940408,
+          "pitch": 48
+        }
+      ],
+      "nmf_runtime_s": 0.1893937760000881,
+      "basic_pitch_predict_runtime_s": 0.11417771500009621,
+      "measurement": "recomputed from saved baseline note CSV files; not a new model run",
+      "nmf_label": "Naive argmax-bin decoder written for this demo, not a published transcription system."
+    },
+    {
+      "example_id": "C2_flute_piano",
+      "condition": "C",
+      "polyphony": "multi_instrument",
+      "snr": "clean",
+      "noise_snr_db_target": null,
+      "nmf": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 28,
+        "n_estimated": 16,
+        "with_offsets": {
+          "precision": 0.375,
+          "recall": 0.21428571428571427,
+          "f1": 0.2727272727272727,
+          "average_overlap_ratio": 0.866842833821411
+        },
+        "without_offsets": {
+          "precision": 0.375,
+          "recall": 0.21428571428571427,
+          "f1": 0.2727272727272727,
+          "average_overlap_ratio": 0.7589519945839863
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 6,
+          "mean_abs_onset_error_s": 0.03775516666666666,
+          "median_abs_onset_error_s": 0.039342500000000016,
+          "mean_abs_offset_error_s": 0.27702200000000005,
+          "median_abs_offset_error_s": 0.037528500000000076
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable"
+      },
+      "basic_pitch": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 28,
+        "n_estimated": 38,
+        "with_offsets": {
+          "precision": 0.39473684210526316,
+          "recall": 0.5357142857142857,
+          "f1": 0.45454545454545453,
+          "average_overlap_ratio": 0.8757512196762917
+        },
+        "without_offsets": {
+          "precision": 0.5789473684210527,
+          "recall": 0.7857142857142857,
+          "f1": 0.6666666666666667,
+          "average_overlap_ratio": 0.7929812508943772
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 22,
+          "mean_abs_onset_error_s": 0.010124045454545462,
+          "median_abs_onset_error_s": 0.007624499999999923,
+          "mean_abs_offset_error_s": 0.2502650454545454,
+          "median_abs_offset_error_s": 0.09534299999999996
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable"
+      },
+      "nmf_errors": {
+        "n_missed": 22,
+        "n_extra": 10,
+        "n_shifted": 6,
+        "missed": [
+          {
+            "start": 0.0,
+            "pitch": 60
+          },
+          {
+            "start": 0.0,
+            "pitch": 64
+          },
+          {
+            "start": 0.0,
+            "pitch": 67
+          },
+          {
+            "start": 1.0,
+            "pitch": 67
+          },
+          {
+            "start": 1.5,
+            "pitch": 64
+          },
+          {
+            "start": 2.0,
+            "pitch": 53
+          },
+          {
+            "start": 2.0,
+            "pitch": 60
+          },
+          {
+            "start": 2.0,
+            "pitch": 57
+          }
+        ],
+        "extra": [
+          {
+            "start": 1.067574,
+            "pitch": 67
+          },
+          {
+            "start": 1.666213,
+            "pitch": 76
+          },
+          {
+            "start": 2.564172,
+            "pitch": 72
+          },
+          {
+            "start": 3.611791,
+            "pitch": 77
+          },
+          {
+            "start": 4.559637,
+            "pitch": 74
+          },
+          {
+            "start": 5.55737,
+            "pitch": 67
+          },
+          {
+            "start": 6.165986,
+            "pitch": 76
+          },
+          {
+            "start": 6.555102,
+            "pitch": 67
+          }
+        ],
+        "shifted": [
+          {
+            "reference_start": 0.0,
+            "estimate_start": 0.039909,
+            "reference_pitch": 67,
+            "estimate_pitch": 67,
+            "onset_error_s": 0.039909
+          },
+          {
+            "reference_start": 0.5,
+            "estimate_start": 0.538776,
+            "reference_pitch": 69,
+            "estimate_pitch": 69,
+            "onset_error_s": 0.03877600000000003
+          },
+          {
+            "reference_start": 2.0,
+            "estimate_start": 2.045351,
+            "reference_pitch": 69,
+            "estimate_pitch": 69,
+            "onset_error_s": 0.04535100000000014
+          },
+          {
+            "reference_start": 3.0,
+            "estimate_start": 3.043084,
+            "reference_pitch": 69,
+            "estimate_pitch": 69,
+            "onset_error_s": 0.0430839999999999
+          },
+          {
+            "reference_start": 4.0,
+            "estimate_start": 4.020862,
+            "reference_pitch": 71,
+            "estimate_pitch": 71,
+            "onset_error_s": 0.020862000000000158
+          },
+          {
+            "reference_start": 5.0,
+            "estimate_start": 5.038549,
+            "reference_pitch": 71,
+            "estimate_pitch": 71,
+            "onset_error_s": 0.03854899999999972
+          }
+        ]
+      },
+      "basic_pitch_errors": {
+        "n_missed": 6,
+        "n_extra": 16,
+        "n_shifted": 9,
+        "missed": [
+          {
+            "start": 0.0,
+            "pitch": 67
+          },
+          {
+            "start": 0.0,
+            "pitch": 67
+          },
+          {
+            "start": 1.0,
+            "pitch": 67
+          },
+          {
+            "start": 1.5,
+            "pitch": 64
+          },
+          {
+            "start": 5.5,
+            "pitch": 67
+          },
+          {
+            "start": 7.5,
+            "pitch": 60
+          }
+        ],
+        "extra": [
+          {
+            "start": 0.05805,
+            "pitch": 67
+          },
+          {
+            "start": 1.056508,
+            "pitch": 67
+          },
+          {
+            "start": 1.555737,
+            "pitch": 64
+          },
+          {
+            "start": 2.00981,
+            "pitch": 65
+          },
+          {
+            "start": 2.00981,
+            "pitch": 41
+          },
+          {
+            "start": 3.9964,
+            "pitch": 43
+          },
+          {
+            "start": 5.006468,
+            "pitch": 59
+          },
+          {
+            "start": 5.470867,
+            "pitch": 71
+          }
+        ],
+        "shifted": [
+          {
+            "reference_start": 0.0,
+            "estimate_start": 0.01161,
+            "reference_pitch": 60,
+            "estimate_pitch": 60,
+            "onset_error_s": 0.01161
+          },
+          {
+            "reference_start": 0.0,
+            "estimate_start": 0.01161,
+            "reference_pitch": 64,
+            "estimate_pitch": 64,
+            "onset_error_s": 0.01161
+          },
+          {
+            "reference_start": 0.5,
+            "estimate_start": 0.510839,
+            "reference_pitch": 69,
+            "estimate_pitch": 69,
+            "onset_error_s": 0.010839000000000043
+          },
+          {
+            "reference_start": 2.0,
+            "estimate_start": 2.02142,
+            "reference_pitch": 69,
+            "estimate_pitch": 69,
+            "onset_error_s": 0.021419999999999995
+          },
+          {
+            "reference_start": 3.0,
+            "estimate_start": 3.019878,
+            "reference_pitch": 69,
+            "estimate_pitch": 69,
+            "onset_error_s": 0.01987799999999984
+          },
+          {
+            "reference_start": 3.5,
+            "estimate_start": 3.519107,
+            "reference_pitch": 65,
+            "estimate_pitch": 65,
+            "onset_error_s": 0.019106999999999985
+          },
+          {
+            "reference_start": 6.0,
+            "estimate_start": 5.98299,
+            "reference_pitch": 48,
+            "estimate_pitch": 48,
+            "onset_error_s": -0.01700999999999997
+          },
+          {
+            "reference_start": 6.5,
+            "estimate_start": 6.528659,
+            "reference_pitch": 67,
+            "estimate_pitch": 67,
+            "onset_error_s": 0.028659000000000212
+          }
+        ]
+      },
+      "nmf_notes": [
+        {
+          "start": 0.039909,
+          "end": 0.518821,
+          "pitch": 67
+        },
+        {
+          "start": 0.538776,
+          "end": 1.037642,
+          "pitch": 69
+        },
+        {
+          "start": 1.067574,
+          "end": 1.536508,
+          "pitch": 67
+        },
+        {
+          "start": 1.666213,
+          "end": 2.025397,
+          "pitch": 76
+        },
+        {
+          "start": 2.045351,
+          "end": 2.53424,
+          "pitch": 69
+        },
+        {
+          "start": 2.564172,
+          "end": 3.033107,
+          "pitch": 72
+        },
+        {
+          "start": 3.043084,
+          "end": 3.531973,
+          "pitch": 69
+        },
+        {
+          "start": 3.611791,
+          "end": 4.030839,
+          "pitch": 77
+        },
+        {
+          "start": 4.020862,
+          "end": 4.539683,
+          "pitch": 71
+        },
+        {
+          "start": 4.559637,
+          "end": 5.028571,
+          "pitch": 74
+        },
+        {
+          "start": 5.038549,
+          "end": 5.537415,
+          "pitch": 71
+        },
+        {
+          "start": 5.55737,
+          "end": 6.036281,
+          "pitch": 67
+        },
+        {
+          "start": 6.165986,
+          "end": 6.52517,
+          "pitch": 76
+        },
+        {
+          "start": 6.555102,
+          "end": 7.024036,
+          "pitch": 67
+        },
+        {
+          "start": 7.163719,
+          "end": 7.512925,
+          "pitch": 76
+        },
+        {
+          "start": 7.582766,
+          "end": 8.021769,
+          "pitch": 60
+        }
+      ],
+      "basic_pitch_notes": [
+        {
+          "start": 7.96958,
+          "end": 8.283049,
+          "pitch": 60
+        },
+        {
+          "start": 7.550337,
+          "end": 7.96958,
+          "pitch": 60
+        },
+        {
+          "start": 7.294917,
+          "end": 7.608387,
+          "pitch": 64
+        },
+        {
+          "start": 7.016278,
+          "end": 7.294917,
+          "pitch": 64
+        },
+        {
+          "start": 6.528659,
+          "end": 7.085938,
+          "pitch": 67
+        },
+        {
+          "start": 6.284849,
+          "end": 6.609929,
+          "pitch": 64
+        },
+        {
+          "start": 6.00621,
+          "end": 6.284849,
+          "pitch": 64
+        },
+        {
+          "start": 6.00621,
+          "end": 6.296459,
+          "pitch": 60
+        },
+        {
+          "start": 6.00621,
+          "end": 8.05085,
+          "pitch": 52
+        },
+        {
+          "start": 5.9946,
+          "end": 7.643217,
+          "pitch": 55
+        },
+        {
+          "start": 5.98299,
+          "end": 7.945076,
+          "pitch": 48
+        },
+        {
+          "start": 5.552137,
+          "end": 6.05265,
+          "pitch": 67
+        },
+        {
+          "start": 5.470867,
+          "end": 5.621797,
+          "pitch": 71
+        },
+        {
+          "start": 5.006468,
+          "end": 5.470867,
+          "pitch": 71
+        },
+        {
+          "start": 5.006468,
+          "end": 5.795946,
+          "pitch": 59
+        },
+        {
+          "start": 4.507239,
+          "end": 5.099348,
+          "pitch": 74
+        },
+        {
+          "start": 4.00801,
+          "end": 4.565289,
+          "pitch": 71
+        },
+        {
+          "start": 3.9964,
+          "end": 5.517307,
+          "pitch": 62
+        },
+        {
+          "start": 3.9964,
+          "end": 5.006468,
+          "pitch": 59
+        },
+        {
+          "start": 3.9964,
+          "end": 5.9946,
+          "pitch": 55
+        },
+        {
+          "start": 3.9964,
+          "end": 4.681389,
+          "pitch": 43
+        },
+        {
+          "start": 3.519107,
+          "end": 4.08928,
+          "pitch": 65
+        },
+        {
+          "start": 3.019878,
+          "end": 3.623597,
+          "pitch": 69
+        },
+        {
+          "start": 2.497429,
+          "end": 3.077928,
+          "pitch": 72
+        },
+        {
+          "start": 2.02142,
+          "end": 2.567089,
+          "pitch": 69
+        },
+        {
+          "start": 2.00981,
+          "end": 2.16074,
+          "pitch": 65
+        },
+        {
+          "start": 2.00981,
+          "end": 3.948676,
+          "pitch": 53
+        },
+        {
+          "start": 2.00981,
+          "end": 2.358109,
+          "pitch": 41
+        },
+        {
+          "start": 1.9982,
+          "end": 3.519107,
+          "pitch": 60
+        },
+        {
+          "start": 1.9982,
+          "end": 3.646817,
+          "pitch": 57
+        },
+        {
+          "start": 1.555737,
+          "end": 2.00981,
+          "pitch": 64
+        },
+        {
+          "start": 1.056508,
+          "end": 1.637007,
+          "pitch": 67
+        },
+        {
+          "start": 0.510839,
+          "end": 1.091338,
+          "pitch": 69
+        },
+        {
+          "start": 0.05805,
+          "end": 0.615329,
+          "pitch": 67
+        },
+        {
+          "start": 0.01161,
+          "end": 0.824308,
+          "pitch": 64
+        },
+        {
+          "start": 0.01161,
+          "end": 1.648617,
+          "pitch": 60
+        },
+        {
+          "start": 6.23841,
+          "end": 6.865348,
+          "pitch": 36
+        },
+        {
+          "start": 7.004668,
+          "end": 7.225258,
+          "pitch": 60
+        }
+      ],
+      "nmf_runtime_s": 0.08141780399978416,
+      "basic_pitch_predict_runtime_s": 0.15181364499994743,
+      "measurement": "recomputed from saved baseline note CSV files; not a new model run",
+      "nmf_label": "Naive argmax-bin decoder written for this demo, not a published transcription system."
+    },
+    {
+      "example_id": "A1_scale_piano__snr20db",
+      "condition": "D",
+      "polyphony": "monophonic",
+      "snr": "20 dB",
+      "noise_snr_db_target": 20.0,
+      "nmf": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 15,
+        "n_estimated": 15,
+        "with_offsets": {
+          "precision": 0.5333333333333333,
+          "recall": 0.5333333333333333,
+          "f1": 0.5333333333333333,
+          "average_overlap_ratio": 0.9079832026730718
+        },
+        "without_offsets": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "average_overlap_ratio": 0.7303651747589718
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 15,
+          "mean_abs_onset_error_s": 0.013348533333333279,
+          "median_abs_onset_error_s": 0.0140589999999996,
+          "mean_abs_offset_error_s": 0.12196513333333332,
+          "median_abs_offset_error_s": 0.06666699999999981
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable"
+      },
+      "basic_pitch": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 15,
+        "n_estimated": 16,
+        "with_offsets": {
+          "precision": 0.875,
+          "recall": 0.9333333333333333,
+          "f1": 0.9032258064516129,
+          "average_overlap_ratio": 0.9210949633207977
+        },
+        "without_offsets": {
+          "precision": 0.9375,
+          "recall": 1.0,
+          "f1": 0.967741935483871,
+          "average_overlap_ratio": 0.909238902500783
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 15,
+          "mean_abs_onset_error_s": 0.00903380000000002,
+          "median_abs_onset_error_s": 0.008268000000000164,
+          "mean_abs_offset_error_s": 0.04316360000000004,
+          "median_abs_offset_error_s": 0.04129800000000028
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable"
+      },
+      "nmf_errors": {
+        "n_missed": 0,
+        "n_extra": 0,
+        "n_shifted": 11,
+        "missed": [],
+        "extra": [],
+        "shifted": [
+          {
+            "reference_start": 1.0,
+            "estimate_start": 1.017687,
+            "reference_pitch": 64,
+            "estimate_pitch": 64,
+            "onset_error_s": 0.01768700000000001
+          },
+          {
+            "reference_start": 1.5,
+            "estimate_start": 1.516553,
+            "reference_pitch": 65,
+            "estimate_pitch": 65,
+            "onset_error_s": 0.01655300000000004
+          },
+          {
+            "reference_start": 2.0,
+            "estimate_start": 2.01542,
+            "reference_pitch": 67,
+            "estimate_pitch": 67,
+            "onset_error_s": 0.015420000000000211
+          },
+          {
+            "reference_start": 2.5,
+            "estimate_start": 2.514286,
+            "reference_pitch": 69,
+            "estimate_pitch": 69,
+            "onset_error_s": 0.014285999999999799
+          },
+          {
+            "reference_start": 3.0,
+            "estimate_start": 3.013152,
+            "reference_pitch": 71,
+            "estimate_pitch": 71,
+            "onset_error_s": 0.01315199999999983
+          },
+          {
+            "reference_start": 3.5,
+            "estimate_start": 3.512018,
+            "reference_pitch": 72,
+            "estimate_pitch": 72,
+            "onset_error_s": 0.012017999999999862
+          },
+          {
+            "reference_start": 4.0,
+            "estimate_start": 4.010884,
+            "reference_pitch": 71,
+            "estimate_pitch": 71,
+            "onset_error_s": 0.010883999999999894
+          },
+          {
+            "reference_start": 5.5,
+            "estimate_start": 5.51746,
+            "reference_pitch": 65,
+            "estimate_pitch": 65,
+            "onset_error_s": 0.01745999999999981
+          }
+        ]
+      },
+      "basic_pitch_errors": {
+        "n_missed": 0,
+        "n_extra": 1,
+        "n_shifted": 6,
+        "missed": [],
+        "extra": [
+          {
+            "start": 9.478877,
+            "pitch": 48
+          }
+        ],
+        "shifted": [
+          {
+            "reference_start": 0.0,
+            "estimate_start": 0.01161,
+            "reference_pitch": 60,
+            "estimate_pitch": 60,
+            "onset_error_s": 0.01161
+          },
+          {
+            "reference_start": 1.0,
+            "estimate_start": 1.010068,
+            "reference_pitch": 64,
+            "estimate_pitch": 64,
+            "onset_error_s": 0.010067999999999966
+          },
+          {
+            "reference_start": 2.5,
+            "estimate_start": 2.485819,
+            "reference_pitch": 69,
+            "estimate_pitch": 69,
+            "onset_error_s": -0.014181000000000221
+          },
+          {
+            "reference_start": 4.0,
+            "estimate_start": 3.98479,
+            "reference_pitch": 71,
+            "estimate_pitch": 71,
+            "onset_error_s": -0.015210000000000168
+          },
+          {
+            "reference_start": 4.5,
+            "estimate_start": 4.484019,
+            "reference_pitch": 69,
+            "estimate_pitch": 69,
+            "onset_error_s": -0.015981000000000023
+          },
+          {
+            "reference_start": 5.5,
+            "estimate_start": 5.517307,
+            "reference_pitch": 65,
+            "estimate_pitch": 65,
+            "onset_error_s": 0.01730699999999974
+          }
+        ]
+      },
+      "nmf_notes": [
+        {
+          "start": 0.009977,
+          "end": 0.528798,
+          "pitch": 60
+        },
+        {
+          "start": 0.508844,
+          "end": 1.027664,
+          "pitch": 62
+        },
+        {
+          "start": 1.017687,
+          "end": 1.356916,
+          "pitch": 64
+        },
+        {
+          "start": 1.516553,
+          "end": 1.835828,
+          "pitch": 65
+        },
+        {
+          "start": 2.01542,
+          "end": 2.474376,
+          "pitch": 67
+        },
+        {
+          "start": 2.514286,
+          "end": 2.933333,
+          "pitch": 69
+        },
+        {
+          "start": 3.013152,
+          "end": 3.192744,
+          "pitch": 71
+        },
+        {
+          "start": 3.512018,
+          "end": 3.671655,
+          "pitch": 72
+        },
+        {
+          "start": 4.010884,
+          "end": 4.190476,
+          "pitch": 71
+        },
+        {
+          "start": 4.509751,
+          "end": 4.938776,
+          "pitch": 69
+        },
+        {
+          "start": 5.008617,
+          "end": 5.477551,
+          "pitch": 67
+        },
+        {
+          "start": 5.51746,
+          "end": 5.836735,
+          "pitch": 65
+        },
+        {
+          "start": 6.016327,
+          "end": 6.365533,
+          "pitch": 64
+        },
+        {
+          "start": 6.515193,
+          "end": 7.024036,
+          "pitch": 62
+        },
+        {
+          "start": 7.014059,
+          "end": 7.522902,
+          "pitch": 60
+        }
+      ],
+      "basic_pitch_notes": [
+        {
+          "start": 9.478877,
+          "end": 9.618197,
+          "pitch": 48
+        },
+        {
+          "start": 7.004668,
+          "end": 7.666437,
+          "pitch": 60
+        },
+        {
+          "start": 6.493829,
+          "end": 7.085938,
+          "pitch": 62
+        },
+        {
+          "start": 6.00621,
+          "end": 6.505439,
+          "pitch": 64
+        },
+        {
+          "start": 5.517307,
+          "end": 6.00621,
+          "pitch": 65
+        },
+        {
+          "start": 5.006468,
+          "end": 5.563747,
+          "pitch": 67
+        },
+        {
+          "start": 4.484019,
+          "end": 5.041298,
+          "pitch": 69
+        },
+        {
+          "start": 3.98479,
+          "end": 4.495629,
+          "pitch": 71
+        },
+        {
+          "start": 3.507497,
+          "end": 3.98479,
+          "pitch": 72
+        },
+        {
+          "start": 3.008268,
+          "end": 3.495887,
+          "pitch": 71
+        },
+        {
+          "start": 2.485819,
+          "end": 3.043098,
+          "pitch": 69
+        },
+        {
+          "start": 1.9982,
+          "end": 2.567089,
+          "pitch": 67
+        },
+        {
+          "start": 1.509297,
+          "end": 2.00981,
+          "pitch": 65
+        },
+        {
+          "start": 1.010068,
+          "end": 1.509297,
+          "pitch": 64
+        },
+        {
+          "start": 0.499229,
+          "end": 1.068118,
+          "pitch": 62
+        },
+        {
+          "start": 0.01161,
+          "end": 0.557279,
+          "pitch": 60
+        }
+      ],
+      "nmf_runtime_s": 0.08132710499990026,
+      "basic_pitch_predict_runtime_s": 0.13606500599985338,
+      "measurement": "recomputed from saved baseline note CSV files; not a new model run",
+      "nmf_label": "Naive argmax-bin decoder written for this demo, not a published transcription system."
+    },
+    {
+      "example_id": "A1_scale_piano__snr10db",
+      "condition": "D",
+      "polyphony": "monophonic",
+      "snr": "10 dB",
+      "noise_snr_db_target": 10.0,
+      "nmf": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 15,
+        "n_estimated": 15,
+        "with_offsets": {
+          "precision": 0.5333333333333333,
+          "recall": 0.5333333333333333,
+          "f1": 0.5333333333333333,
+          "average_overlap_ratio": 0.9052219597868676
+        },
+        "without_offsets": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "average_overlap_ratio": 0.7421955785529962
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 15,
+          "mean_abs_onset_error_s": 0.013348533333333279,
+          "median_abs_onset_error_s": 0.0140589999999996,
+          "mean_abs_offset_error_s": 0.11597879999999991,
+          "median_abs_offset_error_s": 0.08117899999999967
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable"
+      },
+      "basic_pitch": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 15,
+        "n_estimated": 15,
+        "with_offsets": {
+          "precision": 0.9333333333333333,
+          "recall": 0.9333333333333333,
+          "f1": 0.9333333333333333,
+          "average_overlap_ratio": 0.9289423735229166
+        },
+        "without_offsets": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "average_overlap_ratio": 0.9202746450492749
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 15,
+          "mean_abs_onset_error_s": 0.005814999999999989,
+          "median_abs_onset_error_s": 0.004667999999999672,
+          "mean_abs_offset_error_s": 0.03760040000000001,
+          "median_abs_offset_error_s": 0.032258999999999816
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable"
+      },
+      "nmf_errors": {
+        "n_missed": 0,
+        "n_extra": 0,
+        "n_shifted": 11,
+        "missed": [],
+        "extra": [],
+        "shifted": [
+          {
+            "reference_start": 1.0,
+            "estimate_start": 1.017687,
+            "reference_pitch": 64,
+            "estimate_pitch": 64,
+            "onset_error_s": 0.01768700000000001
+          },
+          {
+            "reference_start": 1.5,
+            "estimate_start": 1.516553,
+            "reference_pitch": 65,
+            "estimate_pitch": 65,
+            "onset_error_s": 0.01655300000000004
+          },
+          {
+            "reference_start": 2.0,
+            "estimate_start": 2.01542,
+            "reference_pitch": 67,
+            "estimate_pitch": 67,
+            "onset_error_s": 0.015420000000000211
+          },
+          {
+            "reference_start": 2.5,
+            "estimate_start": 2.514286,
+            "reference_pitch": 69,
+            "estimate_pitch": 69,
+            "onset_error_s": 0.014285999999999799
+          },
+          {
+            "reference_start": 3.0,
+            "estimate_start": 3.013152,
+            "reference_pitch": 71,
+            "estimate_pitch": 71,
+            "onset_error_s": 0.01315199999999983
+          },
+          {
+            "reference_start": 3.5,
+            "estimate_start": 3.512018,
+            "reference_pitch": 72,
+            "estimate_pitch": 72,
+            "onset_error_s": 0.012017999999999862
+          },
+          {
+            "reference_start": 4.0,
+            "estimate_start": 4.010884,
+            "reference_pitch": 71,
+            "estimate_pitch": 71,
+            "onset_error_s": 0.010883999999999894
+          },
+          {
+            "reference_start": 5.5,
+            "estimate_start": 5.51746,
+            "reference_pitch": 65,
+            "estimate_pitch": 65,
+            "onset_error_s": 0.01745999999999981
+          }
+        ]
+      },
+      "basic_pitch_errors": {
+        "n_missed": 0,
+        "n_extra": 0,
+        "n_shifted": 2,
+        "missed": [],
+        "extra": [],
+        "shifted": [
+          {
+            "reference_start": 0.0,
+            "estimate_start": 0.01161,
+            "reference_pitch": 60,
+            "estimate_pitch": 60,
+            "onset_error_s": 0.01161
+          },
+          {
+            "reference_start": 6.5,
+            "estimate_start": 6.482219,
+            "reference_pitch": 62,
+            "estimate_pitch": 62,
+            "onset_error_s": -0.01778100000000027
+          }
+        ]
+      },
+      "nmf_notes": [
+        {
+          "start": 0.009977,
+          "end": 0.518821,
+          "pitch": 60
+        },
+        {
+          "start": 0.508844,
+          "end": 1.027664,
+          "pitch": 62
+        },
+        {
+          "start": 1.017687,
+          "end": 1.386848,
+          "pitch": 64
+        },
+        {
+          "start": 1.516553,
+          "end": 1.875737,
+          "pitch": 65
+        },
+        {
+          "start": 2.01542,
+          "end": 2.474376,
+          "pitch": 67
+        },
+        {
+          "start": 2.514286,
+          "end": 2.933333,
+          "pitch": 69
+        },
+        {
+          "start": 3.013152,
+          "end": 3.192744,
+          "pitch": 71
+        },
+        {
+          "start": 3.512018,
+          "end": 3.681633,
+          "pitch": 72
+        },
+        {
+          "start": 4.010884,
+          "end": 4.190476,
+          "pitch": 71
+        },
+        {
+          "start": 4.509751,
+          "end": 4.918821,
+          "pitch": 69
+        },
+        {
+          "start": 5.008617,
+          "end": 5.477551,
+          "pitch": 67
+        },
+        {
+          "start": 5.51746,
+          "end": 5.846712,
+          "pitch": 65
+        },
+        {
+          "start": 6.016327,
+          "end": 6.37551,
+          "pitch": 64
+        },
+        {
+          "start": 6.515193,
+          "end": 7.024036,
+          "pitch": 62
+        },
+        {
+          "start": 7.014059,
+          "end": 7.522902,
+          "pitch": 60
+        }
+      ],
+      "basic_pitch_notes": [
+        {
+          "start": 7.004668,
+          "end": 7.619997,
+          "pitch": 60
+        },
+        {
+          "start": 6.482219,
+          "end": 7.062718,
+          "pitch": 62
+        },
+        {
+          "start": 6.00621,
+          "end": 6.482219,
+          "pitch": 64
+        },
+        {
+          "start": 5.505697,
+          "end": 5.9946,
+          "pitch": 65
+        },
+        {
+          "start": 5.006468,
+          "end": 5.540527,
+          "pitch": 67
+        },
+        {
+          "start": 4.495629,
+          "end": 5.018078,
+          "pitch": 69
+        },
+        {
+          "start": 3.9964,
+          "end": 4.472409,
+          "pitch": 71
+        },
+        {
+          "start": 3.507497,
+          "end": 3.948676,
+          "pitch": 72
+        },
+        {
+          "start": 2.996658,
+          "end": 3.461057,
+          "pitch": 71
+        },
+        {
+          "start": 2.497429,
+          "end": 3.031488,
+          "pitch": 69
+        },
+        {
+          "start": 1.9982,
+          "end": 2.532259,
+          "pitch": 67
+        },
+        {
+          "start": 1.509297,
+          "end": 1.98659,
+          "pitch": 65
+        },
+        {
+          "start": 0.998458,
+          "end": 1.486077,
+          "pitch": 64
+        },
+        {
+          "start": 0.499229,
+          "end": 1.044898,
+          "pitch": 62
+        },
+        {
+          "start": 0.01161,
+          "end": 0.545669,
+          "pitch": 60
+        }
+      ],
+      "nmf_runtime_s": 0.25817745199992714,
+      "basic_pitch_predict_runtime_s": 0.12866712100003497,
+      "measurement": "recomputed from saved baseline note CSV files; not a new model run",
+      "nmf_label": "Naive argmax-bin decoder written for this demo, not a published transcription system."
+    },
+    {
+      "example_id": "A1_scale_piano__snr00db",
+      "condition": "D",
+      "polyphony": "monophonic",
+      "snr": "0 dB",
+      "noise_snr_db_target": 0.0,
+      "nmf": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 15,
+        "n_estimated": 16,
+        "with_offsets": {
+          "precision": 0.5625,
+          "recall": 0.6,
+          "f1": 0.5806451612903225,
+          "average_overlap_ratio": 0.9042666966199288
+        },
+        "without_offsets": {
+          "precision": 0.9375,
+          "recall": 1.0,
+          "f1": 0.967741935483871,
+          "average_overlap_ratio": 0.7327942846386238
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 15,
+          "mean_abs_onset_error_s": 0.015344066666666633,
+          "median_abs_onset_error_s": 0.014285999999999799,
+          "mean_abs_offset_error_s": 0.11863946666666667,
+          "median_abs_offset_error_s": 0.06666699999999981
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable"
+      },
+      "basic_pitch": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 15,
+        "n_estimated": 16,
+        "with_offsets": {
+          "precision": 0.6875,
+          "recall": 0.7333333333333333,
+          "f1": 0.7096774193548386,
+          "average_overlap_ratio": 0.9208468043552842
+        },
+        "without_offsets": {
+          "precision": 0.9375,
+          "recall": 1.0,
+          "f1": 0.967741935483871,
+          "average_overlap_ratio": 0.8092435041311269
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 15,
+          "mean_abs_onset_error_s": 0.006711799999999998,
+          "median_abs_onset_error_s": 0.006171000000000149,
+          "mean_abs_offset_error_s": 0.0898838,
+          "median_abs_offset_error_s": 0.0495239999999999
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable"
+      },
+      "nmf_errors": {
+        "n_missed": 0,
+        "n_extra": 1,
+        "n_shifted": 12,
+        "missed": [],
+        "extra": [
+          {
+            "start": 1.895692,
+            "pitch": 65
+          }
+        ],
+        "shifted": [
+          {
+            "reference_start": 0.5,
+            "estimate_start": 0.518821,
+            "reference_pitch": 62,
+            "estimate_pitch": 62,
+            "onset_error_s": 0.018820999999999977
+          },
+          {
+            "reference_start": 1.0,
+            "estimate_start": 1.017687,
+            "reference_pitch": 64,
+            "estimate_pitch": 64,
+            "onset_error_s": 0.01768700000000001
+          },
+          {
+            "reference_start": 1.5,
+            "estimate_start": 1.526531,
+            "reference_pitch": 65,
+            "estimate_pitch": 65,
+            "onset_error_s": 0.026531000000000082
+          },
+          {
+            "reference_start": 2.0,
+            "estimate_start": 2.01542,
+            "reference_pitch": 67,
+            "estimate_pitch": 67,
+            "onset_error_s": 0.015420000000000211
+          },
+          {
+            "reference_start": 2.5,
+            "estimate_start": 2.514286,
+            "reference_pitch": 69,
+            "estimate_pitch": 69,
+            "onset_error_s": 0.014285999999999799
+          },
+          {
+            "reference_start": 3.0,
+            "estimate_start": 3.013152,
+            "reference_pitch": 71,
+            "estimate_pitch": 71,
+            "onset_error_s": 0.01315199999999983
+          },
+          {
+            "reference_start": 3.5,
+            "estimate_start": 3.512018,
+            "reference_pitch": 72,
+            "estimate_pitch": 72,
+            "onset_error_s": 0.012017999999999862
+          },
+          {
+            "reference_start": 4.0,
+            "estimate_start": 4.010884,
+            "reference_pitch": 71,
+            "estimate_pitch": 71,
+            "onset_error_s": 0.010883999999999894
+          }
+        ]
+      },
+      "basic_pitch_errors": {
+        "n_missed": 0,
+        "n_extra": 1,
+        "n_shifted": 3,
+        "missed": [],
+        "extra": [
+          {
+            "start": 9.502097,
+            "pitch": 30
+          }
+        ],
+        "shifted": [
+          {
+            "reference_start": 0.0,
+            "estimate_start": 0.01161,
+            "reference_pitch": 60,
+            "estimate_pitch": 60,
+            "onset_error_s": 0.01161
+          },
+          {
+            "reference_start": 1.0,
+            "estimate_start": 1.010068,
+            "reference_pitch": 64,
+            "estimate_pitch": 64,
+            "onset_error_s": 0.010067999999999966
+          },
+          {
+            "reference_start": 6.0,
+            "estimate_start": 6.01782,
+            "reference_pitch": 64,
+            "estimate_pitch": 64,
+            "onset_error_s": 0.01782000000000039
+          }
+        ]
+      },
+      "nmf_notes": [
+        {
+          "start": 0.009977,
+          "end": 0.518821,
+          "pitch": 60
+        },
+        {
+          "start": 0.518821,
+          "end": 1.017687,
+          "pitch": 62
+        },
+        {
+          "start": 1.017687,
+          "end": 1.297052,
+          "pitch": 64
+        },
+        {
+          "start": 1.526531,
+          "end": 1.885714,
+          "pitch": 65
+        },
+        {
+          "start": 1.895692,
+          "end": 1.97551,
+          "pitch": 65
+        },
+        {
+          "start": 2.01542,
+          "end": 2.474376,
+          "pitch": 67
+        },
+        {
+          "start": 2.514286,
+          "end": 2.933333,
+          "pitch": 69
+        },
+        {
+          "start": 3.013152,
+          "end": 3.192744,
+          "pitch": 71
+        },
+        {
+          "start": 3.512018,
+          "end": 3.671655,
+          "pitch": 72
+        },
+        {
+          "start": 4.010884,
+          "end": 4.180499,
+          "pitch": 71
+        },
+        {
+          "start": 4.509751,
+          "end": 4.918821,
+          "pitch": 69
+        },
+        {
+          "start": 5.008617,
+          "end": 5.477551,
+          "pitch": 67
+        },
+        {
+          "start": 5.527438,
+          "end": 5.976417,
+          "pitch": 65
+        },
+        {
+          "start": 6.016327,
+          "end": 6.295692,
+          "pitch": 64
+        },
+        {
+          "start": 6.515193,
+          "end": 7.024036,
+          "pitch": 62
+        },
+        {
+          "start": 7.014059,
+          "end": 7.522902,
+          "pitch": 60
+        }
+      ],
+      "basic_pitch_notes": [
+        {
+          "start": 7.004668,
+          "end": 7.573557,
+          "pitch": 60
+        },
+        {
+          "start": 6.493829,
+          "end": 7.039498,
+          "pitch": 62
+        },
+        {
+          "start": 6.01782,
+          "end": 6.424169,
+          "pitch": 64
+        },
+        {
+          "start": 5.505697,
+          "end": 5.935266,
+          "pitch": 65
+        },
+        {
+          "start": 5.006468,
+          "end": 5.517307,
+          "pitch": 67
+        },
+        {
+          "start": 4.495629,
+          "end": 4.994858,
+          "pitch": 69
+        },
+        {
+          "start": 3.9964,
+          "end": 4.25182,
+          "pitch": 71
+        },
+        {
+          "start": 3.507497,
+          "end": 3.716477,
+          "pitch": 72
+        },
+        {
+          "start": 3.008268,
+          "end": 3.298517,
+          "pitch": 71
+        },
+        {
+          "start": 2.497429,
+          "end": 3.008268,
+          "pitch": 69
+        },
+        {
+          "start": 1.9982,
+          "end": 2.485819,
+          "pitch": 67
+        },
+        {
+          "start": 1.509297,
+          "end": 1.950476,
+          "pitch": 65
+        },
+        {
+          "start": 1.010068,
+          "end": 1.265488,
+          "pitch": 64
+        },
+        {
+          "start": 0.499229,
+          "end": 1.021678,
+          "pitch": 62
+        },
+        {
+          "start": 0.01161,
+          "end": 0.510839,
+          "pitch": 60
+        },
+        {
+          "start": 9.502097,
+          "end": 9.699467,
+          "pitch": 30
+        }
+      ],
+      "nmf_runtime_s": 0.12171607999994194,
+      "basic_pitch_predict_runtime_s": 0.13354442300010305,
+      "measurement": "recomputed from saved baseline note CSV files; not a new model run",
+      "nmf_label": "Naive argmax-bin decoder written for this demo, not a published transcription system."
+    },
+    {
+      "example_id": "B1_block_chords__snr20db",
+      "condition": "D",
+      "polyphony": "polyphonic_piano",
+      "snr": "20 dB",
+      "noise_snr_db_target": 20.0,
+      "nmf": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 12,
+        "n_estimated": 8,
+        "with_offsets": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "average_overlap_ratio": 0.0
+        },
+        "without_offsets": {
+          "precision": 0.5,
+          "recall": 0.3333333333333333,
+          "f1": 0.4,
+          "average_overlap_ratio": 0.22698424999999992
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 4,
+          "mean_abs_onset_error_s": 0.016553500000000068,
+          "median_abs_onset_error_s": 0.017687500000000106,
+          "mean_abs_offset_error_s": 0.75646225,
+          "median_abs_offset_error_s": 0.8337865
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable"
+      },
+      "basic_pitch": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 12,
+        "n_estimated": 16,
+        "with_offsets": {
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.8571428571428571,
+          "average_overlap_ratio": 0.937762693123815
+        },
+        "without_offsets": {
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.8571428571428571,
+          "average_overlap_ratio": 0.937762693123815
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 12,
+          "mean_abs_onset_error_s": 0.007782999999999991,
+          "median_abs_onset_error_s": 0.00993899999999992,
+          "mean_abs_offset_error_s": 0.055011499999999956,
+          "median_abs_offset_error_s": 0.05455799999999994
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable"
+      },
+      "nmf_errors": {
+        "n_missed": 8,
+        "n_extra": 4,
+        "n_shifted": 3,
+        "missed": [
+          {
+            "start": 0.0,
+            "pitch": 60
+          },
+          {
+            "start": 0.0,
+            "pitch": 64
+          },
+          {
+            "start": 1.0,
+            "pitch": 65
+          },
+          {
+            "start": 1.0,
+            "pitch": 72
+          },
+          {
+            "start": 2.0,
+            "pitch": 71
+          },
+          {
+            "start": 2.0,
+            "pitch": 74
+          },
+          {
+            "start": 3.0,
+            "pitch": 60
+          },
+          {
+            "start": 3.0,
+            "pitch": 64
+          }
+        ],
+        "extra": [
+          {
+            "start": 0.039909,
+            "pitch": 67
+          },
+          {
+            "start": 1.037642,
+            "pitch": 69
+          },
+          {
+            "start": 2.005442,
+            "pitch": 90
+          },
+          {
+            "start": 3.043084,
+            "pitch": 67
+          }
+        ],
+        "shifted": [
+          {
+            "reference_start": 0.0,
+            "estimate_start": 0.019955,
+            "reference_pitch": 67,
+            "estimate_pitch": 67,
+            "onset_error_s": 0.019955
+          },
+          {
+            "reference_start": 2.0,
+            "estimate_start": 2.01542,
+            "reference_pitch": 67,
+            "estimate_pitch": 67,
+            "onset_error_s": 0.015420000000000211
+          },
+          {
+            "reference_start": 3.0,
+            "estimate_start": 3.023129,
+            "reference_pitch": 67,
+            "estimate_pitch": 67,
+            "onset_error_s": 0.023128999999999955
+          }
+        ]
+      },
+      "basic_pitch_errors": {
+        "n_missed": 0,
+        "n_extra": 4,
+        "n_shifted": 6,
+        "missed": [],
+        "extra": [
+          {
+            "start": 0.01161,
+            "pitch": 48
+          },
+          {
+            "start": 0.812698,
+            "pitch": 48
+          },
+          {
+            "start": 1.9982,
+            "pitch": 55
+          },
+          {
+            "start": 3.008268,
+            "pitch": 48
+          }
+        ],
+        "shifted": [
+          {
+            "reference_start": 0.0,
+            "estimate_start": 0.01161,
+            "reference_pitch": 60,
+            "estimate_pitch": 60,
+            "onset_error_s": 0.01161
+          },
+          {
+            "reference_start": 0.0,
+            "estimate_start": 0.01161,
+            "reference_pitch": 64,
+            "estimate_pitch": 64,
+            "onset_error_s": 0.01161
+          },
+          {
+            "reference_start": 0.0,
+            "estimate_start": 0.01161,
+            "reference_pitch": 67,
+            "estimate_pitch": 67,
+            "onset_error_s": 0.01161
+          },
+          {
+            "reference_start": 1.0,
+            "estimate_start": 1.010068,
+            "reference_pitch": 65,
+            "estimate_pitch": 65,
+            "onset_error_s": 0.010067999999999966
+          },
+          {
+            "reference_start": 1.0,
+            "estimate_start": 1.010068,
+            "reference_pitch": 69,
+            "estimate_pitch": 69,
+            "onset_error_s": 0.010067999999999966
+          },
+          {
+            "reference_start": 1.0,
+            "estimate_start": 1.010068,
+            "reference_pitch": 72,
+            "estimate_pitch": 72,
+            "onset_error_s": 0.010067999999999966
+          }
+        ]
+      },
+      "nmf_notes": [
+        {
+          "start": 0.019955,
+          "end": 0.169615,
+          "pitch": 67
+        },
+        {
+          "start": 0.039909,
+          "end": 0.788209,
+          "pitch": 67
+        },
+        {
+          "start": 1.00771,
+          "end": 1.127438,
+          "pitch": 69
+        },
+        {
+          "start": 1.037642,
+          "end": 1.666213,
+          "pitch": 69
+        },
+        {
+          "start": 2.005442,
+          "end": 2.145125,
+          "pitch": 90
+        },
+        {
+          "start": 2.01542,
+          "end": 2.514286,
+          "pitch": 67
+        },
+        {
+          "start": 3.023129,
+          "end": 3.162812,
+          "pitch": 67
+        },
+        {
+          "start": 3.043084,
+          "end": 3.781406,
+          "pitch": 67
+        }
+      ],
+      "basic_pitch_notes": [
+        {
+          "start": 3.008268,
+          "end": 3.971896,
+          "pitch": 64
+        },
+        {
+          "start": 3.008268,
+          "end": 3.159198,
+          "pitch": 48
+        },
+        {
+          "start": 2.996658,
+          "end": 4.04284,
+          "pitch": 67
+        },
+        {
+          "start": 2.996658,
+          "end": 4.06606,
+          "pitch": 60
+        },
+        {
+          "start": 2.00981,
+          "end": 2.880558,
+          "pitch": 74
+        },
+        {
+          "start": 1.9982,
+          "end": 2.926998,
+          "pitch": 71
+        },
+        {
+          "start": 1.9982,
+          "end": 2.996658,
+          "pitch": 67
+        },
+        {
+          "start": 1.9982,
+          "end": 2.24201,
+          "pitch": 55
+        },
+        {
+          "start": 1.010068,
+          "end": 1.950476,
+          "pitch": 72
+        },
+        {
+          "start": 1.010068,
+          "end": 1.985306,
+          "pitch": 69
+        },
+        {
+          "start": 1.010068,
+          "end": 1.904036,
+          "pitch": 65
+        },
+        {
+          "start": 0.01161,
+          "end": 0.940408,
+          "pitch": 67
+        },
+        {
+          "start": 0.01161,
+          "end": 0.917188,
+          "pitch": 64
+        },
+        {
+          "start": 0.01161,
+          "end": 0.17415,
+          "pitch": 48
+        },
+        {
+          "start": 0.01161,
+          "end": 0.975238,
+          "pitch": 60
+        },
+        {
+          "start": 0.812698,
+          "end": 0.963628,
+          "pitch": 48
+        }
+      ],
+      "nmf_runtime_s": 0.31712964700000157,
+      "basic_pitch_predict_runtime_s": 0.10821495400000458,
+      "measurement": "recomputed from saved baseline note CSV files; not a new model run",
+      "nmf_label": "Naive argmax-bin decoder written for this demo, not a published transcription system."
+    },
+    {
+      "example_id": "B1_block_chords__snr10db",
+      "condition": "D",
+      "polyphony": "polyphonic_piano",
+      "snr": "10 dB",
+      "noise_snr_db_target": 10.0,
+      "nmf": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 12,
+        "n_estimated": 13,
+        "with_offsets": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "average_overlap_ratio": 0.0
+        },
+        "without_offsets": {
+          "precision": 0.3076923076923077,
+          "recall": 0.3333333333333333,
+          "f1": 0.32,
+          "average_overlap_ratio": 0.6086164999999999
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 4,
+          "mean_abs_onset_error_s": 0.026530750000000086,
+          "median_abs_onset_error_s": 0.028797999999999956,
+          "mean_abs_offset_error_s": 0.36485275,
+          "median_abs_offset_error_s": 0.36258500000000005
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable"
+      },
+      "basic_pitch": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 12,
+        "n_estimated": 15,
+        "with_offsets": {
+          "precision": 0.4,
+          "recall": 0.5,
+          "f1": 0.4444444444444445,
+          "average_overlap_ratio": 0.9465261646770147
+        },
+        "without_offsets": {
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.888888888888889,
+          "average_overlap_ratio": 0.7770061849862367
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 12,
+          "mean_abs_onset_error_s": 0.008193500000000036,
+          "median_abs_onset_error_s": 0.009168000000000065,
+          "mean_abs_offset_error_s": 0.21565899999999996,
+          "median_abs_offset_error_s": 0.17155749999999997
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable"
+      },
+      "nmf_errors": {
+        "n_missed": 8,
+        "n_extra": 9,
+        "n_shifted": 4,
+        "missed": [
+          {
+            "start": 0.0,
+            "pitch": 60
+          },
+          {
+            "start": 0.0,
+            "pitch": 64
+          },
+          {
+            "start": 1.0,
+            "pitch": 65
+          },
+          {
+            "start": 1.0,
+            "pitch": 72
+          },
+          {
+            "start": 2.0,
+            "pitch": 71
+          },
+          {
+            "start": 2.0,
+            "pitch": 74
+          },
+          {
+            "start": 3.0,
+            "pitch": 60
+          },
+          {
+            "start": 3.0,
+            "pitch": 64
+          }
+        ],
+        "extra": [
+          {
+            "start": 0.019955,
+            "pitch": 98
+          },
+          {
+            "start": 1.00771,
+            "pitch": 91
+          },
+          {
+            "start": 2.005442,
+            "pitch": 90
+          },
+          {
+            "start": 3.023129,
+            "pitch": 98
+          },
+          {
+            "start": 4.050794,
+            "pitch": 124
+          },
+          {
+            "start": 4.350113,
+            "pitch": 124
+          },
+          {
+            "start": 4.539683,
+            "pitch": 124
+          },
+          {
+            "start": 5.617234,
+            "pitch": 124
+          }
+        ],
+        "shifted": [
+          {
+            "reference_start": 0.0,
+            "estimate_start": 0.029932,
+            "reference_pitch": 67,
+            "estimate_pitch": 67,
+            "onset_error_s": 0.029932
+          },
+          {
+            "reference_start": 1.0,
+            "estimate_start": 1.027664,
+            "reference_pitch": 69,
+            "estimate_pitch": 69,
+            "onset_error_s": 0.02766399999999991
+          },
+          {
+            "reference_start": 2.0,
+            "estimate_start": 2.01542,
+            "reference_pitch": 67,
+            "estimate_pitch": 67,
+            "onset_error_s": 0.015420000000000211
+          },
+          {
+            "reference_start": 3.0,
+            "estimate_start": 3.033107,
+            "reference_pitch": 67,
+            "estimate_pitch": 67,
+            "onset_error_s": 0.03310700000000022
+          }
+        ]
+      },
+      "basic_pitch_errors": {
+        "n_missed": 0,
+        "n_extra": 3,
+        "n_shifted": 6,
+        "missed": [],
+        "extra": [
+          {
+            "start": 0.01161,
+            "pitch": 48
+          },
+          {
+            "start": 1.9982,
+            "pitch": 55
+          },
+          {
+            "start": 3.008268,
+            "pitch": 48
+          }
+        ],
+        "shifted": [
+          {
+            "reference_start": 0.0,
+            "estimate_start": 0.01161,
+            "reference_pitch": 60,
+            "estimate_pitch": 60,
+            "onset_error_s": 0.01161
+          },
+          {
+            "reference_start": 0.0,
+            "estimate_start": 0.01161,
+            "reference_pitch": 64,
+            "estimate_pitch": 64,
+            "onset_error_s": 0.01161
+          },
+          {
+            "reference_start": 0.0,
+            "estimate_start": 0.01161,
+            "reference_pitch": 67,
+            "estimate_pitch": 67,
+            "onset_error_s": 0.01161
+          },
+          {
+            "reference_start": 1.0,
+            "estimate_start": 1.010068,
+            "reference_pitch": 65,
+            "estimate_pitch": 65,
+            "onset_error_s": 0.010067999999999966
+          },
+          {
+            "reference_start": 1.0,
+            "estimate_start": 1.010068,
+            "reference_pitch": 69,
+            "estimate_pitch": 69,
+            "onset_error_s": 0.010067999999999966
+          },
+          {
+            "reference_start": 2.0,
+            "estimate_start": 1.98659,
+            "reference_pitch": 74,
+            "estimate_pitch": 74,
+            "onset_error_s": -0.013409999999999922
+          }
+        ]
+      },
+      "nmf_notes": [
+        {
+          "start": 0.019955,
+          "end": 0.159637,
+          "pitch": 98
+        },
+        {
+          "start": 0.029932,
+          "end": 0.718367,
+          "pitch": 67
+        },
+        {
+          "start": 1.00771,
+          "end": 1.11746,
+          "pitch": 91
+        },
+        {
+          "start": 1.027664,
+          "end": 1.556463,
+          "pitch": 69
+        },
+        {
+          "start": 2.005442,
+          "end": 2.135147,
+          "pitch": 90
+        },
+        {
+          "start": 2.01542,
+          "end": 2.53424,
+          "pitch": 67
+        },
+        {
+          "start": 3.023129,
+          "end": 3.162812,
+          "pitch": 98
+        },
+        {
+          "start": 3.033107,
+          "end": 3.731519,
+          "pitch": 67
+        },
+        {
+          "start": 4.050794,
+          "end": 4.340136,
+          "pitch": 124
+        },
+        {
+          "start": 4.350113,
+          "end": 4.459864,
+          "pitch": 124
+        },
+        {
+          "start": 4.539683,
+          "end": 5.587302,
+          "pitch": 124
+        },
+        {
+          "start": 5.617234,
+          "end": 6.086168,
+          "pitch": 124
+        },
+        {
+          "start": 6.126077,
+          "end": 6.515193,
+          "pitch": 124
+        }
+      ],
+      "basic_pitch_notes": [
+        {
+          "start": 3.008268,
+          "end": 3.9964,
+          "pitch": 67
+        },
+        {
+          "start": 3.008268,
+          "end": 3.786137,
+          "pitch": 64
+        },
+        {
+          "start": 3.008268,
+          "end": 4.01962,
+          "pitch": 60
+        },
+        {
+          "start": 3.008268,
+          "end": 3.159198,
+          "pitch": 48
+        },
+        {
+          "start": 1.9982,
+          "end": 2.567089,
+          "pitch": 71
+        },
+        {
+          "start": 1.9982,
+          "end": 3.008268,
+          "pitch": 67
+        },
+        {
+          "start": 1.9982,
+          "end": 2.17235,
+          "pitch": 55
+        },
+        {
+          "start": 1.98659,
+          "end": 2.404549,
+          "pitch": 74
+        },
+        {
+          "start": 1.010068,
+          "end": 1.962086,
+          "pitch": 69
+        },
+        {
+          "start": 1.010068,
+          "end": 1.718277,
+          "pitch": 65
+        },
+        {
+          "start": 0.998458,
+          "end": 1.462857,
+          "pitch": 72
+        },
+        {
+          "start": 0.01161,
+          "end": 0.743039,
+          "pitch": 64
+        },
+        {
+          "start": 0.01161,
+          "end": 0.16254,
+          "pitch": 48
+        },
+        {
+          "start": 0.01161,
+          "end": 0.928798,
+          "pitch": 60
+        },
+        {
+          "start": 0.01161,
+          "end": 0.870748,
+          "pitch": 67
+        }
+      ],
+      "nmf_runtime_s": 0.17985788399982994,
+      "basic_pitch_predict_runtime_s": 0.1254467610001484,
+      "measurement": "recomputed from saved baseline note CSV files; not a new model run",
+      "nmf_label": "Naive argmax-bin decoder written for this demo, not a published transcription system."
+    },
+    {
+      "example_id": "B1_block_chords__snr00db",
+      "condition": "D",
+      "polyphony": "polyphonic_piano",
+      "snr": "0 dB",
+      "noise_snr_db_target": 0.0,
+      "nmf": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 12,
+        "n_estimated": 14,
+        "with_offsets": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "average_overlap_ratio": 0.0
+        },
+        "without_offsets": {
+          "precision": 0.2857142857142857,
+          "recall": 0.3333333333333333,
+          "f1": 0.30769230769230765,
+          "average_overlap_ratio": 0.19705225000000004
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 4,
+          "mean_abs_onset_error_s": 0.02154200000000002,
+          "median_abs_onset_error_s": 0.021541999999999978,
+          "mean_abs_offset_error_s": 0.7814057499999999,
+          "median_abs_offset_error_s": 0.8709749999999998
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable"
+      },
+      "basic_pitch": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 12,
+        "n_estimated": 15,
+        "with_offsets": {
+          "precision": 0.26666666666666666,
+          "recall": 0.3333333333333333,
+          "f1": 0.2962962962962963,
+          "average_overlap_ratio": 0.8928088629695785
+        },
+        "without_offsets": {
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.888888888888889,
+          "average_overlap_ratio": 0.5817014690917118
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 12,
+          "mean_abs_onset_error_s": 0.00803999999999997,
+          "median_abs_onset_error_s": 0.00993899999999992,
+          "mean_abs_offset_error_s": 0.41052958333333334,
+          "median_abs_offset_error_s": 0.402857
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable"
+      },
+      "nmf_errors": {
+        "n_missed": 8,
+        "n_extra": 10,
+        "n_shifted": 4,
+        "missed": [
+          {
+            "start": 0.0,
+            "pitch": 60
+          },
+          {
+            "start": 0.0,
+            "pitch": 64
+          },
+          {
+            "start": 1.0,
+            "pitch": 65
+          },
+          {
+            "start": 1.0,
+            "pitch": 72
+          },
+          {
+            "start": 2.0,
+            "pitch": 71
+          },
+          {
+            "start": 2.0,
+            "pitch": 74
+          },
+          {
+            "start": 3.0,
+            "pitch": 60
+          },
+          {
+            "start": 3.0,
+            "pitch": 64
+          }
+        ],
+        "extra": [
+          {
+            "start": 0.069841,
+            "pitch": 67
+          },
+          {
+            "start": 1.00771,
+            "pitch": 91
+          },
+          {
+            "start": 2.075283,
+            "pitch": 67
+          },
+          {
+            "start": 3.073016,
+            "pitch": 67
+          },
+          {
+            "start": 4.040816,
+            "pitch": 117
+          },
+          {
+            "start": 4.579592,
+            "pitch": 117
+          },
+          {
+            "start": 4.719274,
+            "pitch": 117
+          },
+          {
+            "start": 5.078458,
+            "pitch": 117
+          }
+        ],
+        "shifted": [
+          {
+            "reference_start": 0.0,
+            "estimate_start": 0.019955,
+            "reference_pitch": 67,
+            "estimate_pitch": 67,
+            "onset_error_s": 0.019955
+          },
+          {
+            "reference_start": 1.0,
+            "estimate_start": 1.027664,
+            "reference_pitch": 69,
+            "estimate_pitch": 69,
+            "onset_error_s": 0.02766399999999991
+          },
+          {
+            "reference_start": 2.0,
+            "estimate_start": 2.01542,
+            "reference_pitch": 67,
+            "estimate_pitch": 67,
+            "onset_error_s": 0.015420000000000211
+          },
+          {
+            "reference_start": 3.0,
+            "estimate_start": 3.023129,
+            "reference_pitch": 67,
+            "estimate_pitch": 67,
+            "onset_error_s": 0.023128999999999955
+          }
+        ]
+      },
+      "basic_pitch_errors": {
+        "n_missed": 0,
+        "n_extra": 3,
+        "n_shifted": 6,
+        "missed": [],
+        "extra": [
+          {
+            "start": 0.01161,
+            "pitch": 48
+          },
+          {
+            "start": 1.9982,
+            "pitch": 55
+          },
+          {
+            "start": 3.008268,
+            "pitch": 48
+          }
+        ],
+        "shifted": [
+          {
+            "reference_start": 0.0,
+            "estimate_start": 0.01161,
+            "reference_pitch": 60,
+            "estimate_pitch": 60,
+            "onset_error_s": 0.01161
+          },
+          {
+            "reference_start": 0.0,
+            "estimate_start": 0.01161,
+            "reference_pitch": 64,
+            "estimate_pitch": 64,
+            "onset_error_s": 0.01161
+          },
+          {
+            "reference_start": 0.0,
+            "estimate_start": 0.01161,
+            "reference_pitch": 67,
+            "estimate_pitch": 67,
+            "onset_error_s": 0.01161
+          },
+          {
+            "reference_start": 1.0,
+            "estimate_start": 1.010068,
+            "reference_pitch": 65,
+            "estimate_pitch": 65,
+            "onset_error_s": 0.010067999999999966
+          },
+          {
+            "reference_start": 1.0,
+            "estimate_start": 1.010068,
+            "reference_pitch": 69,
+            "estimate_pitch": 69,
+            "onset_error_s": 0.010067999999999966
+          },
+          {
+            "reference_start": 3.0,
+            "estimate_start": 3.019878,
+            "reference_pitch": 64,
+            "estimate_pitch": 64,
+            "onset_error_s": 0.01987799999999984
+          }
+        ]
+      },
+      "nmf_notes": [
+        {
+          "start": 0.019955,
+          "end": 0.109751,
+          "pitch": 67
+        },
+        {
+          "start": 0.069841,
+          "end": 0.728345,
+          "pitch": 67
+        },
+        {
+          "start": 1.00771,
+          "end": 1.11746,
+          "pitch": 91
+        },
+        {
+          "start": 1.027664,
+          "end": 1.506576,
+          "pitch": 69
+        },
+        {
+          "start": 2.01542,
+          "end": 2.145125,
+          "pitch": 67
+        },
+        {
+          "start": 2.075283,
+          "end": 2.843537,
+          "pitch": 67
+        },
+        {
+          "start": 3.023129,
+          "end": 3.112925,
+          "pitch": 67
+        },
+        {
+          "start": 3.073016,
+          "end": 3.701587,
+          "pitch": 67
+        },
+        {
+          "start": 4.040816,
+          "end": 4.54966,
+          "pitch": 117
+        },
+        {
+          "start": 4.579592,
+          "end": 4.709297,
+          "pitch": 117
+        },
+        {
+          "start": 4.719274,
+          "end": 4.998639,
+          "pitch": 117
+        },
+        {
+          "start": 5.078458,
+          "end": 5.317914,
+          "pitch": 117
+        },
+        {
+          "start": 5.347846,
+          "end": 6.315646,
+          "pitch": 117
+        },
+        {
+          "start": 6.345578,
+          "end": 6.565079,
+          "pitch": 117
+        }
+      ],
+      "basic_pitch_notes": [
+        {
+          "start": 3.019878,
+          "end": 3.495887,
+          "pitch": 64
+        },
+        {
+          "start": 3.008268,
+          "end": 3.159198,
+          "pitch": 48
+        },
+        {
+          "start": 2.996658,
+          "end": 3.867406,
+          "pitch": 67
+        },
+        {
+          "start": 2.996658,
+          "end": 3.925456,
+          "pitch": 60
+        },
+        {
+          "start": 2.00981,
+          "end": 2.20718,
+          "pitch": 71
+        },
+        {
+          "start": 1.9982,
+          "end": 2.25362,
+          "pitch": 74
+        },
+        {
+          "start": 1.9982,
+          "end": 2.996658,
+          "pitch": 67
+        },
+        {
+          "start": 1.9982,
+          "end": 2.17235,
+          "pitch": 55
+        },
+        {
+          "start": 1.010068,
+          "end": 1.695057,
+          "pitch": 69
+        },
+        {
+          "start": 1.010068,
+          "end": 1.335147,
+          "pitch": 65
+        },
+        {
+          "start": 0.998458,
+          "end": 1.230658,
+          "pitch": 72
+        },
+        {
+          "start": 0.01161,
+          "end": 0.499229,
+          "pitch": 64
+        },
+        {
+          "start": 0.01161,
+          "end": 0.801088,
+          "pitch": 60
+        },
+        {
+          "start": 0.01161,
+          "end": 0.766259,
+          "pitch": 67
+        },
+        {
+          "start": 0.01161,
+          "end": 0.17415,
+          "pitch": 48
+        }
+      ],
+      "nmf_runtime_s": 0.2092560069997944,
+      "basic_pitch_predict_runtime_s": 0.10028323799997452,
+      "measurement": "recomputed from saved baseline note CSV files; not a new model run",
+      "nmf_label": "Naive argmax-bin decoder written for this demo, not a published transcription system."
+    },
+    {
+      "example_id": "C1_piano_bass__snr20db",
+      "condition": "D",
+      "polyphony": "multi_instrument",
+      "snr": "20 dB",
+      "noise_snr_db_target": 20.0,
+      "nmf": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 12,
+        "n_estimated": 10,
+        "with_offsets": {
+          "precision": 0.3,
+          "recall": 0.25,
+          "f1": 0.2727272727272727,
+          "average_overlap_ratio": 0.9175826248206499
+        },
+        "without_offsets": {
+          "precision": 0.7,
+          "recall": 0.5833333333333334,
+          "f1": 0.6363636363636365,
+          "average_overlap_ratio": 0.6284294106374214
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 7,
+          "mean_abs_onset_error_s": 0.01765471428571426,
+          "median_abs_onset_error_s": 0.01655300000000004,
+          "mean_abs_offset_error_s": 0.30207314285714293,
+          "median_abs_offset_error_s": 0.23287999999999998
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable"
+      },
+      "basic_pitch": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 12,
+        "n_estimated": 14,
+        "with_offsets": {
+          "precision": 0.8571428571428571,
+          "recall": 1.0,
+          "f1": 0.923076923076923,
+          "average_overlap_ratio": 0.9354395177408729
+        },
+        "without_offsets": {
+          "precision": 0.8571428571428571,
+          "recall": 1.0,
+          "f1": 0.923076923076923,
+          "average_overlap_ratio": 0.9354395177408729
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 12,
+          "mean_abs_onset_error_s": 0.00743999999999996,
+          "median_abs_onset_error_s": 0.009424499999999947,
+          "mean_abs_offset_error_s": 0.03687200000000001,
+          "median_abs_offset_error_s": 0.025276499999999924
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable"
+      },
+      "nmf_errors": {
+        "n_missed": 5,
+        "n_extra": 3,
+        "n_shifted": 5,
+        "missed": [
+          {
+            "start": 0.0,
+            "pitch": 64
+          },
+          {
+            "start": 1.0,
+            "pitch": 41
+          },
+          {
+            "start": 2.0,
+            "pitch": 65
+          },
+          {
+            "start": 2.5,
+            "pitch": 64
+          },
+          {
+            "start": 3.0,
+            "pitch": 62
+          }
+        ],
+        "extra": [
+          {
+            "start": 0.0,
+            "pitch": 48
+          },
+          {
+            "start": 1.057596,
+            "pitch": 41
+          },
+          {
+            "start": 3.003175,
+            "pitch": 48
+          }
+        ],
+        "shifted": [
+          {
+            "reference_start": 0.0,
+            "estimate_start": 0.029932,
+            "reference_pitch": 36,
+            "estimate_pitch": 36,
+            "onset_error_s": 0.029932
+          },
+          {
+            "reference_start": 1.5,
+            "estimate_start": 1.516553,
+            "reference_pitch": 67,
+            "estimate_pitch": 67,
+            "onset_error_s": 0.01655300000000004
+          },
+          {
+            "reference_start": 2.0,
+            "estimate_start": 2.025397,
+            "reference_pitch": 43,
+            "estimate_pitch": 43,
+            "onset_error_s": 0.025396999999999892
+          },
+          {
+            "reference_start": 3.0,
+            "estimate_start": 3.023129,
+            "reference_pitch": 36,
+            "estimate_pitch": 36,
+            "onset_error_s": 0.023128999999999955
+          },
+          {
+            "reference_start": 3.5,
+            "estimate_start": 3.512018,
+            "reference_pitch": 60,
+            "estimate_pitch": 60,
+            "onset_error_s": 0.012017999999999862
+          }
+        ]
+      },
+      "basic_pitch_errors": {
+        "n_missed": 0,
+        "n_extra": 2,
+        "n_shifted": 4,
+        "missed": [],
+        "extra": [
+          {
+            "start": 2.857338,
+            "pitch": 36
+          },
+          {
+            "start": 5.633407,
+            "pitch": 30
+          }
+        ],
+        "shifted": [
+          {
+            "reference_start": 0.0,
+            "estimate_start": 0.01161,
+            "reference_pitch": 36,
+            "estimate_pitch": 36,
+            "onset_error_s": 0.01161
+          },
+          {
+            "reference_start": 0.0,
+            "estimate_start": 0.01161,
+            "reference_pitch": 64,
+            "estimate_pitch": 64,
+            "onset_error_s": 0.01161
+          },
+          {
+            "reference_start": 1.0,
+            "estimate_start": 1.010068,
+            "reference_pitch": 41,
+            "estimate_pitch": 41,
+            "onset_error_s": 0.010067999999999966
+          },
+          {
+            "reference_start": 1.0,
+            "estimate_start": 1.010068,
+            "reference_pitch": 69,
+            "estimate_pitch": 69,
+            "onset_error_s": 0.010067999999999966
+          }
+        ]
+      },
+      "nmf_notes": [
+        {
+          "start": 0.0,
+          "end": 0.119728,
+          "pitch": 48
+        },
+        {
+          "start": 0.029932,
+          "end": 0.478912,
+          "pitch": 36
+        },
+        {
+          "start": 0.508844,
+          "end": 0.977778,
+          "pitch": 67
+        },
+        {
+          "start": 1.00771,
+          "end": 1.26712,
+          "pitch": 69
+        },
+        {
+          "start": 1.057596,
+          "end": 1.616327,
+          "pitch": 41
+        },
+        {
+          "start": 1.516553,
+          "end": 1.955556,
+          "pitch": 67
+        },
+        {
+          "start": 2.025397,
+          "end": 2.204989,
+          "pitch": 43
+        },
+        {
+          "start": 3.003175,
+          "end": 3.112925,
+          "pitch": 48
+        },
+        {
+          "start": 3.023129,
+          "end": 3.521995,
+          "pitch": 36
+        },
+        {
+          "start": 3.512018,
+          "end": 4.020862,
+          "pitch": 60
+        }
+      ],
+      "basic_pitch_notes": [
+        {
+          "start": 5.633407,
+          "end": 5.877216,
+          "pitch": 30
+        },
+        {
+          "start": 3.507497,
+          "end": 4.07767,
+          "pitch": 60
+        },
+        {
+          "start": 2.996658,
+          "end": 3.530717,
+          "pitch": 62
+        },
+        {
+          "start": 2.996658,
+          "end": 4.1125,
+          "pitch": 36
+        },
+        {
+          "start": 2.857338,
+          "end": 2.996658,
+          "pitch": 36
+        },
+        {
+          "start": 2.509039,
+          "end": 2.961828,
+          "pitch": 64
+        },
+        {
+          "start": 2.00981,
+          "end": 2.474209,
+          "pitch": 65
+        },
+        {
+          "start": 2.00981,
+          "end": 2.938608,
+          "pitch": 43
+        },
+        {
+          "start": 1.497687,
+          "end": 1.98659,
+          "pitch": 67
+        },
+        {
+          "start": 1.010068,
+          "end": 1.509297,
+          "pitch": 69
+        },
+        {
+          "start": 1.010068,
+          "end": 1.985306,
+          "pitch": 41
+        },
+        {
+          "start": 0.499229,
+          "end": 1.010068,
+          "pitch": 67
+        },
+        {
+          "start": 0.01161,
+          "end": 0.476009,
+          "pitch": 64
+        },
+        {
+          "start": 0.01161,
+          "end": 0.975238,
+          "pitch": 36
+        }
+      ],
+      "nmf_runtime_s": 0.20163302099990688,
+      "basic_pitch_predict_runtime_s": 0.10383653799999593,
+      "measurement": "recomputed from saved baseline note CSV files; not a new model run",
+      "nmf_label": "Naive argmax-bin decoder written for this demo, not a published transcription system."
+    },
+    {
+      "example_id": "C1_piano_bass__snr10db",
+      "condition": "D",
+      "polyphony": "multi_instrument",
+      "snr": "10 dB",
+      "noise_snr_db_target": 10.0,
+      "nmf": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 12,
+        "n_estimated": 10,
+        "with_offsets": {
+          "precision": 0.3,
+          "recall": 0.25,
+          "f1": 0.2727272727272727,
+          "average_overlap_ratio": 0.9175826248206499
+        },
+        "without_offsets": {
+          "precision": 0.8,
+          "recall": 0.6666666666666666,
+          "f1": 0.7272727272727272,
+          "average_overlap_ratio": 0.6084926093077437
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 8,
+          "mean_abs_onset_error_s": 0.015986374999999935,
+          "median_abs_onset_error_s": 0.014852499999999935,
+          "mean_abs_offset_error_s": 0.32641725,
+          "median_abs_offset_error_s": 0.372109
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable"
+      },
+      "basic_pitch": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 12,
+        "n_estimated": 14,
+        "with_offsets": {
+          "precision": 0.6428571428571429,
+          "recall": 0.75,
+          "f1": 0.6923076923076924,
+          "average_overlap_ratio": 0.9413443116857003
+        },
+        "without_offsets": {
+          "precision": 0.8571428571428571,
+          "recall": 1.0,
+          "f1": 0.923076923076923,
+          "average_overlap_ratio": 0.843392900430942
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 12,
+          "mean_abs_onset_error_s": 0.005762000000000002,
+          "median_abs_onset_error_s": 0.0054194999999999105,
+          "mean_abs_offset_error_s": 0.0850289166666666,
+          "median_abs_offset_error_s": 0.051987000000000005
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable"
+      },
+      "nmf_errors": {
+        "n_missed": 4,
+        "n_extra": 2,
+        "n_shifted": 6,
+        "missed": [
+          {
+            "start": 0.0,
+            "pitch": 64
+          },
+          {
+            "start": 1.0,
+            "pitch": 69
+          },
+          {
+            "start": 2.0,
+            "pitch": 65
+          },
+          {
+            "start": 3.0,
+            "pitch": 62
+          }
+        ],
+        "extra": [
+          {
+            "start": 0.0,
+            "pitch": 48
+          },
+          {
+            "start": 3.003175,
+            "pitch": 48
+          }
+        ],
+        "shifted": [
+          {
+            "reference_start": 0.0,
+            "estimate_start": 0.019955,
+            "reference_pitch": 36,
+            "estimate_pitch": 36,
+            "onset_error_s": 0.019955
+          },
+          {
+            "reference_start": 1.0,
+            "estimate_start": 1.027664,
+            "reference_pitch": 41,
+            "estimate_pitch": 41,
+            "onset_error_s": 0.02766399999999991
+          },
+          {
+            "reference_start": 1.5,
+            "estimate_start": 1.516553,
+            "reference_pitch": 67,
+            "estimate_pitch": 67,
+            "onset_error_s": 0.01655300000000004
+          },
+          {
+            "reference_start": 2.0,
+            "estimate_start": 2.025397,
+            "reference_pitch": 43,
+            "estimate_pitch": 43,
+            "onset_error_s": 0.025396999999999892
+          },
+          {
+            "reference_start": 3.0,
+            "estimate_start": 3.013152,
+            "reference_pitch": 36,
+            "estimate_pitch": 36,
+            "onset_error_s": 0.01315199999999983
+          },
+          {
+            "reference_start": 3.5,
+            "estimate_start": 3.512018,
+            "reference_pitch": 60,
+            "estimate_pitch": 60,
+            "onset_error_s": 0.012017999999999862
+          }
+        ]
+      },
+      "basic_pitch_errors": {
+        "n_missed": 0,
+        "n_extra": 2,
+        "n_shifted": 2,
+        "missed": [],
+        "extra": [
+          {
+            "start": 2.834118,
+            "pitch": 36
+          },
+          {
+            "start": 4.948418,
+            "pitch": 39
+          }
+        ],
+        "shifted": [
+          {
+            "reference_start": 0.0,
+            "estimate_start": 0.01161,
+            "reference_pitch": 36,
+            "estimate_pitch": 36,
+            "onset_error_s": 0.01161
+          },
+          {
+            "reference_start": 0.0,
+            "estimate_start": 0.01161,
+            "reference_pitch": 64,
+            "estimate_pitch": 64,
+            "onset_error_s": 0.01161
+          }
+        ]
+      },
+      "nmf_notes": [
+        {
+          "start": 0.0,
+          "end": 0.119728,
+          "pitch": 48
+        },
+        {
+          "start": 0.019955,
+          "end": 0.498866,
+          "pitch": 36
+        },
+        {
+          "start": 0.508844,
+          "end": 0.977778,
+          "pitch": 67
+        },
+        {
+          "start": 1.027664,
+          "end": 1.506576,
+          "pitch": 41
+        },
+        {
+          "start": 1.516553,
+          "end": 1.955556,
+          "pitch": 67
+        },
+        {
+          "start": 2.025397,
+          "end": 2.214966,
+          "pitch": 43
+        },
+        {
+          "start": 2.504308,
+          "end": 2.733787,
+          "pitch": 64
+        },
+        {
+          "start": 3.003175,
+          "end": 3.112925,
+          "pitch": 48
+        },
+        {
+          "start": 3.013152,
+          "end": 3.521995,
+          "pitch": 36
+        },
+        {
+          "start": 3.512018,
+          "end": 4.020862,
+          "pitch": 60
+        }
+      ],
+      "basic_pitch_notes": [
+        {
+          "start": 4.948418,
+          "end": 5.099348,
+          "pitch": 39
+        },
+        {
+          "start": 3.507497,
+          "end": 4.00801,
+          "pitch": 60
+        },
+        {
+          "start": 3.008268,
+          "end": 4.05445,
+          "pitch": 36
+        },
+        {
+          "start": 2.996658,
+          "end": 3.507497,
+          "pitch": 62
+        },
+        {
+          "start": 2.834118,
+          "end": 3.008268,
+          "pitch": 36
+        },
+        {
+          "start": 2.509039,
+          "end": 2.729629,
+          "pitch": 64
+        },
+        {
+          "start": 2.00981,
+          "end": 2.311669,
+          "pitch": 65
+        },
+        {
+          "start": 1.9982,
+          "end": 2.892168,
+          "pitch": 43
+        },
+        {
+          "start": 1.497687,
+          "end": 1.962086,
+          "pitch": 67
+        },
+        {
+          "start": 0.998458,
+          "end": 1.474467,
+          "pitch": 69
+        },
+        {
+          "start": 0.998458,
+          "end": 1.950476,
+          "pitch": 41
+        },
+        {
+          "start": 0.499229,
+          "end": 0.975238,
+          "pitch": 67
+        },
+        {
+          "start": 0.01161,
+          "end": 0.313469,
+          "pitch": 64
+        },
+        {
+          "start": 0.01161,
+          "end": 0.940408,
+          "pitch": 36
+        }
+      ],
+      "nmf_runtime_s": 0.24294746500004294,
+      "basic_pitch_predict_runtime_s": 0.10715752999999495,
+      "measurement": "recomputed from saved baseline note CSV files; not a new model run",
+      "nmf_label": "Naive argmax-bin decoder written for this demo, not a published transcription system."
+    },
+    {
+      "example_id": "C1_piano_bass__snr00db",
+      "condition": "D",
+      "polyphony": "multi_instrument",
+      "snr": "0 dB",
+      "noise_snr_db_target": 0.0,
+      "nmf": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 12,
+        "n_estimated": 17,
+        "with_offsets": {
+          "precision": 0.058823529411764705,
+          "recall": 0.08333333333333333,
+          "f1": 0.06896551724137931,
+          "average_overlap_ratio": 0.9356429248126779
+        },
+        "without_offsets": {
+          "precision": 0.35294117647058826,
+          "recall": 0.5,
+          "f1": 0.41379310344827586,
+          "average_overlap_ratio": 0.4136879874687797
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 6,
+          "mean_abs_onset_error_s": 0.027059499999999945,
+          "median_abs_onset_error_s": 0.024829999999999908,
+          "mean_abs_offset_error_s": 0.4806501666666667,
+          "median_abs_offset_error_s": 0.5156465000000001
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable"
+      },
+      "basic_pitch": {
+        "task": "note_transcription",
+        "onset_tolerance_s": 0.05,
+        "pitch_tolerance_cents": 50.0,
+        "offset_ratio": 0.2,
+        "offset_min_tolerance_s": 0.05,
+        "n_reference": 12,
+        "n_estimated": 12,
+        "with_offsets": {
+          "precision": 0.25,
+          "recall": 0.25,
+          "f1": 0.25,
+          "average_overlap_ratio": 0.906434
+        },
+        "without_offsets": {
+          "precision": 0.75,
+          "recall": 0.75,
+          "f1": 0.75,
+          "average_overlap_ratio": 0.5655622399186941
+        },
+        "timing_on_onset_pitch_matches": {
+          "n_matched_onset_and_pitch": 9,
+          "mean_abs_onset_error_s": 0.009834333333333322,
+          "median_abs_onset_error_s": 0.009809999999999874,
+          "mean_abs_offset_error_s": 0.31136533333333344,
+          "median_abs_offset_error_s": 0.223673
+        },
+        "mir_eval_zero_if_either_list_empty": true,
+        "mir_eval": "mir_eval.transcription.precision_recall_f1_overlap",
+        "instrument_assignment": "not_applicable"
+      },
+      "nmf_errors": {
+        "n_missed": 6,
+        "n_extra": 11,
+        "n_shifted": 6,
+        "missed": [
+          {
+            "start": 0.0,
+            "pitch": 64
+          },
+          {
+            "start": 0.5,
+            "pitch": 67
+          },
+          {
+            "start": 1.0,
+            "pitch": 69
+          },
+          {
+            "start": 1.5,
+            "pitch": 67
+          },
+          {
+            "start": 2.0,
+            "pitch": 65
+          },
+          {
+            "start": 3.0,
+            "pitch": 62
+          }
+        ],
+        "extra": [
+          {
+            "start": 0.0,
+            "pitch": 48
+          },
+          {
+            "start": 0.508844,
+            "pitch": 36
+          },
+          {
+            "start": 1.516553,
+            "pitch": 41
+          },
+          {
+            "start": 3.003175,
+            "pitch": 48
+          },
+          {
+            "start": 4.130612,
+            "pitch": 64
+          },
+          {
+            "start": 4.499773,
+            "pitch": 64
+          },
+          {
+            "start": 4.649433,
+            "pitch": 64
+          },
+          {
+            "start": 4.769161,
+            "pitch": 64
+          }
+        ],
+        "shifted": [
+          {
+            "reference_start": 0.0,
+            "estimate_start": 0.039909,
+            "reference_pitch": 36,
+            "estimate_pitch": 36,
+            "onset_error_s": 0.039909
+          },
+          {
+            "reference_start": 1.0,
+            "estimate_start": 1.027664,
+            "reference_pitch": 41,
+            "estimate_pitch": 41,
+            "onset_error_s": 0.02766399999999991
+          },
+          {
+            "reference_start": 2.0,
+            "estimate_start": 2.025397,
+            "reference_pitch": 43,
+            "estimate_pitch": 43,
+            "onset_error_s": 0.025396999999999892
+          },
+          {
+            "reference_start": 2.5,
+            "estimate_start": 2.524263,
+            "reference_pitch": 64,
+            "estimate_pitch": 64,
+            "onset_error_s": 0.024262999999999924
+          },
+          {
+            "reference_start": 3.0,
+            "estimate_start": 3.023129,
+            "reference_pitch": 36,
+            "estimate_pitch": 36,
+            "onset_error_s": 0.023128999999999955
+          },
+          {
+            "reference_start": 3.5,
+            "estimate_start": 3.521995,
+            "reference_pitch": 60,
+            "estimate_pitch": 60,
+            "onset_error_s": 0.021994999999999987
+          }
+        ]
+      },
+      "basic_pitch_errors": {
+        "n_missed": 3,
+        "n_extra": 3,
+        "n_shifted": 4,
+        "missed": [
+          {
+            "start": 0.0,
+            "pitch": 64
+          },
+          {
+            "start": 2.0,
+            "pitch": 65
+          },
+          {
+            "start": 2.5,
+            "pitch": 64
+          }
+        ],
+        "extra": [
+          {
+            "start": 1.137778,
+            "pitch": 41
+          },
+          {
+            "start": 1.648617,
+            "pitch": 41
+          },
+          {
+            "start": 3.286907,
+            "pitch": 36
+          }
+        ],
+        "shifted": [
+          {
+            "reference_start": 0.0,
+            "estimate_start": 0.01161,
+            "reference_pitch": 36,
+            "estimate_pitch": 36,
+            "onset_error_s": 0.01161
+          },
+          {
+            "reference_start": 1.0,
+            "estimate_start": 0.986848,
+            "reference_pitch": 41,
+            "estimate_pitch": 41,
+            "onset_error_s": -0.013152000000000053
+          },
+          {
+            "reference_start": 3.0,
+            "estimate_start": 3.019878,
+            "reference_pitch": 36,
+            "estimate_pitch": 36,
+            "onset_error_s": 0.01987799999999984
+          },
+          {
+            "reference_start": 3.0,
+            "estimate_start": 2.985048,
+            "reference_pitch": 62,
+            "estimate_pitch": 62,
+            "onset_error_s": -0.014952000000000076
+          }
+        ]
+      },
+      "nmf_notes": [
+        {
+          "start": 0.0,
+          "end": 0.119728,
+          "pitch": 48
+        },
+        {
+          "start": 0.039909,
+          "end": 0.379138,
+          "pitch": 36
+        },
+        {
+          "start": 0.508844,
+          "end": 1.017687,
+          "pitch": 36
+        },
+        {
+          "start": 1.027664,
+          "end": 1.456689,
+          "pitch": 41
+        },
+        {
+          "start": 1.516553,
+          "end": 1.985488,
+          "pitch": 41
+        },
+        {
+          "start": 2.025397,
+          "end": 2.195011,
+          "pitch": 43
+        },
+        {
+          "start": 2.524263,
+          "end": 2.584127,
+          "pitch": 64
+        },
+        {
+          "start": 3.003175,
+          "end": 3.102948,
+          "pitch": 48
+        },
+        {
+          "start": 3.023129,
+          "end": 3.512018,
+          "pitch": 36
+        },
+        {
+          "start": 3.521995,
+          "end": 4.010884,
+          "pitch": 60
+        },
+        {
+          "start": 4.130612,
+          "end": 4.479819,
+          "pitch": 64
+        },
+        {
+          "start": 4.499773,
+          "end": 4.639456,
+          "pitch": 64
+        },
+        {
+          "start": 4.649433,
+          "end": 4.759184,
+          "pitch": 64
+        },
+        {
+          "start": 4.769161,
+          "end": 5.447619,
+          "pitch": 64
+        },
+        {
+          "start": 5.51746,
+          "end": 5.617234,
+          "pitch": 64
+        },
+        {
+          "start": 5.627211,
+          "end": 6.235828,
+          "pitch": 64
+        },
+        {
+          "start": 6.365533,
+          "end": 6.794558,
+          "pitch": 64
+        }
+      ],
+      "basic_pitch_notes": [
+        {
+          "start": 3.507497,
+          "end": 3.98479,
+          "pitch": 60
+        },
+        {
+          "start": 3.286907,
+          "end": 3.98479,
+          "pitch": 36
+        },
+        {
+          "start": 3.019878,
+          "end": 3.286907,
+          "pitch": 36
+        },
+        {
+          "start": 2.985048,
+          "end": 3.275298,
+          "pitch": 62
+        },
+        {
+          "start": 2.00981,
+          "end": 2.892168,
+          "pitch": 43
+        },
+        {
+          "start": 1.648617,
+          "end": 1.9982,
+          "pitch": 41
+        },
+        {
+          "start": 1.509297,
+          "end": 1.776327,
+          "pitch": 67
+        },
+        {
+          "start": 1.137778,
+          "end": 1.648617,
+          "pitch": 41
+        },
+        {
+          "start": 0.998458,
+          "end": 1.160998,
+          "pitch": 69
+        },
+        {
+          "start": 0.986848,
+          "end": 1.137778,
+          "pitch": 41
+        },
+        {
+          "start": 0.499229,
+          "end": 0.789478,
+          "pitch": 67
+        },
+        {
+          "start": 0.01161,
+          "end": 0.893968,
+          "pitch": 36
+        }
+      ],
+      "nmf_runtime_s": 0.21495285399987552,
+      "basic_pitch_predict_runtime_s": 0.12953605600000628,
+      "measurement": "recomputed from saved baseline note CSV files; not a new model run",
+      "nmf_label": "Naive argmax-bin decoder written for this demo, not a published transcription system."
+    }
+  ]
+}

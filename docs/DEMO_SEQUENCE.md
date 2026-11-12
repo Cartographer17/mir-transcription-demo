@@ -37,3 +37,11 @@ No live run. Cached results only. Three clicks.
 - A live Basic Pitch click. The first call in the Streamlit process still initializes ONNX Runtime. `scripts/warmup.py` does not keep that session alive.
 - A first live pYIN click. The first call in a process can spend about 14 seconds compiling. A previous `scripts/warmup.py` run may leave a numba cache on disk, and it still is not the classroom click.
 - One accuracy that covers pitch, onsets, and notes together.
+
+## Optional comparison segment
+
+Use this only if the 6–8 minute path is already finished. It is not part of that path. Sidebar page **New comparisons (not the talk path)**. The banner says the numbers are new and were not part of the reviewed baseline.
+
+1. Task **Onset detection**, clip `A1_scale_piano`. Say both lists were scored with the same 50 ms onset metric after the same 30 ms merge. Flux F1 is 1.000. Basic Pitch's merged note starts are 0.968, with one extra attack.
+2. Switch the clip to `C2_flute_piano`. Flux recall is 0.25. Basic Pitch's onset recall is higher and its precision is lower. That is the same task, and it is still not a note score.
+3. If there is another minute, task **Monophonic audio-to-MIDI**, clip `A1_scale_piano`. The traditional pipeline is pYIN plus spectral flux. Its note F1 is 0.966 with or without offsets. Basic Pitch's no-offset F1 is 0.968 and its with-offset F1 is 0.774. Point at the three piano rolls.

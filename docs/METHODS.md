@@ -138,3 +138,17 @@ All of these are the defaults of mir_eval 0.8.2 unless noted.
 - **Notes.** Onset 50 ms, pitch 50 cents. With offsets, the offset must fall within `max(0.2 * reference duration, 50 ms)`. Without offsets, `offset_ratio=None`. If either note list is empty, mir_eval returns zeros; the counts are stored so that a zero precision is not read as a measured false-positive rate.
 
 Reference times are the MIDI times after a constant trim of the FluidSynth delay. See the audit. They are not the end of the sample's release tail.
+
+## Like-for-like comparisons (new run)
+
+These comparisons are in `outputs/metrics/comparisons/`. They are not the reviewed baseline in `outputs/metrics/results.json`. The app labels them **NEW / not yet independently reviewed**. No ground-truth note is an input to a predictor.
+
+**Onset detection.** Spectral flux and Basic Pitch are scored as the same task: a list of attack times. Basic Pitch's attacks are the start times of its notes, ignoring pitch. Reference attacks are the start times of the reference notes. All three lists pass through one merge. Times are sorted. A time joins a cluster only when it is within 30 ms of that cluster's first time, so a chain of 20 ms gaps cannot swallow a later note. The reported time is the cluster median. The 30 ms window is below the 50 ms `mir_eval.onset` tolerance and below the shortest written gap in this corpus (250 ms). Precision, recall, F1, and the timing error of matches then use that 50 ms window. Runtimes are a fresh measurement: flux detection, and Basic Pitch `predict`, in the comparison process.
+
+**Monophonic audio to MIDI.** pYIN supplies the only F0 track. YIN was not used for this pipeline because, on A1 at 0 dB in the baseline, its 0.1 threshold marked every frame unvoiced, which would make the pipeline emit nothing for a voicing-gate reason. Spectral flux supplies the only onsets, after the same 30 ms merge. Each onset starts a note. The MIDI pitch is the nearest note to the median voiced frequency in the first 50 ms of voicing. The note ends at the earliest of the next onset, the first unvoiced frame after voicing has begun, or the first frame whose rounded pitch differs. A pitch change does not start a new note. Fragments shorter than 50 ms are dropped. Both this pipeline and Basic Pitch are scored with `mir_eval.transcription` against the same reference MIDI, with offsets and without, on monophonic clips only.
+
+**Monophonic pitch table.** Autocorrelation, YIN, pYIN, and the frame grid implied by Basic Pitch notes. The metrics were recomputed from the baseline prediction CSVs. The runtimes were copied from the baseline JSON and were not measured again. Basic Pitch's frequency is the nominal frequency of a discrete note, not a continuous regression.
+
+**Naive NMF decoder versus Basic Pitch.** Note scores recomputed from the baseline note CSVs. The decoder is the loudest-bin rule in this repository. It is not Smaragdis and Brown's system and it is not placed on the monophonic-pipeline figure.
+
+Noise plots put the condition on the horizontal axis: clean, 20 dB, 10 dB, 0 dB. Clean is not given a fake SNR number. Each figure is one task.

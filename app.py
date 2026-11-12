@@ -544,6 +544,149 @@ def _live_or_cached(kind: str) -> None:
         )
 
 
+def _num(value) -> str:
+    if value is None:
+        return "n/a"
+    return f"{float(value):.3f}"
+
+
+def _new_comparisons() -> None:
+    """Cached like-for-like results. This is not the reviewed baseline and not the talk path."""
+    st.markdown(
+        "<div style='padding:0.75rem 1rem;border-radius:8px;background:#fff7ed;color:#7c4a03;"
+        "border:2px solid #7c4a03;margin-bottom:0.75rem'>"
+        "<div style='font-size:1.05rem;font-weight:800'>NEW COMPARISON — not yet independently reviewed</div>"
+        "<div>CACHED GENUINE RESULT of <code>scripts/run_comparisons.py</code>. "
+        "These files are not <code>outputs/metrics/results.json</code>. "
+        "This page does not recompute anything.</div></div>",
+        unsafe_allow_html=True,
+    )
+    onset_csv = ROOT / "outputs" / "metrics" / "comparisons" / "onset_comparison.csv"
+    if not onset_csv.is_file():
+        st.error(
+            "Comparison files are not in this clone. They are optional. "
+            "The cached talk path does not need them."
+        )
+        return
+    import json
+
+    task = st.selectbox(
+        "Comparison task",
+        [
+            "Onset detection",
+            "Monophonic audio-to-MIDI",
+            "Monophonic pitch",
+            "Naive NMF decoder vs Basic Pitch",
+        ],
+    )
+    if task == "Onset detection":
+        _show_onset_comparison(json.loads((ROOT / "outputs/metrics/comparisons/onset_comparison.json").read_text()))
+    elif task == "Monophonic audio-to-MIDI":
+        _show_pipeline_comparison(json.loads((ROOT / "outputs/metrics/comparisons/monophonic_pipeline.json").read_text()))
+    elif task == "Monophonic pitch":
+        frame = pd.read_csv(ROOT / "outputs/metrics/comparisons/monophonic_pitch.csv")
+        st.caption(
+            "Recomputed from the reviewed baseline pitch CSVs. Runtimes were not re-measured. "
+            "Basic Pitch's frequency is the nominal MIDI pitch of its notes, not a continuous F0."
+        )
+        st.dataframe(frame, hide_index=True, use_container_width=True)
+        st.image(str(ROOT / "outputs/metrics/comparisons/monophonic_pitch_vs_noise.png"))
+    else:
+        frame = pd.read_csv(ROOT / "outputs/metrics/comparisons/nmf_vs_basic_pitch.csv")
+        st.warning(
+            "The NMF column is this repository's naive loudest-bin decoder. "
+            "It is not a published transcription system and it is not the monophonic pipeline."
+        )
+        st.dataframe(frame, hide_index=True, use_container_width=True)
+        st.image(str(ROOT / "outputs/metrics/comparisons/nmf_note_f1_vs_noise.png"))
+
+
+def _show_onset_comparison(payload: dict) -> None:
+    st.caption(payload["merge_rule"])
+    labels = [row["example_id"] for row in payload["rows"]]
+    example_id = st.selectbox("Clip", labels, key="onset-clip")
+    row = next(item for item in payload["rows"] if item["example_id"] == example_id)
+    left, right = st.columns(2)
+    with left:
+        st.markdown("**Spectral flux**")
+        st.write(
+            f"F1 {_num(row['spectral_flux']['f1'])}, "
+            f"precision {_num(row['spectral_flux']['precision'])}, "
+            f"recall {_num(row['spectral_flux']['recall'])}, "
+            f"mean |timing| {_num(row['spectral_flux']['mean_abs_timing_error_s'])} s, "
+            f"runtime {_num(row['spectral_flux_runtime_s'])} s"
+        )
+        st.write(
+            f"Missed {row['spectral_flux_errors']['n_missed']}, "
+            f"extra {row['spectral_flux_errors']['n_extra']}, "
+            f"shifted > 10 ms {row['spectral_flux_errors']['n_shifted']}"
+        )
+    with right:
+        st.markdown("**Basic Pitch note starts, merged**")
+        st.write(
+            f"F1 {_num(row['basic_pitch']['f1'])}, "
+            f"precision {_num(row['basic_pitch']['precision'])}, "
+            f"recall {_num(row['basic_pitch']['recall'])}, "
+            f"mean |timing| {_num(row['basic_pitch']['mean_abs_timing_error_s'])} s, "
+            f"predict runtime {_num(row['basic_pitch_predict_runtime_s'])} s"
+        )
+        st.write(
+            f"Missed {row['basic_pitch_errors']['n_missed']}, "
+            f"extra {row['basic_pitch_errors']['n_extra']}, "
+            f"shifted > 10 ms {row['basic_pitch_errors']['n_shifted']}. "
+            f"Raw note attacks before the merge: {row['n_basic_pitch_notes']}."
+        )
+    fig, axis = plt.subplots(figsize=(9, 3.2))
+    axis.plot(row["flux_times_s"], row["flux"], color="#1f4e79", linewidth=0.7, label="Flux")
+    for index, stamp in enumerate(row["reference_onsets_s"]):
+        axis.axvline(stamp, color="#2e7d32", linestyle="--", alpha=0.45, label="Reference" if index == 0 else None)
+    axis.plot(row["spectral_flux_onsets_s"], np.full(len(row["spectral_flux_onsets_s"]), max(row["flux"]) * 0.92), "v", color="#c45c26", label="Spectral flux")
+    axis.plot(row["basic_pitch_onsets_s"], np.full(len(row["basic_pitch_onsets_s"]), max(row["flux"]) * 0.78), "o", color="#1d4ed8", label="Basic Pitch")
+    axis.legend(fontsize=8)
+    axis.set_xlabel("Time (s)")
+    _show_figure(fig, f"{example_id}_onset_comparison.png")
+    st.image(str(ROOT / "outputs/metrics/comparisons/onset_f1_vs_noise.png"))
+
+
+def _show_pipeline_comparison(payload: dict) -> None:
+    st.caption(payload["pipeline_rule"])
+    labels = [row["example_id"] for row in payload["rows"]]
+    example_id = st.selectbox("Monophonic clip", labels, key="pipe-clip")
+    row = next(item for item in payload["rows"] if item["example_id"] == example_id)
+    left, right = st.columns(2)
+    for column, title, block, runtime in (
+        (left, "pYIN + spectral flux", row["pipeline"], row["pipeline_runtime_s"]),
+        (right, "Basic Pitch", row["basic_pitch"], row["basic_pitch_predict_runtime_s"]),
+    ):
+        with column:
+            st.markdown(f"**{title}**")
+            st.write(
+                f"F1 without offsets {_num(block['without_offsets']['f1'])}, "
+                f"F1 with offsets {_num(block['with_offsets']['f1'])}, "
+                f"mean |onset| {_num(block['timing_on_onset_pitch_matches']['mean_abs_onset_error_s'])} s, "
+                f"mean |offset| {_num(block['timing_on_onset_pitch_matches']['mean_abs_offset_error_s'])} s, "
+                f"runtime {_num(runtime)} s"
+            )
+    notes_key = "pipeline_notes"
+    fig, axes = plt.subplots(3, 1, figsize=(9, 6.2), sharex=True)
+    from mir_demo.plotting import _draw_roll
+
+    manifest = load_manifest()
+    example = next(item for item in manifest["examples"] if item["id"] == example_id)
+    _draw_roll(axes[0], example["notes"], "#1f4e79")
+    _draw_roll(axes[1], row[notes_key], "#6b4f2a")
+    _draw_roll(axes[2], row["basic_pitch_notes"], "#c45c26")
+    axes[0].set_title("Reference")
+    axes[1].set_title("pYIN + spectral flux")
+    axes[2].set_title("Basic Pitch")
+    axes[2].set_xlabel("Time (s)")
+    _show_figure(fig, f"{example_id}_pipeline_rolls.png")
+    st.write("Missed and extra notes use onset and pitch only (offsets ignored).")
+    st.write("Pipeline:", row["pipeline_errors"])
+    st.write("Basic Pitch:", row["basic_pitch_errors"])
+    st.image(str(ROOT / "outputs/metrics/comparisons/monophonic_note_f1_vs_noise.png"))
+
+
 def main() -> None:
     st.set_page_config(page_title="MIR transcription demo", layout="wide")
     st.title("Artificial intelligence in music information retrieval")
@@ -568,11 +711,17 @@ def main() -> None:
     if mode_label == "Illustrative math example":
         _illustrative()
         return
-    page_options = ["Example and method", "Compare saved results"]
-    page_index = 1 if st.query_params.get("page") == "compare" else 0
+    page_options = [
+        "Example and method",
+        "Compare saved results",
+        "New comparisons (not the talk path)",
+    ]
+    page_index = {"compare": 1, "new": 2}.get(st.query_params.get("page"), 0)
     page = st.sidebar.radio("Page", page_options, index=page_index)
     if page == "Compare saved results":
         _compare(_load_results())
+    elif page == "New comparisons (not the talk path)":
+        _new_comparisons()
     else:
         _live_or_cached("live" if mode_label == "Live inference" else "cached")
 

@@ -160,3 +160,17 @@ What changed is startup and the talk path. `./setup.sh --check` on this VM selec
 Offline check, also on this VM, not on the laptop: a network namespace with only loopback could not reach `https://example.com`. Inside it, Streamlit served the cached comparison page, including the banner **CACHED GENUINE RESULT** and the hardware line read from `results.json`. The metric cell "Raw pitch accuracy" was present in the page. In the same kind of namespace, `basic_pitch.inference` on `A3_leaps.wav` returned 11 notes from the local ONNX file, matching the saved count. Wi-Fi-off on the System76 machine is still a rehearsal step in `docs/REHEARSAL.md`.
 
 `scripts/warmup.py` is a separate process. It loads the ONNX file, runs one pYIN call, writes `outputs/tmp/warmup.json`, and exits. pYIN may leave a numba cache on disk. The ONNX session does not survive into Streamlit, so a successful warmup does not guarantee a fast first live Basic Pitch click. The result to show in class is the cached row.
+
+## Like-for-like comparisons added after the reviewed baseline
+
+`outputs/metrics/results.csv` and `results.json` were not rewritten. Their SHA-256 values after `scripts/run_comparisons.py` were still `c5c20eaa938d6fa84ad579e5a008f99c07ee236dd3c81e0af4252d7ec8738d44` and `14ec5eb43468770aefe083553961df8a174ce9cac7feeda093dcfe6c0b1cbef1`.
+
+The new files live in `outputs/metrics/comparisons/` and are labeled **NEW / not yet independently reviewed**. They were produced on the same VM as the baseline (Ubuntu 24.04, Python 3.12.3, 4 vCPU, no GPU). Basic Pitch was package 0.4.0, the same ONNX file and ONNX Runtime CPU backend. No additional pretrained model was installed.
+
+Onset comparison: spectral flux versus Basic Pitch note starts, both merged with the 30 ms rule in `mir_demo/comparisons.py`, scored with `mir_eval.onset` at 50 ms. On clean A1, flux F1 was 1.000 (mean timing error 3.4 ms, 0.079 s) and Basic Pitch onset F1 was 0.968 (15 reference, 16 estimates, one extra, mean timing error 6.7 ms, predict 0.638 s on that first call). On clean C2, flux F1 was 0.400 (precision 1, recall 0.25) and Basic Pitch onset F1 was 0.684 (precision 0.591, recall 0.812). At 0 dB on C1, flux F1 was 0.545 and Basic Pitch onset F1 was 0.737. The full per-clip table is `onset_comparison.csv`.
+
+Monophonic pipeline: pYIN plus spectral flux, rules in the comparison header. On clean A1 its note F1 was 0.966 both with and without offsets (15 reference, 14 estimates, runtime 2.16 s) against Basic Pitch's 0.774 with offsets and 0.968 without (runtime 0.638 s, the same predict as the onset row). On clean A3 the pipeline's no-offset F1 was 1.000 and Basic Pitch's was 0.842. At 0 dB on A1 the pipeline's no-offset F1 fell to 0.720 and Basic Pitch's stayed 0.968. Per-clip rows are in `monophonic_pipeline.csv`.
+
+The pitch table and the NMF-versus-Basic Pitch table were recomputed from the baseline prediction CSVs. Their runtimes were copied from the baseline JSON, not measured again. Basic Pitch's median absolute cents error recomputed to about `4.9e-7`, which is the same zero the baseline reported, up to floating-point rounding of an exact MIDI frequency.
+
+Not done: a harmonic or template NMF. No new model. These comparison numbers have not had an independent review.
