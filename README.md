@@ -10,7 +10,7 @@ This repository is separate from `midi-symmetry`. Nothing here trains a network.
 
 ```bash
 ./setup.sh    # once; selects Python 3.12 and does not change system python3
-.venv/bin/python scripts/warmup.py   # once before class; not the full benchmark
+.venv/bin/python scripts/warmup.py   # optional; separate process, then it exits
 ./start.sh    # cached demo; works offline after setup
 ```
 

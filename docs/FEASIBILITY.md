@@ -69,7 +69,7 @@ Command path: `basic_pitch.inference.Model` on `nmp.onnx`, then `basic_pitch.inf
 | Interval | 0.0232 s to 1.9853 s |
 | Raw output shapes | note `(172, 88)`, onset `(172, 88)`, contour `(172, 264)` |
 
-The recovered pitch is the correct MIDI note for 440 Hz. The first-call cost is runtime initialization, not a download: the ONNX file was already on disk inside the installed wheel. Later calls on this VM were far below a second for a 2 s file. Classroom clips of several seconds should be runnable live on CPU after one warm-up, with cached outputs as the fallback if the laptop is slower.
+The recovered pitch is the correct MIDI note for 440 Hz. The first-call cost is runtime initialization in that same process, not a download: the ONNX file was already on disk inside the installed wheel. The second call in that same process was far below a second for a 2 s file. A later Streamlit process builds its own session. `scripts/warmup.py` does not leave this session running, so a successful warmup does not by itself make the first live Basic Pitch click fast. Cached outputs are the classroom path.
 
 No model weights were downloaded during this call.
 
@@ -196,7 +196,7 @@ Cached rows in the UI are files written by `scripts/run_benchmarks.py`. Live mod
 
 ## Risks before the talk
 
-1. **Laptop timings will differ.** This VM has 4 vCPUs and no GPU. The first Basic Pitch call took about 10 s; the second took about 20 ms on a 2 s sine. The laptop may be slower. The talk path is: warm up once, or click the cached genuine results. Do not depend on a cold 10 s wait in front of the room.
+1. **Laptop timings will differ.** This VM has 4 vCPUs and no GPU. The first Basic Pitch call in a process took about 10 s; the second call in that same process took about 20 ms on a 2 s sine. The laptop may be slower. The talk path is the cached genuine results. Do not depend on a cold live Basic Pitch click in front of the room.
 2. **Python version.** The TensorFlow SavedModel inside basic-pitch 0.4.0 cannot load on Python 3.12. The demo depends on the ONNX file plus onnxruntime. `setup.sh` must install `basic-pitch==0.4.0 --no-deps` and fail if the ONNX hash does not match.
 3. **setuptools / resampy.** `setuptools` 70.3.0 is required so `pkg_resources` exists. A blind `pip install -U` will break pYIN and Basic Pitch's note decoder import (`resampy`).
 4. **Soundfont size.** FluidR3_GM is MIT-licensed and 142 MB. It is installed by apt, not committed. If apt fails on the laptop, synthesis cannot be repeated, but committed WAVs still play. Do not swap in another soundfont without recomputing every metric.

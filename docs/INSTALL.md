@@ -76,6 +76,8 @@ SOUNDFONT_PATH=/tmp/not-the-font.sf2 ./setup.sh --check
 
 The second command must exit 0 and print `SOUNDFONT_REGENERATION=disabled`.
 
+`scripts/warmup.py` is optional. It runs in its own process and exits. pYIN may reuse a numba cache later. The ONNX session does not stay open for Streamlit, so the first live Basic Pitch click can still be slow. Show the cached rows.
+
 ## In class, including with Wi-Fi off
 
 ```bash

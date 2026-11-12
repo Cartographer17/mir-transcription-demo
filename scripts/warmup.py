@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Load Basic Pitch once and compile pYIN on one short file.
+"""Check that Basic Pitch and pYIN run, then exit.
 
-This is the before-class warm-up. It does not regenerate audio and it does
-not run the 102-call benchmark.
+This process does not stay alive. The ONNX session it builds is gone when
+the script ends, so the first Basic Pitch click inside Streamlit can still
+pay initialization. pYIN's compiled numba cache is on disk and can help a
+later process. The classroom fallback is the cached result, not this script.
 """
 
 from __future__ import annotations
@@ -36,7 +38,11 @@ def main() -> None:
     pyin_s = time.perf_counter() - pyin_started
 
     payload = {
-        "purpose": "Before-class warm-up of ONNX Runtime and the pYIN numba cache. Not a benchmark.",
+        "purpose": (
+            "Separate-process check that the local ONNX file loads and that "
+            "pYIN can compile its numba cache. This process then exits, so it "
+            "does not leave an ONNX session inside Streamlit. Not a benchmark."
+        ),
         "example_id": example["id"],
         "basic_pitch_backend": session.backend,
         "basic_pitch_sha256": session.sha256,
@@ -52,6 +58,10 @@ def main() -> None:
     destination.write_text(json.dumps(payload, indent=2) + "\n")
     print(json.dumps(payload, indent=2))
     print(f"Wrote {destination}")
+    print(
+        "This process has exited. The first live Basic Pitch click in Streamlit "
+        "still builds its own ONNX session. Use cached results in class."
+    )
 
 
 if __name__ == "__main__":

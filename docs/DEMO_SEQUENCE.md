@@ -18,7 +18,7 @@ Sidebar: **Cached genuine results**, page **Example and method**.
 
 **3:30–6:00. A pretrained note transcriber.** Example `B1_block_chords`, method **Basic Pitch**. Say: these numbers were computed earlier from Spotify's released checkpoint, package 0.4.0, file `nmp.onnx`. This program did not train it. It can write several notes at once. It does not unmix flute from piano and it does not output an instrument name. Point at the two piano rolls. Read note F1 **0.774 without offsets** and **0.645 with offsets** (12 reference notes, 19 estimates). Offsets use a wider tolerance than onsets and are still the harder number.
 
-**6:00–7:30. One live click, or skip it.** Only if the previous clicks were smooth. Sidebar **Live inference**, example `A3_leaps`, method **YIN**, press **Run live inference**. Wait until the banner says **LIVE INFERENCE** and the status says ok. On the development VM that call was about one second. If the laptop hesitates, switch straight back to **Cached genuine results**. Do not start pYIN live, and do not start Basic Pitch live unless `scripts/warmup.py` was run before class.
+**6:00–7:30. One live click, or skip it.** Only if the previous clicks were smooth. Sidebar **Live inference**, example `A3_leaps`, method **YIN**, press **Run live inference**. Wait until the banner says **LIVE INFERENCE** and the status says ok. On the development VM that YIN call was about one second. If the laptop hesitates, switch straight back to **Cached genuine results**. Do not click Basic Pitch or pYIN live in the room. `scripts/warmup.py` runs in a different process and then exits, so it does not make the first Streamlit Basic Pitch click fast. The saved Basic Pitch rows are the result to show.
 
 **7:30–8:00. The boundary.** Say: Onsets and Frames and MT3 are real published models and they were not executed on this machine. Every number on screen is from these FluidSynth clips, not from a public test set.
 
@@ -34,5 +34,6 @@ No live run. Cached results only. Three clicks.
 
 - `python scripts/run_benchmarks.py` (that is the 102-call measurement; it is already in `outputs/`).
 - `python scripts/build_corpus.py` (regeneration). If the page shows a soundfont warning, leave it and keep using the committed audio.
-- A first live pYIN click. The first call can spend about 14 seconds compiling. Warm-up belongs before class (`scripts/warmup.py`).
+- A live Basic Pitch click. The first call in the Streamlit process still initializes ONNX Runtime. `scripts/warmup.py` does not keep that session alive.
+- A first live pYIN click. The first call in a process can spend about 14 seconds compiling. A previous `scripts/warmup.py` run may leave a numba cache on disk, and it still is not the classroom click.
 - One accuracy that covers pitch, onsets, and notes together.

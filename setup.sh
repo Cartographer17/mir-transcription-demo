@@ -183,6 +183,7 @@ print("Basic Pitch ONNX", verify_model())
 PY
 
 echo
-echo "Setup finished. Before class, once: .venv/bin/python scripts/warmup.py"
-echo "In class: ./start.sh"
+echo "Setup finished. Optional check, in its own process: .venv/bin/python scripts/warmup.py"
+echo "That script exits. It does not keep an ONNX session for ./start.sh."
+echo "In class: ./start.sh and use cached results."
 echo "Do not run scripts/run_benchmarks.py during the talk. The cache is already in outputs/."

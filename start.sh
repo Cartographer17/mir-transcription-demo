@@ -27,9 +27,10 @@ else
 fi
 
 if [[ ! -f outputs/tmp/warmup.json ]]; then
-  echo "Model warm-up has not been recorded. Before class, while you still have a few minutes:" >&2
+  echo "Optional before-class check has not been recorded:" >&2
   echo "  .venv/bin/python scripts/warmup.py" >&2
-  echo "That loads Basic Pitch once and compiles pYIN. It is not the full benchmark." >&2
+  echo "That process exits. It does not make the first live Basic Pitch click in this app fast." >&2
+  echo "Show cached results in class." >&2
 fi
 
 exec streamlit run app.py --server.port "${PORT:-8501}" --server.address "${ADDRESS:-localhost}"

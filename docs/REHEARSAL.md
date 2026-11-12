@@ -10,7 +10,7 @@ Do this once on the laptop that will be in the room, after `./setup.sh` has fini
    .venv/bin/python scripts/warmup.py
    ```
 
-   That loads the Basic Pitch ONNX file once and runs pYIN on `A3_leaps`, which compiles numba. It does not rebuild audio and it does not repeat the 102-call benchmark. On the development VM the first pYIN call was about 14 seconds; later calls were shorter.
+   That script runs in its own process and then exits. It confirms the local ONNX file loads, and pYIN can write its numba cache to disk. It does not leave an ONNX session inside the later Streamlit process, so a successful run does not guarantee a fast first live Basic Pitch click. On the development VM the first pYIN call was about 14 seconds; a later process can reuse the on-disk numba cache. The talk still uses cached results.
 
 2. Start the app and leave it on cached results:
 
