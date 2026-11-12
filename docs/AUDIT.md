@@ -141,8 +141,8 @@ The tests cover: DFT versus FFT; STFT versus librosa and a 440 Hz peak; autocorr
 2. **B1 NMF did not converge** at rank 8 within 400 iterations. A longer `max_iter` would change that residual. It was not raised after seeing the number.
 3. **Offset scores mix model error and the MIDI-versus-release definition.** A2's no-offset F1 of 1.0 beside a with-offset F1 of 0.333 is the place to look.
 4. **YIN at 0 dB reports raw pitch accuracy 0** because the voicing gate closed. Confirm that reading the row `A1_scale_piano__snr00db` / `yin` shows `n_est_voiced_frames: 0` before describing it as a pitch-error explosion. The median cents cell is null for that reason.
-5. **Python 3.12 forces the ONNX backend.** If the laptop is not Python 3.12, `setup.sh` stops. Do not satisfy Basic Pitch's TensorFlow dependency by installing an unrelated transcription package.
-6. **Soundfont hash.** If `apt` on Pop!_OS ships a different FluidR3_GM build, `setup.sh` will refuse to treat it as the render used here. The committed WAVs still play. Re-rendering would invalidate every metric.
+5. **Python 3.12 is selected explicitly.** `./setup.sh` uses `python3.12`, or `python3` only when that binary is already 3.12, or a uv/pyenv 3.12. It does not change `/usr/bin/python3`. Pop!_OS 22.04 does not ship 3.12 in the default archives. The deadsnakes and uv commands in `docs/INSTALL.md` were not executed on this Ubuntu 24.04 VM. Do not satisfy Basic Pitch's TensorFlow dependency by installing a different transcription package.
+6. **Soundfont hash no longer blocks startup.** If FluidR3_GM is missing or the hash differs, `./setup.sh` and the Streamlit app continue, show a warning, and `scripts/build_corpus.py` still refuses to regenerate. The committed WAVs and `outputs/metrics` are what the talk uses.
 7. **pYIN's first call compiles numba.** On this VM the first pYIN call, during an earlier one-file probe, was about 14 s, and calls inside the full benchmark were much shorter (the JSON runtimes are the later ones). A cold classroom process can hit the slow call once.
 
 ## Observations kept separate from inferences
@@ -150,3 +150,11 @@ The tests cover: DFT versus FFT; STFT versus librosa and a 440 Hz peak; autocorr
 Observed: on these 17 synthesized files, with the tolerances above, spectral flux matched every reference onset on the clean piano and bass-plus-piano examples and missed most onsets on the flute-plus-piano example. Basic Pitch's onset errors on matched notes were about 6–10 ms, and its offset errors were often tens or hundreds of milliseconds. YIN's fixed threshold emitted no voiced frames at 0 dB on A1, while pYIN and autocorrelation still produced voiced frames.
 
 Not inferred: that this ordering holds for recorded music, for other soundfonts, for other thresholds, or for Onsets and Frames and MT3, which were not run.
+
+## After the deployment review
+
+No benchmark file was regenerated. `git diff` on `outputs/metrics/results.csv` and `results.json` is empty. The scores in this audit are the same run as before.
+
+What changed is startup and the talk path. `./setup.sh --check` on this VM selected Python 3.12 and printed `SOUNDFONT_REGENERATION=available`. The same check with `SOUNDFONT_PATH` pointed at a different file exited 0 and printed `SOUNDFONT_REGENERATION=disabled`. A fake interpreter passed as `PYTHON` exited 1 and did not replace `/usr/bin/python3`.
+
+Offline check, also on this VM, not on the laptop: a network namespace with only loopback could not reach `https://example.com`. Inside it, Streamlit served the cached comparison page, including the banner **CACHED GENUINE RESULT** and the hardware line read from `results.json`. The metric cell "Raw pitch accuracy" was present in the page. In the same kind of namespace, `basic_pitch.inference` on `A3_leaps.wav` returned 11 notes from the local ONNX file, matching the saved count. Wi-Fi-off on the System76 machine is still a rehearsal step in `docs/REHEARSAL.md`.

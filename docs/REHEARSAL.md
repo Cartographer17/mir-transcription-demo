@@ -1,18 +1,42 @@
-# Rehearsal (about ten minutes)
+# Rehearsal
 
-Do this once on the laptop that will be in the room. The steps assume `./setup.sh` has already finished.
+Do this once on the laptop that will be in the room, after `./setup.sh` has finished. The click path is the same as `docs/DEMO_SEQUENCE.md`. Budget about ten minutes, including a Wi-Fi check.
 
-1. Turn on the laptop. Do not start a GPU session. This demo is CPU-only.
-2. From the repository root run `./start.sh`. A browser should open `http://localhost:8501`.
-3. Confirm the green-brown banner reads **CACHED GENUINE RESULT**. If it reads **LIVE INFERENCE**, you have the wrong sidebar setting. Cached results do not recompute the benchmark.
-4. Leave the example on `A1_scale_piano` and the method on autocorrelation. Press play. You should hear a piano scale. Point at the waveform, then the spectrogram, and say that neither of those is MIDI.
-5. Read the five lines under the method name: input, what it does, output, suitable for, limitations. Then read the monophonic pitch table. Say the tolerance out loud: 50 cents.
-6. Switch the method to spectral flux. The table changes to onset precision, recall, and F1 at 50 ms. Say that this is a different task from the pitch table you just left.
-7. Switch the method to Basic Pitch and the example to `B1_block_chords`. Show the two piano rolls and both note F1 numbers (with offsets, and without). Say the checkpoint name: basic-pitch 0.4.0, ONNX file `nmp.onnx`, not a model trained in this repo.
-8. Open **Compare saved results** and leave the task on `monophonic_pitch`. There should be no chord examples in that table. Switch the task to `note_transcription` and to `onset_detection` separately. Do not average those columns.
-9. Optional live check, only if step 8 was calm: set the sidebar to **Live inference**, example `A3_leaps`, method YIN, and press **Run live inference**. The banner must change to **LIVE INFERENCE**. On the VM, YIN on a short file was about one second. pYIN's first call paid a numba compile (about 14 s on the VM) and later calls were shorter. If the laptop stalls, return to cached results. Do not wait in silence.
-10. Disconnect Wi-Fi and reload the page. Cached playback, plots, and tables should still work. Reconnect afterward.
+## Before class
 
-If Streamlit will not start, the backup is the files themselves: `outputs/metrics/results.csv`, `outputs/figures/`, and the WAV files in `data/audio/`. The screen-recording plan is `docs/SCREEN_RECORDING.md`.
+1. From the repository root, with the virtualenv already created:
 
-What not to say: that Onsets and Frames or MT3 ran on this machine; that these FluidSynth clips are a MAESTRO result; that one accuracy describes every method.
+   ```bash
+   .venv/bin/python scripts/warmup.py
+   ```
+
+   That loads the Basic Pitch ONNX file once and runs pYIN on `A3_leaps`, which compiles numba. It does not rebuild audio and it does not repeat the 102-call benchmark. On the development VM the first pYIN call was about 14 seconds; later calls were shorter.
+
+2. Start the app and leave it on cached results:
+
+   ```bash
+   ./start.sh
+   ```
+
+   The banner must say **CACHED GENUINE RESULT**. Example `A1_scale_piano`, method Autocorrelation. Press play. You should hear the scale.
+
+3. Turn Wi-Fi off and reload the page. Playback, the pitch table, and **Compare saved results** must still appear. Turn Wi-Fi back on after the check. A VM test of this, with outbound network removed, is recorded in `docs/AUDIT.md`. The laptop check is still yours: the VM is not the System76 machine.
+
+4. If a yellow soundfont warning is visible, read it and leave it. The committed WAV files are what the page plays. Do not regenerate.
+
+## In the room
+
+Follow the 6–8 minute path in `docs/DEMO_SEQUENCE.md`. If the room is behind, use the 2–3 minute fallback on that same page. Both stay on cached results except for one optional YIN click.
+
+## If something fails
+
+| What you see | What to do |
+| --- | --- |
+| `./setup.sh` says Python 3.12 was not found | Leave `python3` as it is. Install 3.12 beside it using the Pop!_OS steps in `docs/INSTALL.md`, then run `./setup.sh` again. |
+| Yellow soundfont warning | Ignore it for the talk. Cached audio and scores do not use that file. |
+| Banner says LIVE INFERENCE when you wanted the saved numbers | Sidebar: **Cached genuine results**. |
+| Live YIN or Basic Pitch stalls | Stop waiting. Return to cached results. |
+| The page says the cached file is missing | Restore `outputs/metrics/results.json` from git. Do not launch `scripts/run_benchmarks.py` in class. |
+| Streamlit will not start | The backup is the files: `outputs/metrics/results.csv`, `outputs/figures/`, and `data/audio/`. |
+
+What not to say: that Onsets and Frames or MT3 were evaluated; that Basic Pitch separated the flute from the piano; that these FluidSynth clips are a public benchmark; that one accuracy describes every method.

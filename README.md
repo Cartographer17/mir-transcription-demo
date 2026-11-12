@@ -9,9 +9,12 @@ This repository is separate from `midi-symmetry`. Nothing here trains a network.
 ## Run
 
 ```bash
-./setup.sh    # once, needs the network and apt
-./start.sh    # offline after that
+./setup.sh    # once; selects Python 3.12 and does not change system python3
+.venv/bin/python scripts/warmup.py   # once before class; not the full benchmark
+./start.sh    # cached demo; works offline after setup
 ```
+
+Pop!_OS 22.04 keeps `python3` on 3.10. The 3.12 install that leaves that binary alone is in [docs/INSTALL.md](docs/INSTALL.md). A different or missing FluidR3_GM file warns and still plays the committed audio.
 
 Details: [docs/INSTALL.md](docs/INSTALL.md). Rehearsal: [docs/REHEARSAL.md](docs/REHEARSAL.md). What actually ran, and what did not: [docs/AUDIT.md](docs/AUDIT.md).
 

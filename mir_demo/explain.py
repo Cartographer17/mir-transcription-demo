@@ -150,14 +150,17 @@ EXPLANATIONS = {
         ),
         "output": "Note events (start, end, MIDI pitch, amplitude) and a MIDI file.",
         "suitable": (
-            "Polyphonic, instrument-agnostic note transcription on CPU. On "
-            "monophonic files the notes can also be sampled onto the 10 ms grid "
-            "so the pitch can be compared with YIN. That grid is note-derived, "
-            "not a second pitch tracker."
+            "Multi-pitch note transcription on CPU, including chords. It is "
+            "most reliable on single-instrument audio. On monophonic files the "
+            "notes can also be sampled onto the 10 ms grid so the pitch can be "
+            "compared with YIN. That grid is note-derived, not a second pitch tracker."
         ),
         "limitations": (
-            "The model does not assign a General MIDI program, so instrument "
-            "accuracy is not applicable, not zero. It was trained on other "
+            "Basic Pitch writes note events. It does not separate instrument "
+            "sources and it does not assign a General MIDI program, so there "
+            "is no instrument-assignment score. The paper's word "
+            "'instrument-agnostic' means the same network is used for different "
+            "instruments, not that it unmixes them. It was trained on other "
             "datasets; this synthetic corpus is not that test set. Python 3.12 "
             "cannot load the original TensorFlow SavedModel from this package, "
             "so the run is the official ONNX serialization of that model. "

@@ -236,7 +236,10 @@ def _show_saved_metrics(result: dict) -> None:
         )
         if notes.get("caveat"):
             st.warning(notes["caveat"])
-        st.caption("Instrument assignment is not scored. Basic Pitch does not emit a General MIDI program.")
+        st.caption(
+            "Basic Pitch transcribes notes. It does not separate instrument sources "
+            "and it does not assign a General MIDI program, so instrument assignment is not scored."
+        )
     nmf = result.get("nmf") or {}
     if nmf.get("status") == "ok":
         _metric_table(
@@ -384,7 +387,10 @@ def _compare(payload: dict | None) -> None:
         "not a public benchmark such as MAESTRO."
     )
     if payload is None or not METRICS_CSV_PATH.is_file():
-        st.error("No cached metrics. From the repository root run: `python scripts/run_benchmarks.py`")
+        st.error(
+            "Cached metrics are missing (outputs/metrics/results.json). "
+            "Restore that file from the repository. Do not run the full benchmark during the talk."
+        )
         return
     frame = pd.read_csv(METRICS_CSV_PATH)
     task = st.selectbox(
@@ -458,7 +464,10 @@ def _live_or_cached(kind: str) -> None:
     if kind == "cached":
         payload = _load_results()
         if payload is None:
-            st.error("No cached results yet. Run `python scripts/run_benchmarks.py`.")
+            st.error(
+                "Cached results file is missing (outputs/metrics/results.json). "
+                "Restore it from the repository. Do not run the full benchmark during the talk."
+            )
             return
         result = _find_result(payload, example_id, method_key)
         if result is None:
@@ -540,8 +549,14 @@ def main() -> None:
     st.title("Artificial intelligence in music information retrieval")
     st.caption(
         "Controlled synthetic audio, not a microphone recording and not a public test set. "
-        "Classical methods and Basic Pitch solve different tasks, so they do not share one accuracy number."
+        "Classical methods and Basic Pitch solve different tasks, so they do not share one accuracy number. "
+        "Basic Pitch transcribes pitches and times. It does not separate or label instruments."
     )
+    from mir_demo.synthesis import soundfont_report
+
+    font = soundfont_report()
+    if font["regeneration"] != "available":
+        st.warning(font["message"])
     mode_options = ["Cached genuine results", "Live inference", "Illustrative math example"]
     mode_from_url = {"cached": 0, "live": 1, "illustrative": 2}.get(st.query_params.get("mode", "cached"), 0)
     mode_label = st.sidebar.radio(

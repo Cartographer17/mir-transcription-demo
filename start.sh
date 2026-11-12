@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # Start the classroom demo. Does not download models, data, or weights.
+# Does not require FluidSynth or the soundfont. Those are only for regeneration.
 set -euo pipefail
 cd "$(dirname "$0")"
 
-if [[ ! -d .venv ]]; then
+if [[ ! -x .venv/bin/python ]]; then
   echo "No .venv yet. Run ./setup.sh first (that step needs the network)." >&2
   exit 1
 fi
@@ -11,9 +12,24 @@ fi
 # shellcheck disable=SC1091
 source .venv/bin/activate
 
+if [[ ! -f models/basic_pitch/nmp.onnx ]]; then
+  echo "models/basic_pitch/nmp.onnx is missing. The committed checkpoint should be in the clone." >&2
+  echo "Do not download a replacement during class. Restore the file from git." >&2
+  exit 1
+fi
+
 if [[ ! -f outputs/metrics/results.json ]]; then
   echo "Cached metrics are missing (outputs/metrics/results.json)." >&2
-  echo "The app can still open illustrative examples, but the benchmark view will say so." >&2
+  echo "The illustrative page can still open. Do not rebuild the 102-call benchmark in class." >&2
+else
+  echo "Cached results: outputs/metrics/results.json"
+  echo "Classroom path: sidebar 'Cached genuine results'. Do not run scripts/run_benchmarks.py."
+fi
+
+if [[ ! -f outputs/tmp/warmup.json ]]; then
+  echo "Model warm-up has not been recorded. Before class, while you still have a few minutes:" >&2
+  echo "  .venv/bin/python scripts/warmup.py" >&2
+  echo "That loads Basic Pitch once and compiles pYIN. It is not the full benchmark." >&2
 fi
 
 exec streamlit run app.py --server.port "${PORT:-8501}" --server.address "${ADDRESS:-localhost}"

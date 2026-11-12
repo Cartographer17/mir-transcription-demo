@@ -50,6 +50,70 @@ def find_soundfont() -> Path:
     )
 
 
+_SOUNDFONT_REPORT_CACHE: dict = {}
+
+
+def soundfont_report(path: Path | None = None) -> dict:
+    """Say whether corpus regeneration is allowed.
+
+    Playback of the committed WAVs and the cached benchmark do not read the
+    soundfont. A missing file or a different hash disables regeneration only.
+    This function does not raise.
+    """
+    if path is None:
+        try:
+            path = find_soundfont()
+        except FileNotFoundError:
+            return {
+                "regeneration": "disabled",
+                "path": None,
+                "sha256": None,
+                "message": (
+                    "FluidR3_GM.sf2 is not installed. The app is using the committed "
+                    "WAV files and cached benchmark. Do not regenerate the corpus."
+                ),
+            }
+    if not path.is_file():
+        return {
+            "regeneration": "disabled",
+            "path": str(path),
+            "sha256": None,
+            "message": (
+                f"Soundfont not found at {path}. The app is using the committed "
+                "WAV files and cached benchmark. Do not regenerate the corpus."
+            ),
+        }
+    stat = path.stat()
+    cache_key = (str(path.resolve()), stat.st_mtime_ns, stat.st_size)
+    cached = _SOUNDFONT_REPORT_CACHE.get(cache_key)
+    if cached is not None:
+        return cached
+    digest = sha256_file(path)
+    if digest != EXPECTED_SOUNDFONT_SHA256:
+        report = {
+            "regeneration": "disabled",
+            "path": str(path),
+            "sha256": digest,
+            "message": (
+                "The installed FluidR3_GM file is not the build that rendered "
+                f"data/audio (found {digest[:12]}…). Playback and cached scores "
+                "are unchanged. Do not regenerate the corpus with this file."
+            ),
+        }
+    else:
+        report = {
+            "regeneration": "available",
+            "path": str(path),
+            "sha256": digest,
+            "message": (
+                "Installed FluidR3_GM matches the corpus build. "
+                "Regeneration is possible and is not part of the talk."
+            ),
+        }
+    _SOUNDFONT_REPORT_CACHE[cache_key] = report
+    return report
+
+
 def fluidsynth_version() -> str:
     result = subprocess.run(
         ["fluidsynth", "--version"],
@@ -325,8 +389,8 @@ def build_corpus(force: bool = False) -> dict:
             f"path: {soundfont}\n"
             f"found:    {soundfont_hash}\n"
             f"expected: {EXPECTED_SOUNDFONT_SHA256}\n"
-            "Refusing to render, because a different soundfont would make the "
-            "committed metrics refer to different audio."
+            "Refusing to regenerate. The Streamlit app does not need this file: "
+            "it plays the committed WAVs and reads the cached metrics."
         )
 
     root = MANIFEST_PATH.parents[1]
