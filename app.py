@@ -905,18 +905,18 @@ def _method_comparisons(section: str) -> None:
     if choice == "Overview":
         st.markdown(
             """
-            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
-              <div style="background:#f4f7fb;border-radius:8px;padding:12px 14px">
-                <div style="font-size:1.15rem;font-weight:800">Example and method</div>
-                <div>One cached clip. Pitch, onsets, and notes stay in separate scores.</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;color:#1a1a1a">
+              <div style="background:#f4f7fb;color:#1a1a1a;border-radius:8px;padding:12px 14px">
+                <div style="font-size:1.15rem;font-weight:800;color:#1a1a1a">Example and method</div>
+                <div style="color:#1a1a1a">One cached clip. Pitch, onsets, and notes stay in separate scores.</div>
               </div>
-              <div style="background:#f4f7fb;border-radius:8px;padding:12px 14px">
-                <div style="font-size:1.15rem;font-weight:800">Compare saved results</div>
-                <div>The reviewed baseline tables. Not a new run.</div>
+              <div style="background:#f4f7fb;color:#1a1a1a;border-radius:8px;padding:12px 14px">
+                <div style="font-size:1.15rem;font-weight:800;color:#1a1a1a">Compare saved results</div>
+                <div style="color:#1a1a1a">The reviewed baseline tables. Not a new run.</div>
               </div>
-              <div style="background:#f4f7fb;border-radius:8px;padding:12px 14px">
-                <div style="font-size:1.15rem;font-weight:800">New comparisons</div>
-                <div>Onset detection, monophonic and polyphonic notes, and the MAESTRO excerpts.</div>
+              <div style="background:#f4f7fb;color:#1a1a1a;border-radius:8px;padding:12px 14px">
+                <div style="font-size:1.15rem;font-weight:800;color:#1a1a1a">New comparisons</div>
+                <div style="color:#1a1a1a">Onset detection, monophonic and polyphonic notes, and the MAESTRO excerpts.</div>
               </div>
             </div>
             """,
@@ -944,8 +944,31 @@ def _method_comparisons(section: str) -> None:
     _live_or_cached("live" if mode_label == "Live inference" else "cached")
 
 
+def _force_light_theme() -> None:
+    st.markdown(
+        """
+        <style>
+        html, body, [data-testid="stApp"], [data-testid="stAppViewContainer"],
+        [data-testid="stHeader"], [data-testid="stSidebar"], [data-testid="stBottom"] {
+          color-scheme: light !important;
+        }
+        [data-testid="stAppViewContainer"], [data-testid="stMain"] {
+          background-color: #ffffff !important;
+          color: #1a1a1a !important;
+        }
+        [data-testid="stExpander"], [data-testid="stDataFrame"] {
+          color-scheme: light;
+          color: #1a1a1a;
+        }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
 def main() -> None:
     st.set_page_config(page_title="MIR transcription demo", layout="wide")
+    _force_light_theme()
     page_options = ["Audio-to-MIDI Demo", "Method Comparisons"]
     query = st.query_params.get("page")
     page_index = 1 if query in {"compare", "new", "comparisons"} else 0

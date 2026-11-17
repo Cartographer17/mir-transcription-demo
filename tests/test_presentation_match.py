@@ -1,5 +1,7 @@
 """Per-note categories from the presentation view reproduce the cached note F1."""
 
+from pathlib import Path
+
 from mir_demo.software_used import software_lines
 from mir_demo.presentation import (
     build_player_html,
@@ -93,6 +95,9 @@ def test_score_labels_follow_the_deck_and_the_model_order():
     assert "Original recording — MAESTRO audio" in html
     assert "Predicted MIDI — MT3 — synthesized piano from the model's predicted notes" in html
     assert "Reference MIDI — synthesized piano from the correct reference notes" in html
+    assert "color-scheme: light" in html
+    config = Path(__file__).resolve().parents[1] / ".streamlit" / "config.toml"
+    assert 'base = "light"' in config.read_text()
 
 
 def test_software_page_uses_pinned_versions_and_names_the_isolated_runs():

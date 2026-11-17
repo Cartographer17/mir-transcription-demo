@@ -52,6 +52,11 @@ def show_presentation() -> None:
     st.markdown(
         """
         <style>
+        html, body, [data-testid="stApp"], [data-testid="stAppViewContainer"] {
+          color-scheme: light !important;
+          background-color: #ffffff !important;
+          color: #1a1a1a !important;
+        }
         header {visibility: hidden; height: 0;}
         footer {visibility: hidden; height: 0;}
         .block-container {padding-top: 0.15rem; padding-bottom: 0; max-width: 100%;}
@@ -67,21 +72,24 @@ def show_presentation() -> None:
     )
     top = st.columns([1.15, 1.7, 0.9])
     with top[0]:
-        st.radio("1. Piece", list(PIECES), format_func=lambda key: PIECES[key]["short"], horizontal=True, key="pres_piece")
+        st.radio("Piece", list(PIECES), format_func=lambda key: PIECES[key]["short"], horizontal=True, key="pres_piece")
     with top[1]:
-        st.radio("1. Model", list(MODELS), format_func=lambda key: MODELS[key]["short"], horizontal=True, key="pres_model")
+        st.radio("Model", list(MODELS), format_func=lambda key: MODELS[key]["short"], horizontal=True, key="pres_model")
     with top[2]:
         st.button("Error passage, 3.0–6.5 s", use_container_width=True, on_click=_select_error_passage)
     piece_id = st.session_state.pres_piece
     model_id = st.session_state.pres_model
     st.markdown(
-        f"<div style='font-size:1.05rem;line-height:1.25;margin:0'><b>{MODELS[model_id]['short']}.</b> "
+        f"<div style='font-size:1.05rem;line-height:1.25;margin:0;color:#1a1a1a'><b>{MODELS[model_id]['short']}.</b> "
         f"{METHOD_BLURBS[model_id]}</div>",
         unsafe_allow_html=True,
     )
     caveat = overlap_sentence(piece_id, model_id)
     if caveat:
-        st.markdown(f"<div style='font-size:1.05rem;line-height:1.25'>{caveat}</div>", unsafe_allow_html=True)
+        st.markdown(
+            f"<div style='font-size:1.05rem;line-height:1.25;color:#1a1a1a;background:#fff7ed'>{caveat}</div>",
+            unsafe_allow_html=True,
+        )
 
     duration = 25.0
     span = st.slider(
@@ -116,23 +124,23 @@ def show_presentation() -> None:
         drums = f" Drum events in that row: <b>{int(float(note_row['n_drum_notes']))}</b>."
     st.markdown(
         "<div style='display:flex;gap:10px;align-items:stretch'>"
-        "<div style='flex:1;background:#f4f7fb;border-radius:8px;padding:6px 10px'>"
-        f"<div style='font-size:1rem;font-weight:700'>Notes: pitch + onset</div>"
+        "<div style='flex:1;background:#f4f7fb;color:#1a1a1a;border-radius:8px;padding:6px 10px'>"
+        f"<div style='font-size:1rem;font-weight:700;color:#1a1a1a'>Notes: pitch + onset</div>"
         f"<div style='font-size:1.45rem;font-weight:800;line-height:1.1'>F1 {float(note_row['f1']):.3f}</div>"
         f"<div style='font-size:1.05rem'>P {float(note_row['precision']):.3f} · R {float(note_row['recall']):.3f}</div>"
         "</div>"
-        "<div style='flex:1;background:#f4f7fb;border-radius:8px;padding:6px 10px'>"
-        f"<div style='font-size:1rem;font-weight:700'>Notes: pitch + onset + offset</div>"
+        "<div style='flex:1;background:#f4f7fb;color:#1a1a1a;border-radius:8px;padding:6px 10px'>"
+        f"<div style='font-size:1rem;font-weight:700;color:#1a1a1a'>Notes: pitch + onset + offset</div>"
         f"<div style='font-size:1.45rem;font-weight:800;line-height:1.1'>F1 {float(note_row['f1_with_offsets']):.3f}</div>"
         f"<div style='font-size:1.05rem'>P {float(note_row['precision_with_offsets']):.3f} · "
         f"R {float(note_row['recall_with_offsets']):.3f}{drums}</div>"
         "</div></div>"
-        f"<div style='font-size:0.95rem;margin-top:2px'>{SCORE_SCOPE}</div>",
+        f"<div style='font-size:0.95rem;margin-top:2px;color:#1a1a1a'>{SCORE_SCOPE}</div>",
         unsafe_allow_html=True,
     )
     st.markdown(
         """
-        <div style="font-size:1.05rem;line-height:1.3">
+        <div style="font-size:1.05rem;line-height:1.3;color:#1a1a1a">
         <span style="display:inline-block;width:22px;height:12px;background:#009E73;vertical-align:middle;margin-right:4px"></span>Correct
         <span style="display:inline-block;width:22px;height:12px;vertical-align:middle;margin:0 4px 0 10px;background:repeating-linear-gradient(135deg,#E69F00,#E69F00 3px,#7A4E00 3px,#7A4E00 4px)"></span>Correct pitch and onset, release too early or too late
         <span style="display:inline-block;width:18px;height:12px;vertical-align:middle;margin:0 4px 0 10px;border:2px solid #D55E00;background:linear-gradient(to top right,transparent 45%,#D55E00 45%,#D55E00 55%,transparent 55%),linear-gradient(to bottom right,transparent 45%,#D55E00 45%,#D55E00 55%,transparent 55%)"></span>missing
@@ -147,7 +155,7 @@ def show_presentation() -> None:
         and abs(float(st.session_state.pres_span[0]) - ERROR_PASSAGE["t0"]) < 1e-6
     ):
         st.markdown(
-            "<div style='font-size:1.08rem;line-height:1.3'>"
+            "<div style='font-size:1.08rem;line-height:1.3;color:#1a1a1a'>"
             f"{ERROR_PASSAGE['n_end_early']} mismatched releases end early and {ERROR_PASSAGE['n_end_late']} end late; "
             f"MIDI pitch {ERROR_PASSAGE['example_pitch']} is released at {ERROR_PASSAGE['example_est_end']:.3f} s, "
             f"against a sustain-extended reference held to {ERROR_PASSAGE['example_ref_end']:.3f} s. "
@@ -155,13 +163,16 @@ def show_presentation() -> None:
             unsafe_allow_html=True,
         )
     st.markdown(
-        f"<div style='font-size:1.12rem;line-height:1.28'>{interpretation(piece_id, model_id)}</div>",
+        f"<div style='font-size:1.12rem;line-height:1.28;color:#1a1a1a'>{interpretation(piece_id, model_id)}</div>",
         unsafe_allow_html=True,
     )
     with st.expander("Counts behind these sentences"):
         st.markdown(detail_text(piece_id, model_id))
         st.markdown(SCORE_GLOSSARY)
-    st.markdown(f"<div style='font-size:1.28rem;font-weight:700;line-height:1.25'>{FOOTER}</div>", unsafe_allow_html=True)
+    st.markdown(
+        f"<div style='font-size:1.28rem;font-weight:700;line-height:1.25;color:#1a1a1a'>{FOOTER}</div>",
+        unsafe_allow_html=True,
+    )
 
 
 def _slice_synth(piece_id: str, name: str, t0: float, t1: float) -> bytes | None:

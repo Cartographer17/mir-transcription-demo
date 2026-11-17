@@ -3,3 +3,10 @@ gatherUsageStats = false
 
 [server]
 fileWatcherType = "none"
+
+[theme]
+base = "light"
+primaryColor = "#c45c26"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f4f7fb"
+textColor = "#1a1a1a"

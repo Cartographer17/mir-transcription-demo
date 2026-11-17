@@ -593,6 +593,20 @@ function drawTimeAxis() {{
   ctx.fillText("Time within excerpt (seconds)", (LEFT + canvas.width) / 2, canvas.height - 3);
 }}
 
+function laneTitle(text, x, y) {{
+  ctx.font = "16px sans-serif";
+  ctx.textAlign = "left";
+  const w = ctx.measureText(text).width + 14;
+  const top = y - 15;
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(x, top, w, 22);
+  ctx.strokeStyle = "#8aa0b4";
+  ctx.lineWidth = 1;
+  ctx.strokeRect(x + 0.5, top + 0.5, w - 1, 21);
+  ctx.fillStyle = "#123";
+  ctx.fillText(text, x + 7, y);
+}}
+
 function draw() {{
   const width = stage.clientWidth || 1100;
   canvas.width = width;
@@ -601,21 +615,17 @@ function draw() {{
   ctx.fillRect(0, 0, canvas.width, canvas.height / 2);
   ctx.fillStyle = "#fff4e8";
   ctx.fillRect(0, canvas.height / 2, canvas.width, canvas.height / 2);
-  ctx.font = "16px sans-serif";
-  ctx.fillStyle = "#123";
-  ctx.textAlign = "left";
-  ctx.fillText("Correct notes (reference MIDI)", LEFT + 6, bandTop(0) + 16);
   drawLabels(0);
   notes.reference.forEach(note => drawNote(note, 0));
+  laneTitle("Correct notes (reference MIDI)", LEFT + 6, bandTop(0) + 18);
   ctx.strokeStyle = "#888";
   ctx.beginPath();
   ctx.moveTo(0, canvas.height / 2);
   ctx.lineTo(canvas.width, canvas.height / 2);
   ctx.stroke();
-  ctx.fillStyle = "#123";
-  ctx.fillText(notes.model + " prediction", LEFT + 6, bandTop(1) + 16);
   drawLabels(1);
   notes.estimated.forEach(note => drawNote(note, 1));
+  laneTitle(notes.model + " prediction", LEFT + 6, bandTop(1) + 18);
   drawTimeAxis();
 }}
 
@@ -634,18 +644,24 @@ draw();
 placeCursor();
 </script>
 <style>
-#player {{ font-family: sans-serif; color: #1a1a1a; }}
-#player audio {{ width: 100%; height: 32px; margin: 0 0 2px; }}
+:root, html, body, #player, audio {{
+  color-scheme: light;
+  background: #ffffff;
+  color: #1a1a1a;
+}}
+#player {{ font-family: sans-serif; color: #1a1a1a; background: #ffffff; }}
+#player audio {{ width: 100%; height: 32px; margin: 0 0 2px; color-scheme: light; }}
 .listen {{ display: flex; gap: 12px; align-items: flex-end; }}
-.listen > div {{ flex: 1; min-width: 0; }}
+.listen > div {{ flex: 1; min-width: 0; background: #ffffff; }}
 .tag {{
   display: block; font-size: 18px; font-weight: 700; line-height: 1.25;
-  min-height: 2.6em; margin: 0 0 6px 0;
+  min-height: 2.6em; margin: 0 0 6px 0; color: #1a1a1a; background: #ffffff;
 }}
-.stage {{ position: relative; }}
+.stage {{ position: relative; background: #ffffff; }}
 .freq {{
   position: absolute; left: 0; top: 18px; width: 72px;
   font-size: 13px; font-weight: 700; line-height: 1.15; text-align: right;
+  color: #1a1a1a; background: #ffffff;
 }}
 #spec {{ width: calc(100% - 76px); height: 120px; display: block; object-fit: fill; margin-left: 76px; }}
 #roll {{ width: 100%; height: 240px; display: block; }}
