@@ -47,10 +47,15 @@ def test_presentation_demo_stays_on_cached_inference():
     assert not at.exception, at.exception
     chunks = list(at.markdown) + list(at.caption) + list(at.warning)
     text = " ".join(getattr(item, "value", "") or "" for item in chunks)
-    assert "Cached inference (evaluated on agent VM)" in text
-    assert "not available as live models" in text
+    assert "Cached results computed in advance on the development machine" in text
+    assert "agent" not in text.lower()
     assert "CC BY-NC-SA 4.0" in text
-    assert "Onset detection, a separate task" in text
+    assert "Note F1, full 25-second excerpt (not the selected viewing window)" in text
+    assert "Notes: pitch + onset" in text
+    assert "note attack separately from continued pitch activity" in text
+    assert "How scoring works" in text
+    assert "within 50 cents" in text
+    assert "compares spectral flux with note starts" not in text
     assert "validation split" in text
 
 

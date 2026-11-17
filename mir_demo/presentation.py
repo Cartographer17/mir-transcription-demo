@@ -39,10 +39,10 @@ PIECES = {
 }
 
 MODELS = {
+    "nmf_naive_decoder": {"short": "Naive NMF", "file": "nmf_naive_decoder"},
     "basic_pitch": {"short": "Basic Pitch", "file": "basic_pitch"},
     "onsets_and_frames": {"short": "Onsets and Frames", "file": "onsets_and_frames"},
     "mt3": {"short": "MT3", "file": "mt3"},
-    "nmf_naive_decoder": {"short": "Naive NMF", "file": "nmf_naive_decoder"},
 }
 
 # Chosen after matching the cached Bach / Basic Pitch notes. Reference offsets
@@ -221,6 +221,88 @@ def passage_counts(passage: dict | None = None) -> dict:
     }
 
 
+SCORE_SCOPE = "Note F1, full 25-second excerpt (not the selected viewing window)"
+
+SCORE_GLOSSARY = (
+    "F1 = harmonic mean of precision and recall. "
+    "Tolerances: onset 50 ms, pitch 50 cents, offset max(20% of the reference duration, 50 ms)."
+)
+
+# One sentence each, taken from the lecture deck. Display only.
+METHOD_BLURBS = {
+    "nmf_naive_decoder": (
+        "Approximate a nonnegative spectrogram by a collection of spectral templates and their time activations. "
+        "The decoder is a deliberately naive reference."
+    ),
+    "basic_pitch": (
+        "A compact convolutional model estimates note onsets, note activity, and pitch contours from audio."
+    ),
+    "onsets_and_frames": (
+        "The piano model predicts a note attack separately from continued pitch activity."
+    ),
+    "mt3": (
+        "An audio encoder and autoregressive decoder produce note, timing, and instrument events."
+    ),
+}
+
+FOOTER = (
+    "Cached results computed in advance on the development machine · MAESTRO v3.0.0, CC BY-NC-SA 4.0"
+)
+
+# What each recorded inference_s includes. Empty load_s in scores.csv is missing, not zero.
+TIMING_NOTES = {
+    "nmf_naive_decoder": (
+        "inference_s is the NMF call on audio already resampled to 22,050 Hz. "
+        "load_s is 0 because this decoder has no checkpoint."
+    ),
+    "basic_pitch": (
+        "inference_s is predict() after the ONNX session exists, including Basic Pitch's resample. "
+        "load_s is session construction, recorded on the Bach excerpt only. "
+        "The Chopin load_s is 0 because that same session was reused."
+    ),
+    "onsets_and_frames": (
+        "inference_s runs from the log line 'Starting transcription' to the MIDI write and includes "
+        "a checkpoint restore on that file. A separate load time was not recorded. "
+        "The whole process for both files was 9.545 s, including imports."
+    ),
+    "mt3": (
+        "inference_s is predict_s after restore and includes the resample to 16,000 Hz. "
+        "load_s is the checkpoint restore, 0.968 s, recorded once on the Bach file. "
+        "The Chopin load_s is 0 because that restore was not measured again."
+    ),
+}
+
+
+def recorded_note_timings() -> list[dict]:
+    """Read note-transcription timings already stored in scores.csv. Does not fill gaps."""
+    rows = []
+    for piece_id in PIECES:
+        for model_id in MODELS:
+            cached = load_score_row(piece_id, "note_transcription", model_id)
+            rows.append(
+                {
+                    "piece": piece_id,
+                    "model": model_id,
+                    "f1_without_offsets": _optional_float(cached.get("f1")),
+                    "inference_s": _optional_float(cached.get("inference_s")),
+                    "load_s": _optional_float(cached.get("load_s")),
+                }
+            )
+    return rows
+
+
+def _optional_float(value) -> float | None:
+    if value is None or value == "":
+        return None
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return None
+    if number != number:
+        return None
+    return number
+
+
 def passage_explanation() -> str:
     p = ERROR_PASSAGE
     return (
@@ -296,6 +378,9 @@ def spectrogram_png(audio: np.ndarray, sample_rate: int) -> bytes:
         start = index * hop
         spec[:, index] = np.abs(np.fft.rfft(mono[start : start + frame] * window))
     db = 20.0 * np.log10(np.maximum(spec, 1e-8))
+    # Display crop only. Scores still use the full-band audio, not this picture.
+    freqs = np.fft.rfftfreq(frame, d=1.0 / float(sample_rate))
+    db = db[freqs <= 4000.0, :]
     fig, axis = plt.subplots(figsize=(12.0, 1.7), dpi=100)
     axis.imshow(db, origin="lower", aspect="auto", cmap="magma", interpolation="nearest")
     axis.axis("off")
@@ -315,6 +400,7 @@ def build_player_html(
     estimated_notes: list[dict],
     t0: float,
     t1: float,
+    model_name: str = "Model",
 ) -> str:
     """One offline document: audio, spectrogram, rolls, and a playback cursor.
 
@@ -325,6 +411,7 @@ def build_player_html(
     payload = {
         "t0": t0,
         "t1": t1,
+        "model": model_name,
         "reference": [
             {"start": float(n["start"]), "end": float(n["end"]), "pitch": int(n["pitch"]), "kind": n["kind"]}
             for n in reference_notes
@@ -337,31 +424,37 @@ def build_player_html(
     data = json.dumps(payload).replace("<", "\\u003c")
     rec = base64.b64encode(recording).decode("ascii")
     spec = base64.b64encode(spectrogram).decode("ascii")
-    pred_audio = ""
+    pred_src = ""
     if predicted:
         pred = base64.b64encode(predicted).decode("ascii")
-        pred_audio = (
-            "<div class='tag'>Synthesized from predicted MIDI — not the original recording.</div>"
-            f"<audio controls src='data:audio/wav;base64,{pred}'></audio>"
-        )
-    ref_audio = ""
+        pred_src = f"<audio controls src='data:audio/wav;base64,{pred}'></audio>"
+    ref_src = ""
     if reference_synth:
         ref = base64.b64encode(reference_synth).decode("ascii")
-        ref_audio = (
-            "<div class='tag'>Synthesized from reference MIDI — not the original recording.</div>"
-            f"<audio controls src='data:audio/wav;base64,{ref}'></audio>"
-        )
+        ref_src = f"<audio controls src='data:audio/wav;base64,{ref}'></audio>"
+    safe_name = model_name.replace("<", "")
     return f"""
 <div id="player">
-  <div class="tag">Original recording</div>
-  <audio id="rec" controls src="data:audio/wav;base64,{rec}"></audio>
+  <div class="listen">
+    <div>
+      <div class="tag">Original recording (MAESTRO)</div>
+      <audio id="rec" controls src="data:audio/wav;base64,{rec}"></audio>
+    </div>
+    <div>
+      <div class="tag">{safe_name}'s notes played on a synthetic piano</div>
+      {pred_src}
+    </div>
+    <div>
+      <div class="tag">Correct notes (reference MIDI) played on a synthetic piano</div>
+      {ref_src}
+    </div>
+  </div>
   <div class="stage" id="stage">
-    <img id="spec" alt="Spectrogram of the selected window" src="data:image/png;base64,{spec}" />
-    <canvas id="roll" width="1100" height="280"></canvas>
+    <div class="freq">Frequency<br>0–4 kHz</div>
+    <img id="spec" alt="Spectrogram, 0 to 4 kHz" src="data:image/png;base64,{spec}" />
+    <canvas id="roll" width="1100" height="360"></canvas>
     <div id="cursor"></div>
   </div>
-  {pred_audio}
-  {ref_audio}
 </div>
 <script>
 const notes = {data};
@@ -370,7 +463,7 @@ const canvas = document.getElementById("roll");
 const cursor = document.getElementById("cursor");
 const stage = document.getElementById("stage");
 const ctx = canvas.getContext("2d");
-const colors = {{correct: "#0072B2", offset: "#E69F00", missing: "#D55E00", extra: "#009E73"}};
+const colors = {{correct: "#009E73", offset: "#E69F00", missing: "#D55E00", extra: "#0072B2"}};
 
 function pitches(list) {{
   const values = list.map(n => n.pitch);
@@ -380,14 +473,15 @@ const all = notes.reference.concat(notes.estimated);
 const [pMin, pMax] = pitches(all);
 const span = Math.max(0.05, notes.t1 - notes.t0);
 
+const LEFT = 76;
 function xOf(time) {{
-  return ((time - notes.t0) / span) * canvas.width;
+  return LEFT + ((time - notes.t0) / span) * (canvas.width - LEFT);
 }}
 function bandTop(band) {{
-  return band === 0 ? 22 : canvas.height / 2 + 18;
+  return band === 0 ? 2 : canvas.height / 2;
 }}
 function bandHeight() {{
-  return canvas.height / 2 - 40;
+  return canvas.height / 2 - 34;
 }}
 function yOf(pitch, band) {{
   return bandTop(band) + (pMax - pitch) / Math.max(1, pMax - pMin) * bandHeight();
@@ -438,7 +532,7 @@ function drawNote(note, band) {{
     ctx.lineTo(x + 1, y + h - 1);
     ctx.stroke();
   }} else {{
-    ctx.fillStyle = "#E6F4EF";
+    ctx.fillStyle = "#E8F1FA";
     ctx.fillRect(x, y, w, h);
     ctx.strokeStyle = color;
     ctx.lineWidth = 2;
@@ -452,30 +546,84 @@ function drawNote(note, band) {{
   }}
 }}
 
+function noteName(pitch) {{
+  const names = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+  const octave = Math.floor(pitch / 12) - 1;
+  return names[((pitch % 12) + 12) % 12] + octave;
+}}
+
+function drawLabels(band) {{
+  ctx.fillStyle = "#333";
+  ctx.font = "13px sans-serif";
+  ctx.textAlign = "left";
+  let marks = [48, 60, 72, 84].filter(p => p > pMin && p < pMax);
+  if (!marks.length) {{
+    const step = (pMax - pMin) > 24 ? 12 : 6;
+    const first = Math.ceil(pMin / step) * step;
+    marks = [];
+    for (let pitch = first; pitch <= pMax; pitch += step) marks.push(pitch);
+  }}
+  for (const pitch of marks) {{
+    const y = yOf(pitch, band) + rowHeight() * 0.55;
+    ctx.fillText(noteName(pitch) + " " + pitch, 2, y);
+  }}
+}}
+
+function drawTimeAxis() {{
+  ctx.fillStyle = "#222";
+  ctx.font = "14px sans-serif";
+  ctx.textAlign = "center";
+  const seconds = span;
+  const step = seconds > 12 ? 5 : (seconds > 6 ? 1 : 0.5);
+  const first = Math.ceil(notes.t0 / step) * step;
+  for (let t = first; t <= notes.t1 + 1e-6; t += step) {{
+    const x = xOf(t);
+    ctx.textAlign = "center";
+    let labelX = x;
+    if (x < LEFT + 14) {{ ctx.textAlign = "left"; labelX = LEFT; }}
+    else if (x > canvas.width - 18) {{ ctx.textAlign = "right"; labelX = canvas.width - 2; }}
+    ctx.fillText(t.toFixed(step < 1 ? 1 : 0), labelX, canvas.height - 16);
+    ctx.strokeStyle = "#bbb";
+    ctx.beginPath();
+    ctx.moveTo(x, canvas.height - 28);
+    ctx.lineTo(x, canvas.height - 24);
+    ctx.stroke();
+  }}
+  ctx.font = "13px sans-serif";
+  ctx.fillText("Time within excerpt (seconds)", (LEFT + canvas.width) / 2, canvas.height - 3);
+}}
+
 function draw() {{
   const width = stage.clientWidth || 1100;
   canvas.width = width;
   ctx.clearRect(0, 0, canvas.width, canvas.height);
-  ctx.fillStyle = "#f7f7f7";
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.font = "18px sans-serif";
-  ctx.fillStyle = "#222";
-  ctx.fillText("Reference", 8, 16);
+  ctx.fillStyle = "#e7eef6";
+  ctx.fillRect(0, 0, canvas.width, canvas.height / 2);
+  ctx.fillStyle = "#fff4e8";
+  ctx.fillRect(0, canvas.height / 2, canvas.width, canvas.height / 2);
+  ctx.font = "16px sans-serif";
+  ctx.fillStyle = "#123";
+  ctx.textAlign = "left";
+  ctx.fillText("Correct notes (reference MIDI)", LEFT + 6, bandTop(0) + 16);
+  drawLabels(0);
   notes.reference.forEach(note => drawNote(note, 0));
-  ctx.strokeStyle = "#ccc";
+  ctx.strokeStyle = "#888";
   ctx.beginPath();
   ctx.moveTo(0, canvas.height / 2);
   ctx.lineTo(canvas.width, canvas.height / 2);
   ctx.stroke();
-  ctx.fillStyle = "#222";
-  ctx.fillText("Estimate", 8, canvas.height / 2 + 14);
+  ctx.fillStyle = "#123";
+  ctx.fillText(notes.model + " prediction", LEFT + 6, bandTop(1) + 16);
+  drawLabels(1);
   notes.estimated.forEach(note => drawNote(note, 1));
+  drawTimeAxis();
 }}
 
 function placeCursor() {{
   const duration = audio.duration || span;
   const fraction = duration ? Math.min(1, Math.max(0, audio.currentTime / duration)) : 0;
-  cursor.style.left = (fraction * stage.clientWidth) + "px";
+  const width = stage.clientWidth || canvas.width;
+  cursor.style.left = (LEFT + fraction * (width - LEFT)) + "px";
   if (!audio.paused && !audio.ended) requestAnimationFrame(placeCursor);
 }}
 audio.addEventListener("play", () => requestAnimationFrame(placeCursor));
@@ -488,10 +636,16 @@ placeCursor();
 <style>
 #player {{ font-family: sans-serif; color: #1a1a1a; }}
 #player audio {{ width: 100%; height: 32px; margin: 0 0 2px; }}
-.tag {{ font-size: 20px; font-weight: 700; margin-top: 2px; line-height: 1.2; }}
+.listen {{ display: flex; gap: 12px; align-items: flex-end; }}
+.listen > div {{ flex: 1; min-width: 0; }}
+.tag {{ font-size: 15px; font-weight: 700; line-height: 1.2; min-height: 2.5em; }}
 .stage {{ position: relative; }}
-#spec {{ width: 100%; height: 120px; display: block; object-fit: fill; }}
-#roll {{ width: 100%; height: 280px; display: block; background: #f7f7f7; }}
+.freq {{
+  position: absolute; left: 0; top: 18px; width: 72px;
+  font-size: 13px; font-weight: 700; line-height: 1.15; text-align: right;
+}}
+#spec {{ width: calc(100% - 76px); height: 120px; display: block; object-fit: fill; margin-left: 76px; }}
+#roll {{ width: 100%; height: 360px; display: block; }}
 #cursor {{
   position: absolute; top: 0; bottom: 0; width: 2px; background: #111;
   left: 0; pointer-events: none;

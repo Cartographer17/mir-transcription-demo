@@ -898,13 +898,27 @@ def main() -> None:
         "Compare saved results",
         "New comparisons (not the talk path)",
         "Presentation demo",
+        "How scoring works",
+        "Software and libraries used",
     ]
-    page_index = {"compare": 1, "new": 2, "present": 3}.get(st.query_params.get("page"), 0)
+    page_index = {"compare": 1, "new": 2, "present": 3, "scoring": 4, "software": 5}.get(
+        st.query_params.get("page"), 0
+    )
     page = st.sidebar.radio("Page", page_options, index=page_index)
     if page == "Presentation demo":
         from mir_demo.presentation_page import show_presentation
 
         show_presentation()
+        return
+    if page == "How scoring works":
+        from mir_demo.presentation_page import show_scoring
+
+        show_scoring()
+        return
+    if page == "Software and libraries used":
+        from mir_demo.presentation_page import show_software
+
+        show_software()
         return
     st.title("Artificial intelligence in music information retrieval")
     st.caption(

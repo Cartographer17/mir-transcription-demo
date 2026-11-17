@@ -1,13 +1,19 @@
 """Per-note categories from the presentation view reproduce the cached note F1."""
 
+from mir_demo.software_used import software_lines
 from mir_demo.presentation import (
+    METHOD_BLURBS,
     ERROR_PASSAGE,
+    FOOTER,
     MODELS,
     PIECES,
+    SCORE_GLOSSARY,
+    SCORE_SCOPE,
     classify_notes,
     load_notes,
     metrics_match_cache,
     passage_counts,
+    recorded_note_timings,
 )
 
 
@@ -61,3 +67,66 @@ def test_error_passage_counts_match_the_stated_evidence():
     assert early == ERROR_PASSAGE["n_end_early"]
     assert late == ERROR_PASSAGE["n_end_late"]
     assert by_pitch_start
+
+
+def test_score_labels_follow_the_deck_and_the_model_order():
+    assert SCORE_SCOPE == "Note F1, full 25-second excerpt (not the selected viewing window)"
+    assert SCORE_GLOSSARY.startswith("F1 = harmonic mean of precision and recall.")
+    assert "onset 50 ms" in SCORE_GLOSSARY
+    assert "development machine" in FOOTER
+    assert "agent" not in FOOTER.lower()
+    assert list(MODELS) == [
+        "nmf_naive_decoder",
+        "basic_pitch",
+        "onsets_and_frames",
+        "mt3",
+    ]
+    assert "Approximate a nonnegative spectrogram" in METHOD_BLURBS["nmf_naive_decoder"]
+    assert "deliberately naive reference" in METHOD_BLURBS["nmf_naive_decoder"]
+    assert METHOD_BLURBS["basic_pitch"] == (
+        "A compact convolutional model estimates note onsets, note activity, and pitch contours from audio."
+    )
+    assert "note attack separately from continued pitch activity" in METHOD_BLURBS["onsets_and_frames"]
+    assert "autoregressive decoder" in METHOD_BLURBS["mt3"]
+
+
+def test_software_page_uses_pinned_versions_and_names_the_isolated_runs():
+    text = " ".join(software_lines())
+    for pin in (
+        "Python 3.12.3",
+        "Streamlit 1.67.0",
+        "NumPy 2.2.6",
+        "SciPy 1.18.1",
+        "librosa 0.11.0",
+        "soundfile 0.14.0",
+        "pretty_midi 0.2.11.post0",
+        "mido 1.3.3",
+        "mir_eval 0.8.2",
+        "matplotlib 3.11.2",
+        "basic-pitch 0.4.0",
+        "onnxruntime 1.31.1",
+        "magenta 2.1.4",
+        "Python 3.8.20",
+        "JAX 0.12.0.1",
+        "TensorFlow 2.21.0",
+        "scikit-learn 1.9.1",
+        "MAESTRO v3.0.0",
+        "CC BY-NC-SA 4.0",
+    ):
+        assert pin in text
+    assert "Not installed on this laptop" in text
+    lowered = text.lower()
+    assert "assistant" not in lowered
+    assert "plotly" not in lowered
+
+
+def test_recorded_timings_exist_and_do_not_invent_a_missing_load():
+    rows = recorded_note_timings()
+    assert len(rows) == 8
+    assert all(row["inference_s"] is not None for row in rows)
+    oaf = [row for row in rows if row["model"] == "onsets_and_frames"]
+    assert len(oaf) == 2
+    assert all(row["load_s"] is None for row in oaf)
+    bach_pitch = next(row for row in rows if row["piece"] == "bach_bwv850_2017" and row["model"] == "basic_pitch")
+    assert abs(bach_pitch["load_s"] - 0.204725) < 1e-4
+    assert abs(bach_pitch["inference_s"] - 0.619975) < 1e-4
