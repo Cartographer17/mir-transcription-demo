@@ -437,22 +437,22 @@ def build_player_html(
 <div id="player">
   <div class="listen">
     <div>
-      <div class="tag">Original recording (MAESTRO)</div>
+      <div class="tag">Original recording — MAESTRO audio</div>
       <audio id="rec" controls src="data:audio/wav;base64,{rec}"></audio>
     </div>
     <div>
-      <div class="tag">{safe_name}'s notes played on a synthetic piano</div>
+      <div class="tag">Predicted MIDI — {safe_name} — synthesized piano from the model's predicted notes</div>
       {pred_src}
     </div>
     <div>
-      <div class="tag">Correct notes (reference MIDI) played on a synthetic piano</div>
+      <div class="tag">Reference MIDI — synthesized piano from the correct reference notes</div>
       {ref_src}
     </div>
   </div>
   <div class="stage" id="stage">
     <div class="freq">Frequency<br>0–4 kHz</div>
     <img id="spec" alt="Spectrogram, 0 to 4 kHz" src="data:image/png;base64,{spec}" />
-    <canvas id="roll" width="1100" height="360"></canvas>
+    <canvas id="roll" width="1100" height="240"></canvas>
     <div id="cursor"></div>
   </div>
 </div>
@@ -638,14 +638,17 @@ placeCursor();
 #player audio {{ width: 100%; height: 32px; margin: 0 0 2px; }}
 .listen {{ display: flex; gap: 12px; align-items: flex-end; }}
 .listen > div {{ flex: 1; min-width: 0; }}
-.tag {{ font-size: 15px; font-weight: 700; line-height: 1.2; min-height: 2.5em; }}
+.tag {{
+  display: block; font-size: 18px; font-weight: 700; line-height: 1.25;
+  min-height: 2.6em; margin: 0 0 6px 0;
+}}
 .stage {{ position: relative; }}
 .freq {{
   position: absolute; left: 0; top: 18px; width: 72px;
   font-size: 13px; font-weight: 700; line-height: 1.15; text-align: right;
 }}
 #spec {{ width: calc(100% - 76px); height: 120px; display: block; object-fit: fill; margin-left: 76px; }}
-#roll {{ width: 100%; height: 360px; display: block; }}
+#roll {{ width: 100%; height: 240px; display: block; }}
 #cursor {{
   position: absolute; top: 0; bottom: 0; width: 2px; background: #111;
   left: 0; pointer-events: none;

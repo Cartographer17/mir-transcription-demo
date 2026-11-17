@@ -54,10 +54,22 @@ SOFTWARE_GROUPS: list[tuple[str, list[tuple[str, str]]]] = [
     (
         "Transcription models",
         [
-            ("Basic Pitch, basic-pitch 0.4.0", "Note transcription from the vendored ONNX file, through onnxruntime 1.31.1. Installed by setup.sh."),
-            ("Onsets and Frames, magenta 2.1.4", "MAESTRO piano checkpoint. Ran only in an isolated VM environment on Python 3.8.20. Not installed on this laptop."),
-            ("MT3 (Magenta)", "Isolated VM only: Python 3.12.3, JAX 0.12.0.1, TensorFlow 2.21.0, note-seq 0.0.5, T5X. Not installed on this laptop."),
-            ("Naive NMF, scikit-learn 1.9.1", "Factorizes the spectrogram. The note list is this repository's decoder."),
+            (
+                "Naive NMF, scikit-learn 1.9.1",
+                "Classical baseline, not a neural model. This repository's loudest-bin decoder, not a published system.",
+            ),
+            (
+                "Spotify Basic Pitch, basic-pitch 0.4.0",
+                "ONNX checkpoint nmp.onnx through onnxruntime 1.31.1. Installed by setup.sh.",
+            ),
+            (
+                "Google Magenta Onsets and Frames, magenta 2.1.4",
+                "MAESTRO piano checkpoint. Ran only in an isolated environment on Python 3.8.20. Not installed on this laptop.",
+            ),
+            (
+                "Google MT3 (Magenta)",
+                "Isolated environment only: Python 3.12.3, JAX 0.12.0.1, TensorFlow 2.21.0, note-seq 0.0.5, T5X. Not installed on this laptop.",
+            ),
         ],
     ),
     (

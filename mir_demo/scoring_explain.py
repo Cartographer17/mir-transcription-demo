@@ -81,6 +81,59 @@ def worked_example(piece_id: str, model_id: str) -> dict:
     }
 
 
+def interpretation(piece_id: str, model_id: str) -> str:
+    """Two or three sentences from the cached counts. No quality words."""
+    item = worked_example(piece_id, model_id)
+    missed = item["n_reference"] - item["matched_pitch_onset"]
+    extra = item["n_estimated"] - item["matched_pitch_onset"]
+    f1 = item["cached_f1"]
+    f1_offset = item["cached_f1_with_offsets"]
+    name = item["model"]
+    opening = (
+        f"{name} matched {item['matched_pitch_onset']} of {item['n_reference']} reference notes "
+        f"in pitch and onset, with {missed} missed and {extra} extra predicted notes."
+    )
+    if item["matched_with_offset"] == item["matched_pitch_onset"]:
+        return (
+            f"{opening} Every one of those matches also ends within the offset rule, "
+            f"so both F1 values are {f1:.3f}. Release timing does not change the match count here."
+        )
+    middle = (
+        f"Only {item['matched_with_offset']} of those matches also end at the right time, "
+        f"so F1 goes from {f1:.3f} to {f1_offset:.3f} when note endings count."
+    )
+    onset_gap = 1.0 - f1
+    release_gap = f1 - f1_offset
+    if release_gap > onset_gap + 0.02:
+        closing = "Release timing is the larger part of the F1 difference in this excerpt."
+    elif onset_gap > release_gap + 0.02:
+        closing = "Missed and extra notes are the larger part of the F1 difference in this excerpt."
+    else:
+        closing = "Missed or extra notes and release timing make similar changes to F1 in this excerpt."
+    return f"{opening} {middle} {closing}"
+
+
+def detail_text(piece_id: str, model_id: str) -> str:
+    """Fractions for the collapsed panel. Same integers as the sentences above."""
+    item = worked_example(piece_id, model_id)
+    pitch_p = item["matched_pitch_onset"] / item["n_estimated"]
+    pitch_r = item["matched_pitch_onset"] / item["n_reference"]
+    off_p = item["matched_with_offset"] / item["n_estimated"]
+    off_r = item["matched_with_offset"] / item["n_reference"]
+    return (
+        f"Predicted notes: {item['n_estimated']}. "
+        f"Notes: pitch + onset — matched {item['matched_pitch_onset']}, "
+        f"precision {item['matched_pitch_onset']}/{item['n_estimated']} = {pitch_p:.3f}, "
+        f"recall {item['matched_pitch_onset']}/{item['n_reference']} = {pitch_r:.3f}, "
+        f"F1 {item['f1_pitch_onset']:.3f}. "
+        f"Notes: pitch + onset + offset — matched {item['matched_with_offset']}, "
+        f"precision {item['matched_with_offset']}/{item['n_estimated']} = {off_p:.3f}, "
+        f"recall {item['matched_with_offset']}/{item['n_reference']} = {off_r:.3f}, "
+        f"F1 {item['f1_with_offset']:.3f}. "
+        f"Release mismatches among the pitch-and-onset matches: {item['offset_wrong']}."
+    )
+
+
 def example_text(piece_id: str, model_id: str) -> str:
     """The worked-example sentences shown for the selected piece and model."""
     item = worked_example(piece_id, model_id)

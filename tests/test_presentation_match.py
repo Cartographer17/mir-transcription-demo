@@ -2,6 +2,7 @@
 
 from mir_demo.software_used import software_lines
 from mir_demo.presentation import (
+    build_player_html,
     METHOD_BLURBS,
     ERROR_PASSAGE,
     FOOTER,
@@ -88,6 +89,10 @@ def test_score_labels_follow_the_deck_and_the_model_order():
     )
     assert "note attack separately from continued pitch activity" in METHOD_BLURBS["onsets_and_frames"]
     assert "autoregressive decoder" in METHOD_BLURBS["mt3"]
+    html = build_player_html(b"RIFFxxxx", b"RIFFyyyy", b"RIFFzzzz", b"png", [], [], 0.0, 1.0, "MT3")
+    assert "Original recording — MAESTRO audio" in html
+    assert "Predicted MIDI — MT3 — synthesized piano from the model's predicted notes" in html
+    assert "Reference MIDI — synthesized piano from the correct reference notes" in html
 
 
 def test_software_page_uses_pinned_versions_and_names_the_isolated_runs():

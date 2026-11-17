@@ -1,7 +1,7 @@
 """Displayed match counts are the integers behind the cached F1."""
 
 from mir_demo.presentation import MODELS, PIECES, load_score_row
-from mir_demo.scoring_explain import example_text, f1_from_counts, worked_example
+from mir_demo.scoring_explain import detail_text, f1_from_counts, interpretation, worked_example
 
 
 def test_displayed_counts_reproduce_cached_f1():
@@ -16,19 +16,36 @@ def test_displayed_counts_reproduce_cached_f1():
             assert abs(shown["f1_pitch_onset"] - float(cached["f1"])) < 5e-7
             assert abs(shown["f1_with_offset"] - float(cached["f1_with_offsets"])) < 5e-7
             assert abs(f1_from_counts(shown["matched_pitch_onset"], shown["n_reference"], shown["n_estimated"]) - float(cached["f1"])) < 5e-7
-            text = example_text(piece_id, model_id)
-            assert str(shown["n_reference"]) in text
-            assert str(shown["n_estimated"]) in text
-            assert str(shown["matched_pitch_onset"]) in text
-            assert str(shown["matched_with_offset"]) in text
-            assert "Notes: pitch + onset" in text
-            assert "Notes: pitch + onset + offset" in text
-            assert "agent" not in text.lower()
+            missed = shown["n_reference"] - shown["matched_pitch_onset"]
+            extra = shown["n_estimated"] - shown["matched_pitch_onset"]
+            text = interpretation(piece_id, model_id)
+            detail = detail_text(piece_id, model_id)
+            assert f"matched {shown['matched_pitch_onset']} of {shown['n_reference']}" in text
+            assert f"{missed} missed" in text
+            assert f"{extra} extra" in text
+            assert f"{float(cached['f1']):.3f}" in text
+            assert f"{float(cached['f1_with_offsets']):.3f}" in text
+            pitch_p = shown["matched_pitch_onset"] / shown["n_estimated"]
+            pitch_r = shown["matched_pitch_onset"] / shown["n_reference"]
+            off_p = shown["matched_with_offset"] / shown["n_estimated"]
+            off_r = shown["matched_with_offset"] / shown["n_reference"]
+            assert abs(pitch_p - float(cached["precision"])) < 1e-3
+            assert abs(pitch_r - float(cached["recall"])) < 1e-3
+            assert abs(off_p - float(cached["precision_with_offsets"])) < 1e-3
+            assert abs(off_r - float(cached["recall_with_offsets"])) < 1e-3
+            assert f"{pitch_p:.3f}" in detail
+            assert f"{off_r:.3f}" in detail
+            lowered = text.lower()
+            assert "agent" not in lowered
+            for banned in ("excellent", "poor", "ignores the pedal", "better than"):
+                assert banned not in lowered
 
 
 def test_bach_basic_pitch_example_uses_the_cached_totals():
-    text = example_text("bach_bwv850_2017", "basic_pitch")
-    assert "Reference notes: 161" in text
-    assert "Predicted notes: 193" in text
-    assert "matched 140" in text
-    assert "matched 60" in text
+    text = interpretation("bach_bwv850_2017", "basic_pitch")
+    assert "matched 140 of 161" in text
+    assert "21 missed" in text
+    assert "53 extra" in text
+    assert "Only 60 of those matches" in text
+    assert "0.791" in text and "0.339" in text
+    assert "Release timing is the larger part" in text
