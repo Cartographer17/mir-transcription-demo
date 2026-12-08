@@ -891,27 +891,44 @@ def _show_pipeline_comparison(payload: dict) -> None:
     st.image(str(ROOT / "outputs/metrics/comparisons/monophonic_note_f1_vs_noise.png"))
 
 
-def main() -> None:
-    st.set_page_config(page_title="MIR transcription demo", layout="wide")
-    page_options = [
-        "Example and method",
-        "Compare saved results",
-        "New comparisons (not the talk path)",
-        "Presentation demo",
-    ]
-    page_index = {"compare": 1, "new": 2, "present": 3}.get(st.query_params.get("page"), 0)
-    page = st.sidebar.radio("Page", page_options, index=page_index)
-    if page == "Presentation demo":
-        from mir_demo.presentation_page import show_presentation
-
-        show_presentation()
-        return
-    st.title("Artificial intelligence in music information retrieval")
+def _method_comparisons(section: str) -> None:
+    """One page for the saved numerical demos. The classroom view is separate."""
+    st.markdown("## Method comparisons")
     st.caption(
-        "Controlled synthetic audio, not a microphone recording and not a public test set. "
-        "Classical methods and Basic Pitch solve different tasks, so they do not share one accuracy number. "
-        "Basic Pitch transcribes pitches and times. It does not separate or label instruments."
+        "Cached numbers from this repository. Different tasks stay in different sections. "
+        "Basic Pitch transcribes pitches and times. It does not separate instruments."
     )
+    sections = ["Overview", "Example and method", "Compare saved results", "New comparisons"]
+    if section not in sections:
+        section = "Overview"
+    choice = st.selectbox("Section", sections, index=sections.index(section), key="comparison_section")
+    if choice == "Overview":
+        st.markdown(
+            """
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;color:#1a1a1a">
+              <div style="background:#f4f7fb;color:#1a1a1a;border-radius:8px;padding:12px 14px">
+                <div style="font-size:1.15rem;font-weight:800;color:#1a1a1a">Example and method</div>
+                <div style="color:#1a1a1a">One cached clip. Pitch, onsets, and notes stay in separate scores.</div>
+              </div>
+              <div style="background:#f4f7fb;color:#1a1a1a;border-radius:8px;padding:12px 14px">
+                <div style="font-size:1.15rem;font-weight:800;color:#1a1a1a">Compare saved results</div>
+                <div style="color:#1a1a1a">The reviewed baseline tables. Not a new run.</div>
+              </div>
+              <div style="background:#f4f7fb;color:#1a1a1a;border-radius:8px;padding:12px 14px">
+                <div style="font-size:1.15rem;font-weight:800;color:#1a1a1a">New comparisons</div>
+                <div style="color:#1a1a1a">Onset detection, monophonic and polyphonic notes, and the MAESTRO excerpts.</div>
+              </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+        return
+    if choice == "Compare saved results":
+        _compare(_load_results())
+        return
+    if choice == "New comparisons":
+        _new_comparisons()
+        return
     from mir_demo.synthesis import soundfont_report
 
     font = soundfont_report()
@@ -919,21 +936,50 @@ def main() -> None:
         st.warning(font["message"])
     mode_options = ["Cached genuine results", "Live inference", "Illustrative math example"]
     mode_from_url = {"cached": 0, "live": 1, "illustrative": 2}.get(st.query_params.get("mode", "cached"), 0)
-    mode_label = st.sidebar.radio(
-        "What kind of result is on screen?",
-        mode_options,
-        index=mode_from_url,
-    )
-    st.sidebar.markdown("Startup on the laptop, after setup: `./start.sh`")
+    mode_label = st.radio("What kind of result is on screen?", mode_options, index=mode_from_url, horizontal=True)
+    st.caption("Startup on the laptop, after setup: `./start.sh`")
     if mode_label == "Illustrative math example":
         _illustrative()
         return
-    if page == "Compare saved results":
-        _compare(_load_results())
-    elif page == "New comparisons (not the talk path)":
-        _new_comparisons()
-    else:
-        _live_or_cached("live" if mode_label == "Live inference" else "cached")
+    _live_or_cached("live" if mode_label == "Live inference" else "cached")
+
+
+def _force_light_theme() -> None:
+    st.markdown(
+        """
+        <style>
+        html, body, [data-testid="stApp"], [data-testid="stAppViewContainer"],
+        [data-testid="stHeader"], [data-testid="stSidebar"], [data-testid="stBottom"] {
+          color-scheme: light !important;
+        }
+        [data-testid="stAppViewContainer"], [data-testid="stMain"] {
+          background-color: #ffffff !important;
+          color: #1a1a1a !important;
+        }
+        [data-testid="stExpander"], [data-testid="stDataFrame"] {
+          color-scheme: light;
+          color: #1a1a1a;
+        }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
+def main() -> None:
+    st.set_page_config(page_title="MIR transcription demo", layout="wide")
+    _force_light_theme()
+    page_options = ["Audio-to-MIDI Demo", "Method Comparisons"]
+    query = st.query_params.get("page")
+    page_index = 1 if query in {"compare", "new", "comparisons"} else 0
+    page = st.sidebar.radio("Page", page_options, index=page_index)
+    if page == "Audio-to-MIDI Demo":
+        from mir_demo.presentation_page import show_presentation
+
+        show_presentation()
+        return
+    section = {"compare": "Compare saved results", "new": "New comparisons"}.get(query, "Overview")
+    _method_comparisons(section)
 
 
 main()
